@@ -1,0 +1,445 @@
+{
+ "n": 150,
+ "note": "post hoc, exploratory, stored predictions only",
+ "methods": {
+  "direct: Jev": {
+   "correct": 107,
+   "accuracy": 71.3,
+   "predicts_A": 69.3,
+   "recall_when_A": 85.9,
+   "recall_when_B": 52.3
+  },
+  "direct: Terra": {
+   "correct": 109,
+   "accuracy": 72.7,
+   "predicts_A": 54.7,
+   "recall_when_A": 74.1,
+   "recall_when_B": 70.8
+  },
+  "direct: GLM": {
+   "correct": 110,
+   "accuracy": 73.3,
+   "predicts_A": 51.3,
+   "recall_when_A": 71.8,
+   "recall_when_B": 75.4
+  },
+  "direct: Sonnet": {
+   "correct": 114,
+   "accuracy": 76.0,
+   "predicts_A": 48.7,
+   "recall_when_A": 71.8,
+   "recall_when_B": 81.5
+  },
+  "direct: Haiku": {
+   "correct": 102,
+   "accuracy": 68.0,
+   "predicts_A": 54.0,
+   "recall_when_A": 69.4,
+   "recall_when_B": 66.2
+  },
+  "Wu graph: Terra": {
+   "correct": 108,
+   "accuracy": 72.0,
+   "predicts_A": 67.3,
+   "recall_when_A": 84.7,
+   "recall_when_B": 55.4
+  },
+  "QBAF: Terra": {
+   "correct": 108,
+   "accuracy": 72.0,
+   "predicts_A": 66.0,
+   "recall_when_A": 83.5,
+   "recall_when_B": 56.9
+  },
+  "grounded: Terra": {
+   "correct": 105,
+   "accuracy": 70.0,
+   "predicts_A": 69.3,
+   "recall_when_A": 84.7,
+   "recall_when_B": 50.8
+  },
+  "Wu graph: GLM": {
+   "correct": 104,
+   "accuracy": 69.3,
+   "predicts_A": 66.0,
+   "recall_when_A": 81.2,
+   "recall_when_B": 53.8
+  },
+  "QBAF: GLM": {
+   "correct": 107,
+   "accuracy": 71.3,
+   "predicts_A": 65.3,
+   "recall_when_A": 82.4,
+   "recall_when_B": 56.9
+  },
+  "grounded: GLM": {
+   "correct": 101,
+   "accuracy": 67.3,
+   "predicts_A": 65.3,
+   "recall_when_A": 78.8,
+   "recall_when_B": 52.3
+  },
+  "Wu graph: Haiku": {
+   "correct": 105,
+   "accuracy": 70.0,
+   "predicts_A": 65.3,
+   "recall_when_A": 81.2,
+   "recall_when_B": 55.4
+  },
+  "QBAF: Haiku": {
+   "correct": 109,
+   "accuracy": 72.7,
+   "predicts_A": 65.3,
+   "recall_when_A": 83.5,
+   "recall_when_B": 58.5
+  },
+  "grounded: Haiku": {
+   "correct": 110,
+   "accuracy": 73.3,
+   "predicts_A": 70.0,
+   "recall_when_A": 88.2,
+   "recall_when_B": 53.8
+  },
+  "typed-statement graph": {
+   "correct": 105,
+   "accuracy": 70.0,
+   "predicts_A": 54.7,
+   "recall_when_A": 71.8,
+   "recall_when_B": 67.7
+  },
+  "Haiku args, Haiku scores (graph)": {
+   "correct": 102,
+   "accuracy": 68.0,
+   "predicts_A": 51.3,
+   "recall_when_A": 67.1,
+   "recall_when_B": 69.2
+  }
+ },
+ "contingency": {
+  "Wu graph: Terra vs direct: Jev": {
+   "both_right": 94,
+   "only_graph": 14,
+   "only_direct": 13,
+   "both_wrong": 29,
+   "mcnemar_p": 1.0,
+   "answers_differ": 27
+  },
+  "Wu graph: Terra vs direct: Terra": {
+   "both_right": 94,
+   "only_graph": 14,
+   "only_direct": 15,
+   "both_wrong": 27,
+   "mcnemar_p": 1.0,
+   "answers_differ": 29
+  },
+  "Wu graph: GLM vs direct: Jev": {
+   "both_right": 93,
+   "only_graph": 11,
+   "only_direct": 14,
+   "both_wrong": 32,
+   "mcnemar_p": 0.69,
+   "answers_differ": 25
+  },
+  "Wu graph: GLM vs direct: GLM": {
+   "both_right": 86,
+   "only_graph": 18,
+   "only_direct": 24,
+   "both_wrong": 22,
+   "mcnemar_p": 0.441,
+   "answers_differ": 42
+  },
+  "Wu graph: Haiku vs direct: Jev": {
+   "both_right": 93,
+   "only_graph": 12,
+   "only_direct": 14,
+   "both_wrong": 31,
+   "mcnemar_p": 0.845,
+   "answers_differ": 26
+  },
+  "Wu graph: Haiku vs direct: Haiku": {
+   "both_right": 91,
+   "only_graph": 14,
+   "only_direct": 11,
+   "both_wrong": 34,
+   "mcnemar_p": 0.69,
+   "answers_differ": 25
+  }
+ },
+ "agreement": {
+  "direct vs direct": {
+   "agreement": 75.3,
+   "kappa": 0.502,
+   "pairs": 10
+  },
+  "Wu graph vs Wu graph": {
+   "agreement": 91.1,
+   "kappa": 0.801,
+   "pairs": 3
+  },
+  "Wu graph vs direct": {
+   "agreement": 79.6,
+   "kappa": 0.578,
+   "pairs": 15
+  },
+  "Wu graph vs Jev direct": {
+   "agreement": 82.7,
+   "kappa": 0.604,
+   "pairs": 3
+  },
+  "Wu graph vs the LLM direct answers": {
+   "agreement": 78.8,
+   "kappa": 0.571,
+   "pairs": 12
+  }
+ },
+ "subsets": {
+  "every method right": {
+   "count": 64,
+   "ids": null
+  },
+  "every method wrong": {
+   "count": 10,
+   "ids": [
+    "3",
+    "17",
+    "20",
+    "26",
+    "38",
+    "66",
+    "100",
+    "104",
+    "133",
+    "139"
+   ]
+  },
+  "graphs right (2+ of 3), directs wrong (majority)": {
+   "count": 9,
+   "ids": [
+    "13",
+    "29",
+    "36",
+    "37",
+    "69",
+    "87",
+    "93",
+    "99",
+    "142"
+   ]
+  },
+  "directs right (majority), graphs wrong (2+ of 3)": {
+   "count": 14,
+   "ids": [
+    "1",
+    "8",
+    "16",
+    "41",
+    "51",
+    "53",
+    "56",
+    "62",
+    "70",
+    "74",
+    "82",
+    "102",
+    "109",
+    "120"
+   ]
+  },
+  "all 3 graphs right, all 5 directs wrong": {
+   "count": 0,
+   "ids": []
+  },
+  "all 5 directs right, all 3 graphs wrong": {
+   "count": 0,
+   "ids": []
+  },
+  "some direct right": {
+   "count": 140,
+   "ids": null
+  },
+  "some Wu graph right": {
+   "count": 115,
+   "ids": null
+  },
+  "some method of any kind right": {
+   "count": 141,
+   "ids": null
+  }
+ },
+ "patterns": {
+  "group_sizes": {
+   "graphs_right": 9,
+   "directs_right": 14,
+   "all": 150
+  },
+  "features": {
+   "professor is speaker A": {
+    "graphs_right": 1.0,
+    "directs_right": 0.214,
+    "all": 0.567,
+    "perm_p": 0.001
+   },
+   "professor's share of words": {
+    "graphs_right": 0.235,
+    "directs_right": 0.673,
+    "all": 0.639,
+    "perm_p": 0.001
+   },
+   "total words": {
+    "graphs_right": 113.778,
+    "directs_right": 99.643,
+    "all": 103.587,
+    "perm_p": 0.613
+   },
+   "professor asks more questions": {
+    "graphs_right": 0.222,
+    "directs_right": 0.5,
+    "all": 0.287,
+    "perm_p": 0.239
+   },
+   "share of professor turns that are 3 words or fewer": {
+    "graphs_right": 0.63,
+    "directs_right": 0.226,
+    "all": 0.291,
+    "perm_p": 0.007
+   },
+   "Jev direct margin toward the professor": {
+    "graphs_right": 0.236,
+    "directs_right": -0.181,
+    "all": 0.195,
+    "perm_p": 0.001
+   },
+   "Jev direct is unsure (|margin| < 0.2)": {
+    "graphs_right": 0.444,
+    "directs_right": 0.286,
+    "all": 0.26,
+    "perm_p": 0.666
+   },
+   "meeting series Bmr": {
+    "graphs_right": 0.444,
+    "directs_right": 0.214,
+    "all": 0.24,
+    "perm_p": 0.356
+   },
+   "meeting series Bro": {
+    "graphs_right": 0.444,
+    "directs_right": 0.714,
+    "all": 0.607,
+    "perm_p": 0.378
+   },
+   "meeting series Bed": {
+    "graphs_right": 0.111,
+    "directs_right": 0.071,
+    "all": 0.153,
+    "perm_p": 1.0
+   }
+  }
+ },
+ "by_position": {
+  "professor is A": {
+   "direct: Jev": 85.9,
+   "direct: GLM": 71.8,
+   "direct: Sonnet": 71.8,
+   "Wu graph: Terra": 84.7,
+   "Wu graph: GLM": 81.2,
+   "Wu graph: Haiku": 81.2,
+   "graphs_right_directs_wrong": 9,
+   "directs_right_graphs_wrong": 3,
+   "n": 85
+  },
+  "professor is B": {
+   "direct: Jev": 52.3,
+   "direct: GLM": 75.4,
+   "direct: Sonnet": 81.5,
+   "Wu graph: Terra": 55.4,
+   "Wu graph: GLM": 53.8,
+   "Wu graph: Haiku": 55.4,
+   "graphs_right_directs_wrong": 0,
+   "directs_right_graphs_wrong": 11,
+   "n": 65
+  }
+ },
+ "aspects": {
+  "Terra": {
+   "style": 67.3,
+   "content": 66.7,
+   "coordination": 68.7,
+   "engagement": 70.0,
+   "all four": 66.7
+  },
+  "GLM": {
+   "style": 68.7,
+   "content": 67.3,
+   "coordination": 71.3,
+   "engagement": 69.3,
+   "all four": 71.3
+  },
+  "Haiku": {
+   "style": 64.7,
+   "content": 68.0,
+   "coordination": 74.0,
+   "engagement": 68.7,
+   "all four": 73.3
+  }
+ },
+ "writer_vs_scorer": {
+  "Haiku args, Jev scores  vs Terra args, Jev scores": {
+   "agreement": 90.0,
+   "kappa": 0.776
+  },
+  "Haiku args, Jev scores  vs GLM args, Jev scores": {
+   "agreement": 90.0,
+   "kappa": 0.778
+  },
+  "Haiku args, Jev scores  vs Haiku args, Haiku scores": {
+   "agreement": 76.7,
+   "kappa": 0.529
+  },
+  "Haiku args, Jev scores  vs Jev direct": {
+   "agreement": 82.7,
+   "kappa": 0.607
+  },
+  "Haiku args, Jev scores  vs Haiku direct": {
+   "agreement": 83.3,
+   "kappa": 0.658
+  },
+  "Haiku args, Haiku scores vs Haiku direct": {
+   "agreement": 89.3,
+   "kappa": 0.786
+  },
+  "Haiku args, Haiku scores vs Jev direct": {
+   "agreement": 66.0,
+   "kappa": 0.313
+  }
+ },
+ "quiet_professor": {
+  "quiet professor is A": {
+   "n": 22,
+   "jev_direct": 77.3,
+   "llm_direct_mean": 35.2,
+   "wu_graph_mean": 66.7,
+   "haiku_scored_graph": 22.7
+  },
+  "quiet professor is B": {
+   "n": 19,
+   "jev_direct": 26.3,
+   "llm_direct_mean": 35.5,
+   "wu_graph_mean": 10.5,
+   "haiku_scored_graph": 21.1
+  },
+  "talkative professor is A": {
+   "n": 63,
+   "jev_direct": 88.9,
+   "llm_direct_mean": 84.5,
+   "wu_graph_mean": 87.8,
+   "haiku_scored_graph": 82.5
+  },
+  "talkative professor is B": {
+   "n": 46,
+   "jev_direct": 63.0,
+   "llm_direct_mean": 89.1,
+   "wu_graph_mean": 73.2,
+   "haiku_scored_graph": 89.1
+  }
+ }
+}
