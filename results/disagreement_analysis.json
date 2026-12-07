@@ -44,14 +44,14 @@
    "recall_when_A": 84.7,
    "recall_when_B": 55.4
   },
-  "QBAF: Terra": {
+  "ours, QBAF: Terra": {
    "correct": 108,
    "accuracy": 72.0,
    "predicts_A": 66.0,
    "recall_when_A": 83.5,
    "recall_when_B": 56.9
   },
-  "grounded: Terra": {
+  "ours, grounded: Terra": {
    "correct": 105,
    "accuracy": 70.0,
    "predicts_A": 69.3,
@@ -65,14 +65,14 @@
    "recall_when_A": 81.2,
    "recall_when_B": 53.8
   },
-  "QBAF: GLM": {
+  "ours, QBAF: GLM": {
    "correct": 107,
    "accuracy": 71.3,
    "predicts_A": 65.3,
    "recall_when_A": 82.4,
    "recall_when_B": 56.9
   },
-  "grounded: GLM": {
+  "ours, grounded: GLM": {
    "correct": 101,
    "accuracy": 67.3,
    "predicts_A": 65.3,
@@ -86,21 +86,21 @@
    "recall_when_A": 81.2,
    "recall_when_B": 55.4
   },
-  "QBAF: Haiku": {
+  "ours, QBAF: Haiku": {
    "correct": 109,
    "accuracy": 72.7,
    "predicts_A": 65.3,
    "recall_when_A": 83.5,
    "recall_when_B": 58.5
   },
-  "grounded: Haiku": {
+  "ours, grounded: Haiku": {
    "correct": 110,
    "accuracy": 73.3,
    "predicts_A": 70.0,
    "recall_when_A": 88.2,
    "recall_when_B": 53.8
   },
-  "typed-statement graph": {
+  "ours, typed-statement graph": {
    "correct": 105,
    "accuracy": 70.0,
    "predicts_A": 54.7,
@@ -418,28 +418,132 @@
    "jev_direct": 77.3,
    "llm_direct_mean": 35.2,
    "wu_graph_mean": 66.7,
-   "haiku_scored_graph": 22.7
+   "haiku_scored_graph": 22.7,
+   "ours_grounded_mean": 68.2,
+   "ours_qbaf_mean": 66.7
   },
   "quiet professor is B": {
    "n": 19,
    "jev_direct": 26.3,
    "llm_direct_mean": 35.5,
    "wu_graph_mean": 10.5,
-   "haiku_scored_graph": 21.1
+   "haiku_scored_graph": 21.1,
+   "ours_grounded_mean": 12.3,
+   "ours_qbaf_mean": 10.5
   },
   "talkative professor is A": {
    "n": 63,
    "jev_direct": 88.9,
    "llm_direct_mean": 84.5,
    "wu_graph_mean": 87.8,
-   "haiku_scored_graph": 82.5
+   "haiku_scored_graph": 82.5,
+   "ours_grounded_mean": 89.4,
+   "ours_qbaf_mean": 88.9
   },
   "talkative professor is B": {
    "n": 46,
    "jev_direct": 63.0,
    "llm_direct_mean": 89.1,
    "wu_graph_mean": 73.2,
-   "haiku_scored_graph": 89.1
+   "haiku_scored_graph": 89.1,
+   "ours_grounded_mean": 68.8,
+   "ours_qbaf_mean": 76.8
+  }
+ },
+ "by_word_share": {
+  "quiet": {
+   "n": 41,
+   "direct: Jev": 53.7,
+   "direct: Terra": 26.8,
+   "direct: GLM": 56.1,
+   "direct: Sonnet": 43.9,
+   "direct: Haiku": 14.6,
+   "Wu graph: Terra": 43.9,
+   "ours, QBAF: Terra": 41.5,
+   "ours, grounded: Terra": 48.8,
+   "Wu graph: GLM": 41.5,
+   "ours, QBAF: GLM": 41.5,
+   "ours, grounded: GLM": 34.1,
+   "Wu graph: Haiku": 36.6,
+   "ours, QBAF: Haiku": 39.0,
+   "ours, grounded: Haiku": 43.9,
+   "ours, typed-statement graph": 24.4,
+   "Haiku args, Haiku scores (graph)": 22.0
+  },
+  "talkative": {
+   "n": 109,
+   "direct: Jev": 78.0,
+   "direct: Terra": 89.9,
+   "direct: GLM": 79.8,
+   "direct: Sonnet": 88.1,
+   "direct: Haiku": 88.1,
+   "Wu graph: Terra": 82.6,
+   "ours, QBAF: Terra": 83.5,
+   "ours, grounded: Terra": 78.0,
+   "Wu graph: GLM": 79.8,
+   "ours, QBAF: GLM": 82.6,
+   "ours, grounded: GLM": 79.8,
+   "Wu graph: Haiku": 82.6,
+   "ours, QBAF: Haiku": 85.3,
+   "ours, grounded: Haiku": 84.4,
+   "ours, typed-statement graph": 87.2,
+   "Haiku args, Haiku scores (graph)": 85.3
+  }
+ },
+ "context": {
+  "original span": {
+   "mean_share_quiet": 0.198,
+   "mean_share_talkative": 0.805,
+   "still_quiet": 41,
+   "now_talkative": 0,
+   "jev": {
+    "quiet": 53.7,
+    "talkative": 78.0,
+    "still_quiet": 53.7,
+    "now_talkative": null
+   },
+   "glm": {
+    "quiet": 56.1,
+    "talkative": 79.8,
+    "still_quiet": 56.1,
+    "now_talkative": null
+   }
+  },
+  "15 extra segments per side": {
+   "mean_share_quiet": 0.347,
+   "mean_share_talkative": 0.718,
+   "still_quiet": 25,
+   "now_talkative": 16,
+   "jev": {
+    "quiet": 68.3,
+    "talkative": 90.8,
+    "still_quiet": 60.0,
+    "now_talkative": 81.2
+   },
+   "glm": {
+    "quiet": 58.5,
+    "talkative": 79.8,
+    "still_quiet": 52.0,
+    "now_talkative": 68.8
+   }
+  },
+  "60 extra segments per side": {
+   "mean_share_quiet": 0.445,
+   "mean_share_talkative": 0.686,
+   "still_quiet": 19,
+   "now_talkative": 22,
+   "jev": {
+    "quiet": 80.5,
+    "talkative": 92.7,
+    "still_quiet": 73.7,
+    "now_talkative": 86.4
+   },
+   "glm": {
+    "quiet": 68.3,
+    "talkative": 87.2,
+    "still_quiet": 68.4,
+    "now_talkative": 68.2
+   }
   }
  }
 }

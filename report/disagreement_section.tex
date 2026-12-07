@@ -1,0 +1,45 @@
+% Exploratory disagreement analysis. Numbers: results/disagreement_analysis.json
+% (scripts/exploratory/disagreement_analysis.py); figures: scripts/exploratory/make_disagreement_figures.py.
+\subsection{Where the Methods Disagree: Quiet Professors}
+\label{sec:results-disagreement}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_quiet_professor.pdf}
+\caption{Accuracy on ICSI-150 at the original span, split by the professor's share of the words in the excerpt. Argument-based rows use Jev scores and are labelled by the model that wrote the arguments.}
+\label{fig:quiet}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_quiet_context.pdf}
+\caption{The same split as context grows. Snippets are grouped by the professor's share of words at the original span.}
+\label{fig:quiet-context}
+\end{figure}
+
+We compare, snippet by snippet, three families of methods on ICSI-150: asking a model directly (Jev, Terra, GLM-5.3, Sonnet, Haiku); the XOR factor graph of \citet{wu2025power} over three sets of arguments; and our own aggregators over the same arguments (preference-based grounded extension and QBAF).
+This analysis is post hoc: it uses stored predictions only, its groups are small, and its comparisons are not corrected for multiplicity, so it describes where the methods differ and does not test a hypothesis.
+
+\paragraph{No family solves snippets the others cannot.}
+All methods are right on 64 snippets and all are wrong on 10.
+There is no snippet on which the three factor graphs are right and the five direct answers are wrong, and none with the reverse.
+At least two of the three factor graphs are right while most direct answers are wrong on 9 snippets, and the reverse holds on 14.
+In all 9 the professor is speaker A, which reflects the lean toward A of the Jev scores used by every argument-based method (Table~\ref{tab:pr}) and not a type of exchange the graph resolves: when a quiet professor is labelled A the factor graphs are right on 66.7\% of snippets, and when labelled B on 10.5\%.
+
+\paragraph{The aggregators follow the scorer.}
+Factor graphs built from three different argument writers and scored by Jev give the same answer on 91.1\% of snippets (Cohen's $\kappa = 0.80$), more than the direct answers agree with one another (75.3\%, $\kappa = 0.50$).
+Scoring the same Haiku arguments with Haiku instead of Jev changes the graph's answer on 23.3\% of snippets, and the Haiku-scored graph agrees with Haiku's own direct answer on 89.3\%.
+The decision is therefore driven mainly by the model that scores the arguments, and only weakly by the arguments.
+
+\paragraph{The errors concentrate on quiet professors.}
+In 41 of the 150 snippets the professor produces under 40\% of the words.
+Figure~\ref{fig:quiet} shows that every method drops on these: the four LLMs asked directly average 35.4\% (86.5\% on the other 109), the factor graphs 40.7\% (81.7\%), our grounded extension 42.3\% (80.7\%) and QBAF 40.7\% (83.8\%).
+Only Jev and GLM-5.3 asked directly are not below 50\% (53.7\% and 56.1\%, neither distinguishable from chance at $n = 41$).
+Every method thus relies heavily on who talks more, and neither the factor graph nor our aggregators correct this.
+Predicting from the reasons of a single aspect gives 64.7\%--74.0\%, with no aspect consistently ahead, so reweighting aspects is unlikely to help.
+
+\paragraph{More context helps on quiet professors, partly because they stop being quiet.}
+With 60 extra segments per side the professor's mean share of words in these 41 snippets rises from 0.20 to 0.45, and 22 of them are no longer quiet.
+Accuracy on the 41 rises from 53.7\% to 80.5\% for Jev and from 56.1\% to 68.3\% for GLM-5.3 (Figure~\ref{fig:quiet-context}).
+For Jev the gain is larger where the professor is no longer quiet (86.4\%, $n = 22$) than where the professor is still quiet (73.7\%, $n = 19$); for GLM-5.3 the two are equal (68.2\% and 68.4\%).
+Six-turn excerpts in which the professor mostly listens remain the open problem for all three families.

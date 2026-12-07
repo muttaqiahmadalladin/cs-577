@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Where do the argument graphs and the direct answers disagree on the 150 rebuilt ICSI snippets, and
+"""Method families: direct answers (no arguments); the XOR factor graph of Wu et al. (their method, "Wu graph");
+and our own aggregators over the same arguments (preference-based grounded extension, QBAF, typed-statement graph).
+
+Where do the argument graphs and the direct answers disagree on the 150 rebuilt ICSI snippets, and
 is there a kind of snippet one family gets right and the other does not?
 
 Post hoc and exploratory: every number comes from predictions already stored in results/ (no model
@@ -41,9 +44,9 @@ def load():
     J = {w: {d["id"]: d["answers"] for d in jsonl(ROOT / "results" / f / "jev_scores.jsonl")} for w, f in WRITERS.items()}
     for w in WRITERS:
         P[f"Wu graph: {w}"] = {i: xor(*graph_rows(J[w][i], "all"), rules) for i in ids}
-        P[f"QBAF: {w}"] = {i: "A" if claim_strength(J[w][i], dfquad, False, 0.5) >= 0.5 else "B" for i in ids}
-        P[f"grounded: {w}"] = {i: grounded_decide(strengths_jev(J[w][i]), "preference")[0] for i in ids}
-    P["typed-statement graph"] = {i: xor(typed_arguments(A4[i]), [], rules) for i in ids}
+        P[f"ours, QBAF: {w}"] = {i: "A" if claim_strength(J[w][i], dfquad, False, 0.5) >= 0.5 else "B" for i in ids}
+        P[f"ours, grounded: {w}"] = {i: grounded_decide(strengths_jev(J[w][i]), "preference")[0] for i in ids}
+    P["ours, typed-statement graph"] = {i: xor(typed_arguments(A4[i]), [], rules) for i in ids}
     # The same Haiku arguments scored by Haiku itself instead of Jev (layout as in analyze.py), to separate writer from scorer.
     H = {i: json.load(open(ROOT / "results" / "wu_graph_claude" / "scores" / f"{i}.json"))["aspects"] for i in ids}
     def haiku_rows(i):
@@ -119,7 +122,7 @@ def main():
             print(f"  Wu graph ({w:5s}) vs {ref:14s}  {cell['both_right']:3d} / {cell['only_graph']:2d} / {cell['only_direct']:2d} / {cell['both_wrong']:2d}   p={cell['mcnemar_p']}")
 
     fam = {"direct": [m for m in P if m.startswith("direct")], "Wu graph": [m for m in P if m.startswith("Wu graph")],
-           "all argument methods": [m for m in P if not m.startswith("direct")]}
+           "ours": [m for m in P if m.startswith("ours")], "all argument methods": [m for m in P if not m.startswith("direct")]}
     llm = [m for m in fam["direct"] if m != "direct: Jev"]
     print("\n3. How much do methods agree? (mean pairwise agreement on the answer, Cohen's kappa)")
     out["agreement"] = {}
@@ -191,9 +194,36 @@ def main():
     quiet = X["professor's share of words"] < 0.4; out["quiet_professor"] = {}
     for lab, mask in (("quiet professor is A", quiet & G), ("quiet professor is B", quiet & ~G), ("talkative professor is A", ~quiet & G), ("talkative professor is B", ~quiet & ~G)):
         row = dict(n=int(mask.sum()), jev_direct=round(100 * ok["direct: Jev"][mask].mean(), 1), llm_direct_mean=round(100 * float(np.mean([ok[m][mask].mean() for m in llm])), 1),
-                   wu_graph_mean=round(100 * float(np.mean([ok[m][mask].mean() for m in fam["Wu graph"]])), 1), haiku_scored_graph=round(100 * ok["Haiku args, Haiku scores (graph)"][mask].mean(), 1))
+                   wu_graph_mean=round(100 * float(np.mean([ok[m][mask].mean() for m in fam["Wu graph"]])), 1), haiku_scored_graph=round(100 * ok["Haiku args, Haiku scores (graph)"][mask].mean(), 1),
+                   ours_grounded_mean=round(100 * float(np.mean([ok[m][mask].mean() for m in P if m.startswith("ours, grounded")])), 1),
+                   ours_qbaf_mean=round(100 * float(np.mean([ok[m][mask].mean() for m in P if m.startswith("ours, QBAF")])), 1))
         out["quiet_professor"][lab] = row
         print(f"  {lab:26s} n={row['n']:3d}   Jev direct {row['jev_direct']:5.1f}   LLM direct (mean of 4) {row['llm_direct_mean']:5.1f}   Wu graphs, Jev-scored (mean of 3) {row['wu_graph_mean']:5.1f}   Haiku-scored graph {row['haiku_scored_graph']:5.1f}")
+
+    out["by_word_share"] = {}
+    for lab, mask in (("quiet", quiet), ("talkative", ~quiet)):
+        out["by_word_share"][lab] = dict(n=int(mask.sum()), **{m: round(100 * float(ok[m][mask].mean()), 1) for m in P})
+
+    print("\n10. More context: do quiet professors stay quiet, and does accuracy on them recover? (quiet = under 40% of the words at the original span)")
+    def share(d, key):
+        g = d["professor"]; w = {s: sum(len(t["text"].split()) for t in d[key] if t["speaker"] == s) for s in "AB"}
+        return w[g] / max(1, w["A"] + w["B"])
+    A4c = {c: {d["id"]: d["answers"] for d in jsonl(ROOT / "results" / "jev_arm4.jsonl") if d["cond"] == c} for c in ("fixed", "ctx15", "ctx60")}
+    out["context"] = {}
+    for c, key, zf, lab in (("fixed", "turns_same_span", "zero_shot", "original span"), ("ctx15", "turns_pm15", "zero_shot_ctx15", "15 extra segments per side"), ("ctx60", "turns_pm60", "zero_shot_ctx60", "60 extra segments per side")):
+        sh = np.array([share(d, key) for d in D])
+        jok = np.array([(A4c[c][i]["professor_A"] >= A4c[c][i]["professor_B"]) == (gold[i] == "A") for i in ids])
+        Z = {z["id"]: z for z in jsonl(ROOT / "results" / "glm_run" / f"{zf}.jsonl")}
+        gk = np.array([("A" if Z[i]["p_A"] >= 0.5 else "B") == gold[i] for i in ids])
+        still = quiet & (sh < 0.4); became = quiet & (sh >= 0.4)
+        pc = lambda v, m: round(100 * float(v[m].mean()), 1) if m.sum() else None
+        row = dict(mean_share_quiet=round(float(sh[quiet].mean()), 3), mean_share_talkative=round(float(sh[~quiet].mean()), 3), still_quiet=int(still.sum()), now_talkative=int(became.sum()),
+                   jev=dict(quiet=pc(jok, quiet), talkative=pc(jok, ~quiet), still_quiet=pc(jok, still), now_talkative=pc(jok, became)),
+                   glm=dict(quiet=pc(gk, quiet), talkative=pc(gk, ~quiet), still_quiet=pc(gk, still), now_talkative=pc(gk, became)))
+        out["context"][lab] = row
+        print(f"  {lab:28s} professor's share in the 41 quiet snippets {row['mean_share_quiet']:.2f} (still under 40%: {row['still_quiet']})   "
+              f"Jev quiet {row['jev']['quiet']} / talkative {row['jev']['talkative']}   GLM quiet {row['glm']['quiet']} / talkative {row['glm']['talkative']}   "
+              f"still quiet: Jev {row['jev']['still_quiet']} GLM {row['glm']['still_quiet']}; no longer quiet: Jev {row['jev']['now_talkative']} GLM {row['glm']['now_talkative']}")
 
     dest = ROOT / "results" / "disagreement_analysis.json"
     json.dump(out, open(dest, "w"), indent=1); print("\nwrote", dest)
