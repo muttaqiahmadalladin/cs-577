@@ -9,6 +9,7 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{amsmath}
 
 \title{Who Said What? Speaker Attribution, Argumentation, and Post-Cutoff Generalization in Conversational Power Prediction}
 
@@ -97,8 +98,8 @@ B & professor & Yeah. \\
 \end{table}
 
 \paragraph{The turn-boundary mismatch.}
-In the released text, every displayed turn ends with the first segment of the \emph{next} corpus speaker (Table~\ref{tab:example}).
-If each letter is read as the speaker of the last line of its turns, the letters map one-to-one onto two corpus participants in 128 snippets with a single professor, and the released label names the professor in all 128; however, 7,596 of the 13,185 words (57.6\%) are displayed under the other participant's letter (more than half of the words in 73 of 128 snippets).
+In the released text from the repository of \citet{wu2025power}, every displayed turn (the lines under one \textbf{A:} or \textbf{B:} header) ends with the first segment of the \emph{next} corpus speaker (Table~\ref{tab:example}).
+We matched each turn's letter to the corpus participant who spoke its last line. In 128 snippets with a single professor this gives a one-to-one match between the two letters and two corpus participants, and the released label names the professor in all 128. Under this reading, 7,596 of the 13,185 words (57.6\%) are displayed under the other participant's letter (more than half of the words in 73 of 128 snippets).
 If instead each letter is read by word majority, both A and B map to the same participant in 86 of 128 snippets, and the released gold letter carries more of the professor's words in only 69 of 128.
 In the remaining 23 rows, a letter merges three participants (22) or only one person speaks (1).
 Furthermore, the conversation strings inside the released GPT-3.5 cache (\texttt{all\_obj.pkl}) match \texttt{meeting.csv} byte for byte across all 151 rows, and our exact integer-program solver on those cached scores reproduces the published 54.3\% (82/151) exactly.
@@ -112,21 +113,33 @@ Each snippet is rendered at three context windows: its own segments (\texttt{sam
 \label{sec:method-models}
 
 \paragraph{Direct baselines and heuristics.}
-We evaluate two zero-parameter rules (\emph{More words} and \emph{Longer turns}), a calibrated System One decision model (\textbf{Jev}, \texttt{jev-1.14.0}, queried with ``Is speaker X the professor?'' and ``Does speaker X hold more power?''), four frontier LLMs (\textbf{GPT-6.1 Terra}, \textbf{GLM-5.3}, \textbf{Claude Haiku}, \textbf{Claude Sonnet}), and three open/API models via the Nous inference API (\textbf{Gemma-4-26B} \texttt{gemma-4-26b-a4b-it}, \textbf{Llama-3.3-70B} \texttt{llama-3.3-70b-instruct}, and \textbf{GPT-4o-mini}).
+We evaluate two parameter-free rules (\emph{More words} and \emph{Longer turns}), a calibrated System One decision model (\textbf{Jev}, \texttt{jev-1.14.0}, queried with ``Is speaker X the professor?'' and ``Does speaker X hold more power?''). We also query four frontier LLMs (\textbf{GPT-6.1 Terra}, \textbf{GLM-5.3}, \textbf{Claude Haiku}, \textbf{Claude Sonnet}), and three open/API models via the Nous inference API (\textbf{Gemma-4-26B} \texttt{gemma-4-26b-a4b-it}, \textbf{Llama-3.3-70B} \texttt{llama-3.3-70b-instruct}, and \textbf{GPT-4o-mini}) with a direct zero-shot question asking which speaker has more power.
 
 \paragraph{Wu factor graph and typed-statement graph.}
-We run the \citet{wu2025power} pipeline on the 150 rebuilt snippets using three argument generators: GPT-6.1 Terra (36 calls/snippet), GLM-5.3 (36 calls/snippet), and Claude Haiku (one pass/snippet), scored by Jev and by Haiku.
+We run the \citet{wu2025power} pipeline on the 150 rebuilt snippets using three argument generators separately: GPT-6.1 Terra (36 calls/snippet), GLM-5.3 (36 calls/snippet), and Claude Haiku (one pass/snippet). All arguments are scored by Jev, and Haiku's arguments are also scored by Haiku.
 We solve the 98-variable binary factor graph (reason weight 20, rebuttal weight 18, relation weight 1) exactly via PuLP/CBC integer linear programming across three ablations: \emph{Reasons only}, \emph{+Rebuttals}, and \emph{All relations}.
 We also test a \emph{Typed-statement factor graph} that replaces open-ended generation with 24 fixed behavioral yes/no questions per snippet scored by Jev.
 
 \paragraph{Dung grounded extension, QBAF, and debate judge.}
-Over the same 48 generated arguments per snippet (reason strength $P(\textrm{valid})\cdot P(\textrm{grounded})$, rebuttal strength $P(\textrm{counters})\cdot P(\textrm{grounded})$), we evaluate:
-(1) Dung's grounded labeling \citep{dung1995acceptability} under our originally proposed unweighed attack graph and under a \emph{preference-based} attack relation where an attacker succeeds only if its score is at least as large as its target's, plus a cross-validated search over 288 score-threshold policies (Appendix~\ref{sec:grounded});
-(2) 24 gradual QBAF variants \citep{freedman2025argllm} combining DF-QuAD and Quadratic Energy semantics, flat vs.\ aspect-grouped graphs, and uniform vs.\ Jev priors; and
-(3) a self-debate judge \citep{khan2024debating} where GLM-5.3 reads the transcript plus all 24 reasons and 24 rebuttals in both presentation orders (A-first and B-first).
+Over the same 48 generated arguments per snippet (12 reasons and 12 rebuttals per speaker), a reason has strength $P(\textrm{valid})\cdot P(\textrm{grounded})$ and a rebuttal has strength $P(\textrm{counters})\cdot P(\textrm{grounded})$. We use these scores in three ways.
+
+\textbf{(1) Dung's grounded labeling} \citep{dung1995acceptability}. In our originally proposed unweighted attack graph, the speaker with more \textsc{in} reasons is predicted. However, every rebuttal attacks its reason and nothing attacks a rebuttal, so no reason is ever \textsc{in}. We therefore use a \emph{preference-based} attack relation, in which an attack succeeds only if the attacker's strength is at least as large as its target's; the rest of the grounded labeling is unchanged. We also run a cross-validated search over 288 score-threshold policies (Appendix~\ref{sec:grounded}).
+
+\textbf{(2) Gradual argumentation.} We build a quantitative bipolar argumentation framework (QBAF) \citep{freedman2025argllm} for the claim ``A has more power than B'': reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason. A gradual semantics combines the argument strengths into one strength for the claim, and A is predicted when it is at least 0.5. We vary three settings: the semantics (DF-QuAD or Quadratic Energy), the graph structure (flat or aspect-grouped), and the claim's starting score (uniform or the direct Jev answer). With the three argument generators this gives 24 variants (formulas in Appendix~\ref{sec:qbaf}).
+
+\textbf{(3) Self-debate judge} \citep{khan2024debating}. GLM-5.3 reads the transcript plus its own 24 reasons and 24 rebuttals in both presentation orders (A-first and B-first) and is asked which speaker has more power.
 
 \subsection{Perturbation Suite and Post-Cutoff SCOTUS OT2026 Dataset}
 \label{sec:method-scotus}
+
+\paragraph{SCOTUS OT2026 construction and masking.}
+Because the ICSI corpus has been public since 2003, older LLMs cannot guarantee zero exposure.
+We therefore collected all 13 official same-day oral argument transcripts posted on \texttt{supremecourt.gov} for the October and November 2026 sittings (argued 2026-10-05 through 2026-11-10; pinned by SHA-256).
+Every turn carries an official court-reporter speaker header (\texttt{CHIEF JUSTICE ROBERTS:}, \texttt{JUSTICE KAGAN:}, \texttt{MR.\ WESSLER:}), making institutional role an objective fact: a Justice holds higher institutional power than an advocate at the lectern \citep{danescu2012echoes}.
+We filter out procedural openings (``may it please the Court'') and short Chief Justice transitions, then extract maximal non-overlapping dialogues between two speakers, keeping those with $\geq 4$ turns, $\geq 2$ turns per speaker, and $\geq 40$ words. For consistency, we cap each dialogue at 6 turns to match the ICSI median.
+This yields \textbf{333 non-overlapping snippets} across 13 cases. We split the dataset by court case: the development set contains 70 snippets from 3 cases and the test set 263 snippets from the remaining 10 cases, with no shared advocates; a seeded assignment places the Justice at A in 166 snippets and at B in 167.
+In \texttt{snippets\_masked.jsonl}, headers become \texttt{A:}/\texttt{B:}, in-text references to the focal speakers become \texttt{Speaker A}/\texttt{Speaker B}, any other Justice or advocate name becomes \texttt{[PERSON]}, and honorifics (\texttt{Your Honor}, \texttt{Mr.\ Chief Justice}, vocative \texttt{Counsel,}) become \texttt{[ADDRESS]} to mask power.
+An automated regex leak verifier confirms \textbf{0} remaining current-Justice titles, honorifics, or non-citation participant surnames across all 333 snippets.
 
 \paragraph{Grammar and label-swap perturbations.}
 To test whether predictions depend on fragile punctuation cues or speaker-letter position, we apply deterministic, label-preserving transforms (\texttt{scripts/perturb\_and\_metrics.py}): \texttt{no\_commas} (strip all commas), \texttt{extra\_commas} (insert random commas after 15\% of $>3$-letter words), \texttt{no\_disfluencies} (strip \emph{uh/um}, dashes, and immediate word repetitions), and \texttt{letter\_swap} (swap $A \leftrightarrow B$ throughout and map predictions back).
@@ -142,15 +155,6 @@ We run all 150 ICSI snippets and 150 SCOTUS-masked snippets drawn with a fixed s
 A text edit acts on the aggregators only through the scores it changes.
 To compare how much each aggregator amplifies or damps such changes without new model calls, we add logit-space noise to the stored Jev scores of the ICSI same-span runs and count decision flips (\texttt{score\_noise\_\allowbreak robustness.py}; 8 draws per setting).
 \emph{Independent} noise adds $\mathcal{N}(0,\sigma)$ to every score; \emph{correlated} noise also adds one shared shift $\mathcal{N}(0,\sigma)$ to every score about the same speaker (with $\mathcal{N}(0,\sigma/2)$ of its own), imitating an edit that changes how one speaker reads overall.
-
-\paragraph{SCOTUS OT2026 construction and masking.}
-Because the ICSI corpus has been public since 2003, older LLMs cannot guarantee zero exposure.
-We therefore harvest all 13 official same-day oral argument transcripts posted on \texttt{supremecourt.gov} for the October and November 2026 sittings (argued 2026-10-05 through 2026-11-10; pinned by SHA-256).
-Every turn carries an official court-reporter speaker header (\texttt{CHIEF JUSTICE ROBERTS:}, \texttt{JUSTICE KAGAN:}, \texttt{MR.\ WESSLER:}), making institutional role an objective fact: a Justice holds higher institutional power than an advocate at the lectern \citep{danescu2012echoes}.
-We filter out procedural openings (``may it please the Court'') and short Chief Justice transitions, then extract maximal non-overlapping dyadic runs ($\ge 4$ turns, $\ge 2$ turns per speaker, $\ge 40$ words, capped at 6 turns to match the ICSI median).
-This yields \textbf{333 non-overlapping snippets} across 13 cases (split by case into 70 \texttt{dev} across 3 cases and 263 \texttt{test} across 10 cases, with zero shared advocates and a seeded 50/50 assignment of the Justice to A in 166 and B in 167).
-In \texttt{snippets\_masked.jsonl}, headers become \texttt{A:}/\texttt{B:}, in-text references to the focal speakers become \texttt{Speaker A}/\texttt{Speaker B}, any other Justice or advocate name becomes \texttt{[PERSON]}, and honorifics (\texttt{Your Honor}, \texttt{Mr.\ Chief Justice}, vocative \texttt{Counsel,}) become \texttt{[ADDRESS]}.
-An automated regex leak verifier confirms \textbf{0} remaining current-Justice titles, honorifics, or non-citation participant surnames across all 333 snippets.
 
 \section{Results}
 \label{sec:results}
@@ -186,7 +190,7 @@ Adding surrounding transcript segments raises Jev to 84.7\% at $\pm 15$ ($p=0.00
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{llrrrrr}
 \toprule
-Args. & Scores & Dir. & Reas. & +Reb. & All & Gr. \\
+Arg gen. & Scorer & Dir. & Reas. & +Reb. & All & Gr. \\
 \midrule
 Terra & Jev & 72.7 & 66.7 & 72.0 & 72.0 & 70.0 \\
 GLM-5.3 & Jev & 73.3 & 71.3 & 70.7 & 69.3 & 67.3 \\
@@ -396,6 +400,9 @@ With additional time, we would extend this work along three concrete horizons:
 \item \textbf{6 Months (Post-Cutoff Academic Meeting Corpus).} Because SCOTUS oral arguments invert the verbosity--power correlation of research meetings, a definitive domain-matched contamination test requires recording and transcribing fresh, IRB-consented university research group meetings with verified speaker diarization and balanced professor/student roles.
 \end{itemize}
 
+\section*{Disclosure}
+In this project we used Claude Fable to help us find the off-by-one speaker misalignment in the released ICSI snippets. We also used it to help set up the experiments for our methods: Dung's grounded labeling with unweighted and preference-based attacks, the System One decision model Jev, gradual argumentation with QBAF variants, and the \citet{wu2025power} factor graph on the rebuilt dataset. We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
+
 \bibliography{references}
 
 \appendix
@@ -526,5 +533,73 @@ Meetings were split at random into a development half and a test half; the best 
 Over 500 splits the selected policy averages 69.7\% and the direct question 71.5\%; the selected policy is ahead in 133 of 500 splits (mean difference $-1.8$ points, middle 95\% of splits $-11.2$ to $+3.8$).
 On all 150 snippets the policies range from 82 to 111 correct with a median of 99, against 107 for the direct question.
 The same search over GLM's arguments gives 67.1\% for the selected policy against 71.5\%, ahead in 41 of 500 splits, with policies ranging from 89 to 108 correct.
+
+\section{Gradual argumentation (QBAF): formulas}
+\label{sec:qbaf}
+
+The claim is ``A has more power than B'' with starting score $b$. Reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason.
+For speaker $X$ and reason $i$ (12 per speaker), $s_{X,i}$ is the strength of the reason and $a_{X,i}$ the strength of its rebuttal, as defined in Appendix~\ref{sec:grounded}.
+
+\paragraph{DF-QuAD.}
+DF-QuAD pools a list of argument strengths using
+\[
+F(x_1,\ldots,x_n)=1-\prod_{i=1}^{n}(1-x_i).
+\]
+We first apply the rebuttal to its target reason, giving the adjusted
+strength $r^{\mathrm{DF}}_{X,i}=s_{X,i}(1-a_{X,i})$.
+Let $\mathbf{r}^{\mathrm{DF}}_X$ be the list of adjusted strengths
+for speaker $X$. In the flat graph, we pool the 12 adjusted reasons
+for each speaker separately. The difference between pooled support
+and pooled attack is
+\[
+d=F(\mathbf{r}^{\mathrm{DF}}_A)-F(\mathbf{r}^{\mathrm{DF}}_B).
+\]
+The final strength of the claim is
+\[
+\sigma_{\mathrm{DF}}=
+\left\{
+\begin{array}{ll}
+b+(1-b)d & \mbox{if } d\geq 0,\\
+b+bd     & \mbox{if } d<0.
+\end{array}
+\right.
+\]
+
+\paragraph{Quadratic Energy.}
+Quadratic Energy uses $h(x)=x^2/(1+x^2)$ for $x\geq 0$.
+Applying a rebuttal to its target reason gives the adjusted strength
+$r^{\mathrm{QE}}_{X,i}=s_{X,i}(1-h(a_{X,i}))$.
+In the flat graph, the energy is the difference between the sums of
+the adjusted strengths for A and B.
+\[
+E=\sum_{i=1}^{12}r^{\mathrm{QE}}_{A,i}
+  -\sum_{i=1}^{12}r^{\mathrm{QE}}_{B,i}.
+\]
+The final strength of the claim is
+\[
+\sigma_{\mathrm{QE}}=
+\left\{
+\begin{array}{ll}
+b+(1-b)h(E) & \mbox{if } E\geq 0,\\
+b-bh(-E)    & \mbox{if } E<0.
+\end{array}
+\right.
+\]
+
+\paragraph{Aspect-grouped graphs.}
+We first apply the chosen formula within each aspect, using a starting
+score of $0.5$ and three adjusted reasons per speaker. An aspect score
+$u>0.5$ supports the main claim with strength $2(u-0.5)$, and an aspect
+score $u<0.5$ attacks it with strength $2(0.5-u)$. An aspect score of
+$0.5$ contributes zero. We then apply the same formula to these
+aspect-level strengths using the claim's starting score $b$.
+
+\paragraph{Priors and prediction.}
+The uniform prior sets $b=0.5$. The Jev prior uses Jev's normalized
+direct score for A being the professor. Each configuration produces
+one final claim score. A is predicted when that score is at least
+$0.5$, and B is predicted otherwise. We evaluate both formulas, both
+graph structures, and both priors for each of the three argument
+generators, giving 24 runs.
 
 \end{document}
