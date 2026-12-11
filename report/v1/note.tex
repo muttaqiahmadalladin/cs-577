@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+
+\usepackage[preprint]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{amsmath}
+\usepackage{xcolor}
+
+% Every result below is a macro from numbers.tex, written by scripts/v1_numbers.py. Do not type numbers by hand.
+\input{numbers}
+
+% Open items that must be settled before this is posted. They print in red so they cannot be missed.
+% When all are resolved, delete each \todo{...} call; the build then has no red text.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[TO RESOLVE: #1]}}}
+
+\title{A Speaker-Attribution Mismatch in a Conversational Power Benchmark:\\ Audit, a Rebuilt ICSI Test Set, and a Re-evaluation of Argument Aggregation}
+
+\author{Muttaqi Ahmad Alladin$^{*}$ \\
+  Purdue University \And
+  Krish Patel$^{*}$ \\
+  Purdue University \And
+  Jiwon Kim$^{*}$ \\
+  Purdue University}
+
+\begin{document}
+\maketitle
+\begingroup\renewcommand{\thefootnote}{$*$}\footnotetext{These authors contributed equally.}\endgroup
+
+\begin{abstract}
+\citet{wu2025power} ask which of two speakers in a short excerpt from the ICSI Meeting Corpus is the professor, and report accuracies near 50\% for PhD judges, GPT-3.5, and a factor graph over LLM-written arguments.
+We locate all \VNumReleased{} released test snippets in the corpus and compare the speaker letter each line is displayed under with the corpus participant who said it.
+Under the reading of the letters that makes the released labels correct, \VAuditPct\% of the words are displayed under the other speaker's letter.
+We rebuild \VNumRebuilt{} of the snippets with speakers taken from the corpus and release the build.
+On the rebuilt snippets, four language models and a decision model asked directly identify the professor in \VAccJevPower\%--\VAccSonnet\% of cases against a \VPctProfA\% majority baseline, while three smaller models (\VAccFourOMini\%--\VAccGemma\%) and two word-count rules (\VAccWords\%--\VAccTurns\%) are not significantly above it.
+For the argument writers and scorers we tested, aggregating generated arguments with the factor graph of \citet{wu2025power}, with a preference-based grounded extension, or with gradual argumentation did not differ significantly from asking a model directly, in either direction.
+With \VNumRebuilt{} snippets these comparisons have low power, and we tested no small model as an argument writer.
+\end{abstract}
+
+\section{Introduction}
+
+\citet{wu2025power} study whether a model can tell who holds institutional power in a conversation.
+Their test set is \VNumReleased{} short two-speaker excerpts from the ICSI Meeting Corpus \citep{janin2003icsi}, with the professor taken as the higher-power speaker.
+They report 46.3\% accuracy for six PhD judges, 49.0\% for zero-shot GPT-3.5, and 54.3\% for their method, in which an LLM writes reasons and rebuttals for each speaker and a factor graph selects a consistent set.
+
+This note reports four things about that test set and one about the method.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item In the released file \texttt{meeting.csv}, the speaker letters and the labels disagree: under the reading of the letters for which the labels name the professor, \VAuditPct\% of the words appear under the other speaker's letter (Section~\ref{sec:audit}).
+\item The published factor-graph accuracy was computed on this text: the released argument cache was generated from it, and solving the graph on that cache reproduces 54.3\% exactly (Section~\ref{sec:audit}).
+\item We release a rebuilt set of \VNumRebuilt{} snippets whose speakers come from the corpus, with a deterministic build from public sources (Section~\ref{sec:rebuild}).
+\item On the rebuilt set, the stronger models we asked directly are well above the majority baseline; the same decision model scores below it on the released text (Section~\ref{sec:direct}).
+\item For the models we tested, aggregating generated arguments did not differ significantly from asking directly (Section~\ref{sec:agg}).
+\end{enumerate}
+Section~\ref{sec:limits} states what we do not claim.
+\todo{Add one sentence on contact with the authors of the released file only once it is confirmed in writing, for example: ``We reported these observations to the authors on [date]; they [response].'' Until then this note says nothing about their position.}
+
+\section{The Released File}
+\label{sec:audit}
+
+\paragraph{Locating the snippets.}
+The released \texttt{meeting.csv}\footnote{\url{https://github.com/kandicew/social-reasoning}, commit \texttt{fed11b6}, \texttt{data/meeting.csv}.} has \VNumReleased{} rows, each a dialogue between speakers A and B and a label naming the higher-power speaker (A in \VCorRelAlways{} rows, \VAccRelAlways\%).
+We compare it with the original ICSI transcripts, which give a participant ID for every segment, and with the corpus metadata, which gives each participant's education level.
+After removing markup, the lines of each released snippet equal a run of consecutive corpus segments in exactly one place, for all \VAuditLocated{} snippets, across \VAuditMeetings{} meetings.
+This step uses only the released text and not its labels.
+It gives, for every displayed line, the participant who said it.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Shown & Said by & Text \\
+\midrule
+A & professor & Uh, maybe you have to\ldots \\
+A & other & Mm-hmm. \\
+B & professor & but - \\
+A & other & Yeah, I guess. \\
+B & professor & Yeah. \\
+A & professor & do you have any way of\ldots \\
+A & other & Mmm. \\
+B & other & No, we don't. \\
+B & professor & Yeah. \\
+\bottomrule
+\end{tabular}
+\caption{Released snippet 0 (meeting Bro025, 1273.5\,s, abridged). ``Shown'' is the letter in \texttt{meeting.csv}; ``Said by'' is the role of the corpus participant. The released label is B.}
+\label{tab:example}
+\end{table}
+
+\paragraph{What the letters show.}
+In the released text, each displayed turn (the lines under one \textbf{A:} or \textbf{B:} header) ends with the first segment of the next corpus speaker (Table~\ref{tab:example}).
+A letter therefore does not stand for one participant throughout a snippet, and there are two ways to read it.
+
+\emph{Reading 1: a letter is the speaker of the last line of its turns.}
+The two letters then map one-to-one onto two participants, exactly one of them a professor, in \VAuditOneToOne{} snippets, and the released label names the professor in all \VAuditLabelOk.
+Under this reading \VAuditWrongWords{} of \VAuditWords{} words (\VAuditPct\%) are displayed under the other participant's letter.
+More than half of the words are in \VAuditHeavy{} of the \VAuditOneToOne{} snippets, at least one word is in \VNumAnyMisplaced, and the median share is \VMedianMisplacedPct\%.
+
+\emph{Reading 2: a letter is whoever says most of the words shown under it.}
+The released label then names the letter carrying most of the professor's words in \VAuditMajorityOk{} of the \VAuditOneToOne{} snippets.
+
+Under either reading, the displayed speech and the labels disagree for about half of the material.
+In the remaining 23 snippets a letter covers both participants (\VNumReassigned) or only one participant speaks (\VNumDropped).
+Appendix~\ref{sec:appendix} lists every snippet.
+
+\paragraph{The published factor-graph result was computed on this text.}
+The release includes a cache of the GPT-3.5 arguments and scores.
+The conversation stored with each cached snippet equals the corresponding row of \texttt{meeting.csv} for all \VNumReleased.
+We reimplemented the factor graph as an integer program that is solved exactly; on the cached scores it gives \VCorRelXor{} of \VNumReleased{} correct (\VAccRelXor\%), the published figure.
+Always answering A scores \VCorRelAlways{} of \VNumReleased{} (\VAccRelAlways\%) on the same file.
+
+\paragraph{What we do not know.}
+The code that produced the snippets is not in the public repository, so we do not know which step produced the mismatch.
+We also do not know what text the human judges of \citet{wu2025power} saw, or what text produced the reported GPT-3.5 zero-shot figure.
+
+\section{The Rebuilt Set}
+\label{sec:rebuild}
+
+We rebuild each snippet from the corpus segments it was located at.
+Consecutive segments by the same participant form one turn.
+The professor is the participant whose education field in the corpus metadata is \texttt{Professor}.
+We keep snippets with exactly one professor and at least two speakers, which drops the one single-speaker snippet and leaves \VNumRebuilt.
+In the \VNumKept{} snippets where Reading~1 gives a one-to-one mapping we keep that mapping, so the labels stay comparable with the released ones; in the other \VNumReassigned{} the first of the two speakers to talk is A.
+The professor is A in \VNumProfA{} snippets (\VPctProfA\%), and the label differs from the released label in \VNumLabelDiffers.
+\VThirdSame{} snippets contain a few lines from a third participant, shown as C.
+
+The build is a deterministic function of the released file and two public corpus archives, each pinned by SHA-256, and a check option confirms that it regenerates the committed set byte for byte.
+The repository also holds each snippet with 15 and with 60 further corpus segments on each side.
+All results in this note use the original span unless stated.
+
+\section{Asking Directly}
+\label{sec:direct}
+
+\paragraph{Setup.}
+On the rebuilt snippets we evaluate two rules with no parameters (the speaker with more words, and the speaker with longer turns) and eight models.
+\VNumDirectLlm{} are language models asked which of A and B has more power, the question of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Sonnet, Claude Haiku, Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini.
+The eighth is Jev (\texttt{jev-1.14.0}, TypeSafe AI, queried in November 2026), a hosted decision model that returns a probability for a yes/no question about a supplied text and does not generate text.
+Jev was asked both ``Does speaker X hold more power?'' and ``Is speaker X the professor?'', and its request states that exactly one of the two speakers is a professor.
+The models were queried through different interfaces (one request per snippet for Terra and GLM-5.3, batched requests for the others), and GLM-5.3 ran at its lowest reasoning effort; we did not vary these settings.
+Prompts and every raw answer are in the repository.
+All paired tests are exact two-sided McNemar tests.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Method & Asked & Corr. & Acc. & 95\% CI & vs.\ A \\
+\midrule
+\VTableDirect
+\bottomrule
+\end{tabular}%
+}
+\caption{The \VNumRebuilt{} rebuilt snippets at the original span. `Asked' is the question put to the model. `Corr.' is the number correct, `95\% CI' a Wilson interval for the accuracy (\%). `vs.\ A' gives snippets won/lost against always answering A and the McNemar $p$.}
+\label{tab:direct}
+\end{table}
+
+\paragraph{Results.}
+Table~\ref{tab:direct} gives the results.
+Jev and three of the language models (Terra, GLM-5.3, Sonnet) score \VAccJevPower\%--\VAccSonnet\% and are significantly above the \VPctProfA\% majority baseline.
+Haiku (\VAccHaiku\%) and the two word-count rules (\VAccWords\% and \VAccTurns\%) are above it but not significantly, and the three smaller models (\VAccFourOMini\%--\VAccGemma\%) are not distinguishable from it.
+A 95\% interval on any single accuracy here is about $\pm\VWilsonHalfWidth$ points, so the ordering among the models is not established.
+The word-count rules score about as well as Haiku, so these accuracies should not be read as evidence of social reasoning.
+
+\paragraph{The same model on the released and the rebuilt text.}
+On the \VNumRebuilt{} snippets present in both sets, Jev's professor question is correct in \VCorRelJevSame{} on the released text and labels and in \VCorJev{} on the rebuilt ones (\VJevRebuiltVsRelW{} snippets gained, \VJevRebuiltVsRelL{} lost, $p\VJevRebuiltVsRelP$).
+The more-words rule goes from \VCorRelWordsSame{} to \VCorWords{} correct.
+On the full released file Jev scores \VAccRelJev\% (\VCorRelJev{} of \VNumReleased), below always answering A.
+
+\paragraph{Longer excerpts.}
+With 15 or 60 further segments on each side Jev reaches \VAccJevCtxFifteen\% and \VAccJevCtxSixty\%.
+Those excerpts contain other speakers in \VThirdCtxFifteen{} and \VThirdCtxSixty{} of the \VNumRebuilt{} snippets, so they are a different task from the two-speaker one, and we do not analyze them further here.
+
+\section{Aggregating Arguments}
+\label{sec:agg}
+
+\paragraph{Setup.}
+We run the pipeline of \citet{wu2025power} on the rebuilt snippets.
+For each of four aspects of the conversation (style, content, coordination, engagement), a model writes three reasons that each speaker holds more power and one rebuttal for every reason: 24 reasons and 24 rebuttals per snippet.
+Three models wrote arguments: GPT-6.1 Terra and GLM-5.3 with the original prompt templates, one request per summary, list of reasons, and rebuttal (36 requests per snippet), and Claude Haiku in a single pass per snippet.
+Each argument is then scored for validity and grounding, each rebuttal for whether it counters its reason, and pairs of reasons for similarity and contradiction.
+Jev scored all three sets of arguments; Haiku also scored its own, with stated probabilities.
+This differs from the original, which used GPT-3.5 for both steps and token probabilities for the scores.
+
+We aggregate the scored arguments in three ways.
+(1)~\emph{The factor graph of \citet{wu2025power}}, with their rule file and weights, solved exactly as an integer program, in their three variants: reasons only, reasons and rebuttals, and all relations.
+(2)~\emph{A preference-based grounded extension} \citep{dung1995acceptability,amgoud2002reasoning}: a rebuttal defeats its reason, and a reason defeats an opposing reason, only if it is at least as strong; the speaker with more accepted reasons is predicted (Appendix~\ref{sec:methods}).
+(3)~\emph{Gradual argumentation} \citep{freedman2025argllm}: the reasons and rebuttals form a quantitative bipolar argumentation framework for the claim that A has more power, evaluated under DF-QuAD \citep{rago2016dfquad} or Quadratic Energy \citep{potyka2018continuous}, in \VNumQbaf{} fixed variants (Appendix~\ref{sec:methods}).
+None of the three calls a model; each is a function of the stored scores.
+
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+& & & \multicolumn{3}{c}{Factor graph} & & \multicolumn{2}{c}{vs.\ writer asked directly} \\
+\cmidrule(lr){4-6}\cmidrule(lr){8-9}
+Arguments by & Scores by & Direct & Reasons & +Rebuttals & All & Grounded & Graph (All) & Grounded \\
+\midrule
+\VTableAgg
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on the \VNumRebuilt{} rebuilt snippets at the original span. `Direct' is the argument writer asked directly (Table~\ref{tab:direct}). The last two columns give snippets won/lost by the aggregate against that direct answer and the McNemar $p$.}
+\label{tab:agg}
+\end{table*}
+
+\paragraph{Results.}
+Table~\ref{tab:agg} gives the results.
+The full factor graph scores \VGraphAllLo\%--\VGraphAllHi\% and the grounded extension \VGroundedLo\%--\VGroundedHi\%, against \VWriterLo\%--\VWriterHi\% for the same writers asked directly and \VAccJev\% for Jev asked directly.
+The differences go in both directions.
+With Terra's and GLM-5.3's arguments the aggregates are level with or below the direct answer; with Haiku's arguments scored by Jev they are nominally above Haiku's direct answer (\VGraphHaikuJevVsWriterW/\VGraphHaikuJevVsWriterL{} for the full graph, \VGroundedHaikuJevVsWriterW/\VGroundedHaikuJevVsWriterL{} for the grounded extension) and level with Jev's (\VGraphHaikuJevVsJevW/\VGraphHaikuJevVsJevL{} and \VGroundedHaikuJevVsJevW/\VGroundedHaikuJevVsJevL).
+Across \VNumAggComparisons{} paired comparisons (for each of the four pipelines, the three graph variants and the grounded extension against the writer's direct answer, and the full graph and the grounded extension against Jev's), the aggregate is ahead in \VNumAggAhead, behind in \VNumAggBehind, and tied in \VNumAggTied; the smallest $p$ is \VAggMinP, before any correction for multiple comparisons.
+The \VNumQbaf{} gradual-argumentation variants score \VQbafLo\%--\VQbafHi\%; \VNumQbafAhead{} are nominally ahead of Jev's direct answer and none differs from it significantly (smallest $p=\VQbafMinP$).
+
+We therefore find no significant difference, in either direction, between aggregating arguments and asking directly.
+This is weaker than a finding that aggregation does not help.
+With \VNumRebuilt{} snippets and \VDiscordantLo{} to \VDiscordantHi{} discordant pairs per comparison, a true difference of a few points would not be detected.
+
+\section{Limitations and Scope}
+\label{sec:limits}
+
+\paragraph{What this note does not claim.}
+We do not claim to know why the released letters and labels disagree, or what the human judges saw.
+We do not claim that the conclusions of \citet{wu2025power} are wrong: we report what the released file contains and what the same kinds of method score once the speakers are taken from the corpus.
+We make no claim about model size.
+The smallest argument writer we tested is Claude Haiku, and no open-weight model wrote arguments; whether aggregation helps small models, as it might, is untested here.
+We did not rerun GPT-3.5, the model of the original study, on the rebuilt text.
+
+\paragraph{Limitations.}
+\emph{Size.} \VNumRebuilt{} snippets support only coarse comparisons (Sections~\ref{sec:direct} and~\ref{sec:agg}).
+\emph{Speakers.} Only \VNumProfessors{} professors appear, and one is the professor in \VTopProfessorSnippets{} snippets; on the other \VOtherProfessorSnippets{} Jev scores \VJevOtherProfessors\%.
+\emph{Exposure.} The ICSI corpus has been public since 2004, so the models may have seen these meetings in training, and we cannot rule out that this contributes to their accuracy.
+\emph{Label.} The label is an education field in the corpus metadata, a proxy for institutional role and not an annotation of perceived power.
+\emph{Position.} Jev is correct in \VJevWhenA\% of snippets where the professor is A and \VJevWhenB\% where the professor is B, and factor graphs scored by Jev inherit its scores.
+\emph{Questions.} Jev was told that one speaker is a professor and the language models were not, so its row in Table~\ref{tab:direct} is not a like-for-like comparison with theirs.
+\emph{Pipeline.} Our scores come from Jev or from stated probabilities, not GPT-3.5 token probabilities, and the Haiku arguments were written in one pass; our factor-graph numbers are for these variants of the pipeline.
+\emph{Settings.} Each model was run once, at one setting.
+
+\section*{Data and Code}
+The rebuilt snippets, the build, every model output, and the scripts are at \url{https://github.com/muttaqiahmadalladin/cs-577} and archived at DOI \texttt{10.5281/zenodo.24327838}.
+\todo{Confirm this is the all-versions Zenodo DOI, and cut a release that contains this note's branch before posting.}
+Every number in this note is written by \texttt{scripts/v1\_numbers.py} from the stored outputs; no step calls a model.
+The released \texttt{meeting.csv} belongs to its authors and is downloaded at build time, not redistributed.
+The ICSI Meeting Corpus is distributed under CC~BY~4.0.
+
+\section*{Disclosure}
+We used Claude (Anthropic) to help find the speaker misalignment in the released snippets, to help set up and run the experiments, and to help draft this note.
+We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts.
+
+\bibliography{references}
+
+\appendix
+\onecolumn
+
+\section{Every released snippet against the rebuilt set}
+\label{sec:appendix}
+
+Table~\ref{tab:appendix} has one row for each of the \VNumReleased{} released snippets.
+\textbf{ID} is the row index in the released \texttt{meeting.csv}.
+\textbf{Meeting} and \textbf{Start} give the ICSI meeting and the start time in seconds of the snippet's first corpus segment.
+\textbf{Seg.}\ and \textbf{Words} are the numbers of corpus segments and words in the snippet.
+\textbf{Misplaced} is the number of words displayed under the other participant's letter under Reading~1, and \textbf{\%} is that number as a share of the snippet's words; both are blank when the letters do not map one-to-one onto two participants.
+\textbf{Rel.}\ is the released label and \textbf{Reb.}\ is the professor's letter in the rebuilt set, marked $\dagger$ where the two differ.
+\textbf{Letters} says whether the rebuilt letters follow the released ones (kept) or the first of the two speakers to talk was made A (reassigned).
+The same rows are in \texttt{data/released\_vs\_rebuilt.csv} in the repository.
+
+{\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{longtable}{rlrrrrrcclp{3.9cm}}
+\caption{Every released snippet against the rebuilt set.}\label{tab:appendix}\\
+\toprule
+ID & Meeting & Start & Seg. & Words & Misplaced & \% & Rel. & Reb. & Letters & Note \\
+\midrule
+\endfirsthead
+\toprule
+ID & Meeting & Start & Seg. & Words & Misplaced & \% & Rel. & Reb. & Letters & Note \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{appendix_table}
+\end{longtable}
+}
+
+\section{Aggregation methods: definitions}
+\label{sec:methods}
+
+Each snippet has 24 reasons, three per speaker per aspect, and one rebuttal for every reason.
+A reason for X supports the claim that X holds more power.
+A reason has strength $P(\textrm{valid})\cdot P(\textrm{grounded})$.
+A rebuttal has strength $P(\textrm{counters its reason})\cdot P(\textrm{grounded})$ under Jev's scores and $P(\textrm{valid})\cdot P(\textrm{grounded})$ under Haiku's.
+
+\paragraph{Preference-based grounded extension.}
+A rebuttal attacks its reason if it is at least as strong, and a reason attacks an opposing reason if it is strictly stronger.
+The grounded labelling \citep{dung1995acceptability} is the least fixed point of two rules: an argument is \textsc{in} when every attacker is \textsc{out}, and \textsc{out} when at least one attacker is \textsc{in}.
+The speaker with more \textsc{in} reasons is predicted; ties go to the larger sum of reason strengths, then to A.
+Without the strength condition, every rebuttal is unattacked and therefore \textsc{in}, every reason is \textsc{out}, and the decision falls to the tie-break in every snippet, which is why we use the preference-based relation.
+
+\paragraph{Gradual argumentation.}
+The claim is ``A has more power than B'' with starting score $b$.
+Reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason.
+For speaker $X$ and reason $i$, $s_{X,i}$ is the strength of the reason and $a_{X,i}$ the strength of its rebuttal.
+
+\emph{DF-QuAD} pools a list of strengths with $F(x_1,\ldots,x_n)=1-\prod_{i}(1-x_i)$.
+A rebuttal lowers its reason to $r_{X,i}=s_{X,i}(1-a_{X,i})$.
+With $d=F(\mathbf{r}_A)-F(\mathbf{r}_B)$, the strength of the claim is $b+(1-b)d$ if $d\geq 0$ and $b+bd$ otherwise.
+
+\emph{Quadratic Energy} uses $h(x)=x^2/(1+x^2)$.
+A rebuttal lowers its reason to $r_{X,i}=s_{X,i}(1-h(a_{X,i}))$.
+With $E=\sum_i r_{A,i}-\sum_i r_{B,i}$, the strength of the claim is $b+(1-b)h(E)$ if $E\geq 0$ and $b-b\,h(-E)$ otherwise.
+
+In the \emph{flat} structure all 12 reasons per speaker act on the claim.
+In the \emph{aspect-grouped} structure the formula is first applied within each aspect from a starting score of $0.5$; an aspect score $u>0.5$ then supports the claim with strength $2(u-0.5)$ and a score $u<0.5$ attacks it with strength $2(0.5-u)$.
+The starting score $b$ is either $0.5$ or Jev's direct probability that A is the professor.
+A is predicted when the claim's strength is at least $0.5$.
+Two formulas, two structures, and two starting scores, for each of the three sets of arguments scored by Jev, give the \VNumQbaf{} variants; all are reported and none was selected on the test set.
+
+\end{document}

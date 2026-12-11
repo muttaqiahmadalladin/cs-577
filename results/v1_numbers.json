@@ -1,0 +1,536 @@
+{
+ "direct_always_a": {
+  "correct": 85,
+  "n": 150,
+  "accuracy": 56.7,
+  "wilson_95": [
+   48.7,
+   64.3
+  ]
+ },
+ "direct_words": {
+  "correct": 100,
+  "n": 150,
+  "accuracy": 66.7,
+  "wilson_95": [
+   58.8,
+   73.7
+  ],
+  "vs_always_A": {
+   "wins": 44,
+   "losses": 29,
+   "mcnemar_p": 0.1006
+  }
+ },
+ "direct_turns": {
+  "correct": 102,
+  "n": 150,
+  "accuracy": 68.0,
+  "wilson_95": [
+   60.2,
+   74.9
+  ],
+  "vs_always_A": {
+   "wins": 43,
+   "losses": 26,
+   "mcnemar_p": 0.0533
+  }
+ },
+ "direct_fouromini": {
+  "correct": 93,
+  "n": 150,
+  "accuracy": 62.0,
+  "wilson_95": [
+   54.0,
+   69.4
+  ],
+  "vs_always_A": {
+   "wins": 45,
+   "losses": 37,
+   "mcnemar_p": 0.4397
+  }
+ },
+ "direct_llama": {
+  "correct": 96,
+  "n": 150,
+  "accuracy": 64.0,
+  "wilson_95": [
+   56.1,
+   71.2
+  ],
+  "vs_always_A": {
+   "wins": 40,
+   "losses": 29,
+   "mcnemar_p": 0.2284
+  }
+ },
+ "direct_gemma": {
+  "correct": 96,
+  "n": 150,
+  "accuracy": 64.0,
+  "wilson_95": [
+   56.1,
+   71.2
+  ],
+  "vs_always_A": {
+   "wins": 45,
+   "losses": 34,
+   "mcnemar_p": 0.2604
+  }
+ },
+ "direct_haiku": {
+  "correct": 102,
+  "n": 150,
+  "accuracy": 68.0,
+  "wilson_95": [
+   60.2,
+   74.9
+  ],
+  "vs_always_A": {
+   "wins": 43,
+   "losses": 26,
+   "mcnemar_p": 0.0533
+  }
+ },
+ "direct_jev_power": {
+  "correct": 106,
+  "n": 150,
+  "accuracy": 70.7,
+  "wilson_95": [
+   62.9,
+   77.4
+  ],
+  "vs_always_A": {
+   "wins": 33,
+   "losses": 12,
+   "mcnemar_p": 0.0025
+  }
+ },
+ "direct_jev": {
+  "correct": 107,
+  "n": 150,
+  "accuracy": 71.3,
+  "wilson_95": [
+   63.6,
+   78.0
+  ],
+  "vs_always_A": {
+   "wins": 34,
+   "losses": 12,
+   "mcnemar_p": 0.0016
+  }
+ },
+ "direct_terra": {
+  "correct": 109,
+  "n": 150,
+  "accuracy": 72.7,
+  "wilson_95": [
+   65.0,
+   79.2
+  ],
+  "vs_always_A": {
+   "wins": 46,
+   "losses": 22,
+   "mcnemar_p": 0.0049
+  }
+ },
+ "direct_glm": {
+  "correct": 110,
+  "n": 150,
+  "accuracy": 73.3,
+  "wilson_95": [
+   65.7,
+   79.8
+  ],
+  "vs_always_A": {
+   "wins": 49,
+   "losses": 24,
+   "mcnemar_p": 0.0046
+  }
+ },
+ "direct_sonnet": {
+  "correct": 114,
+  "n": 150,
+  "accuracy": 76.0,
+  "wilson_95": [
+   68.6,
+   82.1
+  ],
+  "vs_always_A": {
+   "wins": 53,
+   "losses": 24,
+   "mcnemar_p": 0.0013
+  }
+ },
+ "AccWords": 66.7,
+ "CorWords": 100,
+ "AccTurns": 68.0,
+ "CorTurns": 102,
+ "AccJev": 71.3,
+ "CorJev": 107,
+ "AccJevPower": 70.7,
+ "CorJevPower": 106,
+ "AccTerra": 72.7,
+ "CorTerra": 109,
+ "AccGlm": 73.3,
+ "CorGlm": 110,
+ "AccHaiku": 68.0,
+ "CorHaiku": 102,
+ "AccSonnet": 76.0,
+ "CorSonnet": 114,
+ "AccGemma": 64.0,
+ "CorGemma": 96,
+ "AccLlama": 64.0,
+ "CorLlama": 96,
+ "AccFourOMini": 62.0,
+ "CorFourOMini": 93,
+ "DirectLlmLo": 62.0,
+ "DirectLlmHi": 76.0,
+ "NumDirectLlm": 7,
+ "JevWilsonLo": 64,
+ "JevWilsonHi": 78,
+ "WilsonHalfWidth": 7,
+ "direct_significant_vs_always_A": [
+  "jev_power",
+  "jev",
+  "terra",
+  "glm",
+  "sonnet"
+ ],
+ "GraphTerraJevVsWriter": {
+  "first": "terra_jev_all",
+  "second": "terra",
+  "wins": 14,
+  "losses": 15,
+  "mcnemar_p": 1.0
+ },
+ "GraphTerraJevVsJev": {
+  "first": "terra_jev_all",
+  "second": "jev",
+  "wins": 14,
+  "losses": 13,
+  "mcnemar_p": 1.0
+ },
+ "GroundedTerraJevVsWriter": {
+  "first": "terra_jev_grounded",
+  "second": "terra",
+  "wins": 18,
+  "losses": 22,
+  "mcnemar_p": 0.6358
+ },
+ "GroundedTerraJevVsJev": {
+  "first": "terra_jev_grounded",
+  "second": "jev",
+  "wins": 10,
+  "losses": 12,
+  "mcnemar_p": 0.8318
+ },
+ "GraphTerraJevReasonsVsWriter": {
+  "first": "terra_jev_reasons",
+  "second": "terra",
+  "wins": 12,
+  "losses": 21,
+  "mcnemar_p": 0.1628
+ },
+ "GraphTerraJevRebuttalsVsWriter": {
+  "first": "terra_jev_rebuttals",
+  "second": "terra",
+  "wins": 14,
+  "losses": 15,
+  "mcnemar_p": 1.0
+ },
+ "agg_terra_jev_reasons": {
+  "correct": 100,
+  "n": 150,
+  "accuracy": 66.7
+ },
+ "agg_terra_jev_rebuttals": {
+  "correct": 108,
+  "n": 150,
+  "accuracy": 72.0
+ },
+ "agg_terra_jev_all": {
+  "correct": 108,
+  "n": 150,
+  "accuracy": 72.0
+ },
+ "agg_terra_jev_grounded": {
+  "correct": 105,
+  "n": 150,
+  "accuracy": 70.0
+ },
+ "GraphGlmJevVsWriter": {
+  "first": "glm_jev_all",
+  "second": "glm",
+  "wins": 18,
+  "losses": 24,
+  "mcnemar_p": 0.4408
+ },
+ "GraphGlmJevVsJev": {
+  "first": "glm_jev_all",
+  "second": "jev",
+  "wins": 11,
+  "losses": 14,
+  "mcnemar_p": 0.69
+ },
+ "GroundedGlmJevVsWriter": {
+  "first": "glm_jev_grounded",
+  "second": "glm",
+  "wins": 15,
+  "losses": 24,
+  "mcnemar_p": 0.1996
+ },
+ "GroundedGlmJevVsJev": {
+  "first": "glm_jev_grounded",
+  "second": "jev",
+  "wins": 10,
+  "losses": 16,
+  "mcnemar_p": 0.3269
+ },
+ "GraphGlmJevReasonsVsWriter": {
+  "first": "glm_jev_reasons",
+  "second": "glm",
+  "wins": 18,
+  "losses": 21,
+  "mcnemar_p": 0.7493
+ },
+ "GraphGlmJevRebuttalsVsWriter": {
+  "first": "glm_jev_rebuttals",
+  "second": "glm",
+  "wins": 18,
+  "losses": 22,
+  "mcnemar_p": 0.6358
+ },
+ "agg_glm_jev_reasons": {
+  "correct": 107,
+  "n": 150,
+  "accuracy": 71.3
+ },
+ "agg_glm_jev_rebuttals": {
+  "correct": 106,
+  "n": 150,
+  "accuracy": 70.7
+ },
+ "agg_glm_jev_all": {
+  "correct": 104,
+  "n": 150,
+  "accuracy": 69.3
+ },
+ "agg_glm_jev_grounded": {
+  "correct": 101,
+  "n": 150,
+  "accuracy": 67.3
+ },
+ "GraphHaikuJevVsWriter": {
+  "first": "haiku_jev_all",
+  "second": "haiku",
+  "wins": 14,
+  "losses": 11,
+  "mcnemar_p": 0.69
+ },
+ "GraphHaikuJevVsJev": {
+  "first": "haiku_jev_all",
+  "second": "jev",
+  "wins": 12,
+  "losses": 14,
+  "mcnemar_p": 0.845
+ },
+ "GroundedHaikuJevVsWriter": {
+  "first": "haiku_jev_grounded",
+  "second": "haiku",
+  "wins": 20,
+  "losses": 12,
+  "mcnemar_p": 0.2153
+ },
+ "GroundedHaikuJevVsJev": {
+  "first": "haiku_jev_grounded",
+  "second": "jev",
+  "wins": 13,
+  "losses": 10,
+  "mcnemar_p": 0.6776
+ },
+ "GraphHaikuJevReasonsVsWriter": {
+  "first": "haiku_jev_reasons",
+  "second": "haiku",
+  "wins": 20,
+  "losses": 12,
+  "mcnemar_p": 0.2153
+ },
+ "GraphHaikuJevRebuttalsVsWriter": {
+  "first": "haiku_jev_rebuttals",
+  "second": "haiku",
+  "wins": 14,
+  "losses": 11,
+  "mcnemar_p": 0.69
+ },
+ "agg_haiku_jev_reasons": {
+  "correct": 110,
+  "n": 150,
+  "accuracy": 73.3
+ },
+ "agg_haiku_jev_rebuttals": {
+  "correct": 105,
+  "n": 150,
+  "accuracy": 70.0
+ },
+ "agg_haiku_jev_all": {
+  "correct": 105,
+  "n": 150,
+  "accuracy": 70.0
+ },
+ "agg_haiku_jev_grounded": {
+  "correct": 110,
+  "n": 150,
+  "accuracy": 73.3
+ },
+ "GraphHaikuHaikuVsWriter": {
+  "first": "haiku_haiku_all",
+  "second": "haiku",
+  "wins": 8,
+  "losses": 8,
+  "mcnemar_p": 1.0
+ },
+ "GraphHaikuHaikuVsJev": {
+  "first": "haiku_haiku_all",
+  "second": "jev",
+  "wins": 23,
+  "losses": 28,
+  "mcnemar_p": 0.5758
+ },
+ "GroundedHaikuHaikuVsWriter": {
+  "first": "haiku_haiku_grounded",
+  "second": "haiku",
+  "wins": 9,
+  "losses": 14,
+  "mcnemar_p": 0.4049
+ },
+ "GroundedHaikuHaikuVsJev": {
+  "first": "haiku_haiku_grounded",
+  "second": "jev",
+  "wins": 24,
+  "losses": 34,
+  "mcnemar_p": 0.237
+ },
+ "GraphHaikuHaikuReasonsVsWriter": {
+  "first": "haiku_haiku_reasons",
+  "second": "haiku",
+  "wins": 9,
+  "losses": 8,
+  "mcnemar_p": 1.0
+ },
+ "GraphHaikuHaikuRebuttalsVsWriter": {
+  "first": "haiku_haiku_rebuttals",
+  "second": "haiku",
+  "wins": 8,
+  "losses": 9,
+  "mcnemar_p": 1.0
+ },
+ "agg_haiku_haiku_reasons": {
+  "correct": 103,
+  "n": 150,
+  "accuracy": 68.7
+ },
+ "agg_haiku_haiku_rebuttals": {
+  "correct": 101,
+  "n": 150,
+  "accuracy": 67.3
+ },
+ "agg_haiku_haiku_all": {
+  "correct": 102,
+  "n": 150,
+  "accuracy": 68.0
+ },
+ "agg_haiku_haiku_grounded": {
+  "correct": 97,
+  "n": 150,
+  "accuracy": 64.7
+ },
+ "GraphAllLo": 68.0,
+ "GraphAllHi": 72.0,
+ "GraphAnyLo": 66.7,
+ "GraphAnyHi": 73.3,
+ "GroundedLo": 64.7,
+ "GroundedHi": 73.3,
+ "WriterLo": 68.0,
+ "WriterHi": 73.3,
+ "NumAggComparisons": 24,
+ "agg_min_p": {
+  "comparison": "GraphTerraJevReasonsVsWriter",
+  "first": "terra_jev_reasons",
+  "second": "terra",
+  "wins": 12,
+  "losses": 21,
+  "mcnemar_p": 0.1628
+ },
+ "NumAggAhead": 7,
+ "NumAggBehind": 16,
+ "NumAggTied": 1,
+ "DiscordantLo": 16,
+ "DiscordantHi": 58,
+ "NumQbaf": 24,
+ "QbafLo": 68.7,
+ "QbafHi": 74.0,
+ "QbafMinP": 0.3438,
+ "NumQbafAhead": 11,
+ "CorRelAlways": 83,
+ "AccRelAlways": 55.0,
+ "CorRelXor": 82,
+ "AccRelXor": 54.3,
+ "CorRelJev": 72,
+ "AccRelJev": 47.7,
+ "CorRelJevSame": 72,
+ "CorRelWordsSame": 69,
+ "JevRebuiltVsReleased": {
+  "wins": 52,
+  "losses": 17,
+  "mcnemar_p": 2.9304321745456655e-05
+ },
+ "AuditOneToOne": 128,
+ "AuditLabelOk": 128,
+ "AuditHeavy": 73,
+ "AuditMajorityOk": 69,
+ "AuditMeetings": 45,
+ "AuditLocated": 151,
+ "AuditWrongWords": 7596,
+ "AuditWords": 13185,
+ "AuditPct": 57.6,
+ "NumReleased": 151,
+ "NumRebuilt": 150,
+ "NumDropped": 1,
+ "NumKept": 128,
+ "NumReassigned": 22,
+ "NumLabelDiffers": 8,
+ "NumProfA": 85,
+ "PctProfA": 56.7,
+ "NumAnyMisplaced": 121,
+ "MedianMisplacedPct": 55,
+ "ThirdSame": 3,
+ "ThirdCtxFifteen": 115,
+ "ThirdCtxSixty": 148,
+ "CorJevCtxFifteen": 127,
+ "AccJevCtxFifteen": 84.7,
+ "CorJevCtxSixty": 134,
+ "AccJevCtxSixty": 89.3,
+ "NumProfessors": 4,
+ "TopProfessorSnippets": 110,
+ "OtherProfessorSnippets": 40,
+ "JevOtherProfessors": 77.5,
+ "JevWhenA": 85.9,
+ "JevWhenB": 52.3,
+ "CorVote": 116,
+ "AccVote": 77.3,
+ "VoteVsSonnet": {
+  "first": "vote",
+  "second": "sonnet",
+  "wins": 14,
+  "losses": 12,
+  "mcnemar_p": 0.845
+ },
+ "VoteVsJev": {
+  "first": "vote",
+  "second": "jev",
+  "wins": 15,
+  "losses": 6,
+  "mcnemar_p": 0.0784
+ }
+}
