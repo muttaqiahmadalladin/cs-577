@@ -34,9 +34,9 @@ The folder is self-contained (style file, bibliography, appendix table), so it c
 
 The PDF prints open items in red (`\todo{...}` in `note.tex`). Resolve and delete each one:
 
-1. The sentence on contact with the authors of the released file. Add it only once it is confirmed in writing.
-2. The Zenodo DOI: confirm it is the all-versions DOI, and cut a release that includes this branch.
+1. The Zenodo DOI: confirm it is the all-versions DOI, and cut a release that includes this branch.
+2. The exact Claude Haiku and Claude Sonnet versions and the model access dates, which the repository does not record.
 
-3. The exact Claude Haiku and Claude Sonnet versions and the model access dates, which the repository does not record.
+The note states that the authors were informed by email on 17 November and 4 December 2026 (the dates of the two emails). It says nothing about their response; add that only if they confirm in writing.
 
 Also check the three references added for this note (Rago et al. 2016, Potyka 2018, Amgoud and Cayrol 2002) against the published versions; their page numbers are left out because they were not verified.
