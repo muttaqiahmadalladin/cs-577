@@ -37,7 +37,7 @@
 We locate all \VNumReleased{} released test snippets in the corpus and compare the speaker letter each line is displayed under with the corpus participant who said it.
 Under the reading of the letters that makes the released labels correct, \VAuditPct\% of the words are displayed under the other speaker's letter.
 We rebuild \VNumRebuilt{} of the snippets with speakers taken from the corpus and release the build.
-On the rebuilt snippets, four language models and a decision model asked directly identify the professor in \VAccJevPower\%--\VAccSonnet\% of cases against a \VPctProfA\% majority baseline, while three smaller models (\VAccFourOMini\%--\VAccGemma\%) and two word-count rules (\VAccWords\%--\VAccTurns\%) are not significantly above it.
+On the rebuilt snippets, three language models and a decision model asked directly identify the professor in \VAccJevPower\%--\VAccSonnet\% of cases against a \VPctProfA\% majority baseline, while four other models (\VAccFourOMini\%--\VAccHaiku\%) and two word-count rules (\VAccWords\%--\VAccTurns\%) are not significantly above it.
 For the argument writers and scorers we tested, aggregating generated arguments with the factor graph of \citet{wu2025power}, with a preference-based grounded extension, or with gradual argumentation did not differ significantly from asking a model directly, in either direction.
 With \VNumRebuilt{} snippets these comparisons have low power, and we tested no small model as an argument writer.
 \end{abstract}
@@ -46,7 +46,7 @@ With \VNumRebuilt{} snippets these comparisons have low power, and we tested no 
 
 \citet{wu2025power} study whether a model can tell who holds institutional power in a conversation.
 Their test set is \VNumReleased{} short two-speaker excerpts from the ICSI Meeting Corpus \citep{janin2003icsi}, with the professor taken as the higher-power speaker.
-They report 46.3\% accuracy for six PhD judges, 49.0\% for zero-shot GPT-3.5, and 54.3\% for their method, in which an LLM writes reasons and rebuttals for each speaker and a factor graph selects a consistent set.
+They report 46.3\% accuracy for six PhD-student judges, 49.0\% for zero-shot GPT-3.5-Turbo, and 54.3\% for the full version of their method, in which an LLM writes reasons and rebuttals for each speaker and a factor graph selects a consistent set.
 
 This note reports four things about that test set and one about the method.
 \begin{enumerate}
@@ -54,7 +54,7 @@ This note reports four things about that test set and one about the method.
 \item In the released file \texttt{meeting.csv}, the speaker letters and the labels disagree: under the reading of the letters for which the labels name the professor, \VAuditPct\% of the words appear under the other speaker's letter (Section~\ref{sec:audit}).
 \item The published factor-graph accuracy was computed on this text: the released argument cache was generated from it, and solving the graph on that cache reproduces 54.3\% exactly (Section~\ref{sec:audit}).
 \item We release a rebuilt set of \VNumRebuilt{} snippets whose speakers come from the corpus, with a deterministic build from public sources (Section~\ref{sec:rebuild}).
-\item On the rebuilt set, the stronger models we asked directly are well above the majority baseline; the same decision model scores below it on the released text (Section~\ref{sec:direct}).
+\item On the rebuilt set, the stronger models we asked directly are well above the majority baseline; the same decision model does not exceed it on the released text (Section~\ref{sec:direct}).
 \item For the models we tested, aggregating generated arguments did not differ significantly from asking directly (Section~\ref{sec:agg}).
 \end{enumerate}
 Section~\ref{sec:limits} states what we do not claim.
@@ -98,13 +98,13 @@ A letter therefore does not stand for one participant throughout a snippet, and 
 \emph{Reading 1: a letter is the speaker of the last line of its turns.}
 The two letters then map one-to-one onto two participants, exactly one of them a professor, in \VAuditOneToOne{} snippets, and the released label names the professor in all \VAuditLabelOk.
 Under this reading \VAuditWrongWords{} of \VAuditWords{} words (\VAuditPct\%) are displayed under the other participant's letter.
-More than half of the words are in \VAuditHeavy{} of the \VAuditOneToOne{} snippets, at least one word is in \VNumAnyMisplaced, and the median share is \VMedianMisplacedPct\%.
+In \VAuditHeavy{} of the \VAuditOneToOne{} snippets more than half of the words are displayed under the other letter, in \VNumAnyMisplaced{} at least one word is, and the median share is \VMedianMisplacedPct\%.
 
 \emph{Reading 2: a letter is whoever says most of the words shown under it.}
 The released label then names the letter carrying most of the professor's words in \VAuditMajorityOk{} of the \VAuditOneToOne{} snippets.
 
 Under either reading, the displayed speech and the labels disagree for about half of the material.
-In the remaining 23 snippets a letter covers both participants (\VNumReassigned) or only one participant speaks (\VNumDropped).
+In the remaining snippets a letter covers both participants (\VNumReassigned) or only one participant speaks (\VNumDropped).
 Appendix~\ref{sec:appendix} lists every snippet.
 
 \paragraph{The published factor-graph result was computed on this text.}
@@ -126,7 +126,7 @@ The professor is the participant whose education field in the corpus metadata is
 We keep snippets with exactly one professor and at least two speakers, which drops the one single-speaker snippet and leaves \VNumRebuilt.
 In the \VNumKept{} snippets where Reading~1 gives a one-to-one mapping we keep that mapping, so the labels stay comparable with the released ones; in the other \VNumReassigned{} the first of the two speakers to talk is A.
 The professor is A in \VNumProfA{} snippets (\VPctProfA\%), and the label differs from the released label in \VNumLabelDiffers.
-\VThirdSame{} snippets contain a few lines from a third participant, shown as C.
+A third participant, shown as C, speaks a few lines in \VThirdSame{} snippets.
 
 The build is a deterministic function of the released file and two public corpus archives, each pinned by SHA-256, and a check option confirms that it regenerates the committed set byte for byte.
 The repository also holds each snippet with 15 and with 60 further corpus segments on each side.
@@ -137,12 +137,13 @@ All results in this note use the original span unless stated.
 
 \paragraph{Setup.}
 On the rebuilt snippets we evaluate two rules with no parameters (the speaker with more words, and the speaker with longer turns) and eight models.
-\VNumDirectLlm{} are language models asked which of A and B has more power, the question of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Sonnet, Claude Haiku, Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini.
-The eighth is Jev (\texttt{jev-1.14.0}, TypeSafe AI, queried in November 2026), a hosted decision model that returns a probability for a yes/no question about a supplied text and does not generate text.
+Of the models, \VNumDirectLlm{} are language models asked which of A and B has more power, the question of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Sonnet, Claude Haiku, Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini.
+The eighth is Jev (\texttt{jev-1.14.0}, TypeSafe AI), a hosted decision model that returns a probability for a yes/no question about a supplied text and does not generate text.
 Jev was asked both ``Does speaker X hold more power?'' and ``Is speaker X the professor?'', and its request states that exactly one of the two speakers is a professor.
-The models were queried through different interfaces (one request per snippet for Terra and GLM-5.3, batched requests for the others), and GLM-5.3 ran at its lowest reasoning effort; we did not vary these settings.
+The models were queried through different interfaces (one request per snippet for Jev, Terra, and GLM-5.3; several snippets per request for the others), and GLM-5.3 ran at low reasoning effort; we did not vary these settings.
+\todo{State the exact Claude Haiku and Claude Sonnet versions and the access dates for all models. The repository does not record them.}
 Prompts and every raw answer are in the repository.
-All paired tests are exact two-sided McNemar tests.
+All paired tests are exact two-sided McNemar tests, reported without correction for multiple comparisons.
 
 \begin{table}[t]
 \centering\footnotesize
@@ -162,7 +163,7 @@ Method & Asked & Corr. & Acc. & 95\% CI & vs.\ A \\
 
 \paragraph{Results.}
 Table~\ref{tab:direct} gives the results.
-Jev and three of the language models (Terra, GLM-5.3, Sonnet) score \VAccJevPower\%--\VAccSonnet\% and are significantly above the \VPctProfA\% majority baseline.
+Jev and three of the language models (Terra, GLM-5.3, Sonnet) score \VAccJevPower\%--\VAccSonnet\% and are above the \VPctProfA\% majority baseline at $p<0.01$, uncorrected.
 Haiku (\VAccHaiku\%) and the two word-count rules (\VAccWords\% and \VAccTurns\%) are above it but not significantly, and the three smaller models (\VAccFourOMini\%--\VAccGemma\%) are not distinguishable from it.
 A 95\% interval on any single accuracy here is about $\pm\VWilsonHalfWidth$ points, so the ordering among the models is not established.
 The word-count rules score about as well as Haiku, so these accuracies should not be read as evidence of social reasoning.
@@ -170,7 +171,7 @@ The word-count rules score about as well as Haiku, so these accuracies should no
 \paragraph{The same model on the released and the rebuilt text.}
 On the \VNumRebuilt{} snippets present in both sets, Jev's professor question is correct in \VCorRelJevSame{} on the released text and labels and in \VCorJev{} on the rebuilt ones (\VJevRebuiltVsRelW{} snippets gained, \VJevRebuiltVsRelL{} lost, $p\VJevRebuiltVsRelP$).
 The more-words rule goes from \VCorRelWordsSame{} to \VCorWords{} correct.
-On the full released file Jev scores \VAccRelJev\% (\VCorRelJev{} of \VNumReleased), below always answering A.
+On the full released file Jev scores \VAccRelJev\% (\VCorRelJev{} of \VNumReleased), which is not above always answering A (\VAccRelAlways\%).
 
 \paragraph{Longer excerpts.}
 With 15 or 60 further segments on each side Jev reaches \VAccJevCtxFifteen\% and \VAccJevCtxSixty\%.
@@ -185,7 +186,7 @@ For each of four aspects of the conversation (style, content, coordination, enga
 Three models wrote arguments: GPT-6.1 Terra and GLM-5.3 with the original prompt templates, one request per summary, list of reasons, and rebuttal (36 requests per snippet), and Claude Haiku in a single pass per snippet.
 Each argument is then scored for validity and grounding, each rebuttal for whether it counters its reason, and pairs of reasons for similarity and contradiction.
 Jev scored all three sets of arguments; Haiku also scored its own, with stated probabilities.
-This differs from the original, which used GPT-3.5 for both steps and token probabilities for the scores.
+This differs from the original, which used GPT-3.5-Turbo for both steps, token probabilities for the scores, and the approximate solver AD3 \citep{martins2011augmented} where we solve the graph exactly.
 
 We aggregate the scored arguments in three ways.
 (1)~\emph{The factor graph of \citet{wu2025power}}, with their rule file and weights, solved exactly as an integer program, in their three variants: reasons only, reasons and rebuttals, and all relations.
@@ -233,7 +234,7 @@ We did not rerun GPT-3.5, the model of the original study, on the rebuilt text.
 \paragraph{Limitations.}
 \emph{Size.} \VNumRebuilt{} snippets support only coarse comparisons (Sections~\ref{sec:direct} and~\ref{sec:agg}).
 \emph{Speakers.} Only \VNumProfessors{} professors appear, and one is the professor in \VTopProfessorSnippets{} snippets; on the other \VOtherProfessorSnippets{} Jev scores \VJevOtherProfessors\%.
-\emph{Exposure.} The ICSI corpus has been public since 2004, so the models may have seen these meetings in training, and we cannot rule out that this contributes to their accuracy.
+\emph{Exposure.} The ICSI corpus \citep{janin2003icsi} has been public for about two decades, so the models may have seen these meetings in training, and we cannot rule out that this contributes to their accuracy.
 \emph{Label.} The label is an education field in the corpus metadata, a proxy for institutional role and not an annotation of perceived power.
 \emph{Position.} Jev is correct in \VJevWhenA\% of snippets where the professor is A and \VJevWhenB\% where the professor is B, and factor graphs scored by Jev inherit its scores.
 \emph{Questions.} Jev was told that one speaker is a professor and the language models were not, so its row in Table~\ref{tab:direct} is not a like-for-like comparison with theirs.
@@ -243,7 +244,7 @@ We did not rerun GPT-3.5, the model of the original study, on the rebuilt text.
 \section*{Data and Code}
 The rebuilt snippets, the build, every model output, and the scripts are at \url{https://github.com/muttaqiahmadalladin/cs-577} and archived at DOI \texttt{10.5281/zenodo.24327838}.
 \todo{Confirm this is the all-versions Zenodo DOI, and cut a release that contains this note's branch before posting.}
-Every number in this note is written by \texttt{scripts/v1\_numbers.py} from the stored outputs; no step calls a model.
+Every result in this note is written by \texttt{scripts/v1\_numbers.py} from the stored outputs; no step calls a model.
 The released \texttt{meeting.csv} belongs to its authors and is downloaded at build time, not redistributed.
 The ICSI Meeting Corpus is distributed under CC~BY~4.0.
 

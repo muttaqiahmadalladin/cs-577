@@ -37,4 +37,6 @@ The PDF prints open items in red (`\todo{...}` in `note.tex`). Resolve and delet
 1. The sentence on contact with the authors of the released file. Add it only once it is confirmed in writing.
 2. The Zenodo DOI: confirm it is the all-versions DOI, and cut a release that includes this branch.
 
-Also check the three references added for this note (Rago et al. 2016, Potyka 2018, Amgoud and Cayrol 2002) against the published versions.
+3. The exact Claude Haiku and Claude Sonnet versions and the model access dates, which the repository does not record.
+
+Also check the three references added for this note (Rago et al. 2016, Potyka 2018, Amgoud and Cayrol 2002) against the published versions; their page numbers are left out because they were not verified.
