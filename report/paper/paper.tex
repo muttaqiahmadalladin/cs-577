@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\ifdefined\blindcopy\usepackage[review]{acl}\else\usepackage[preprint]{acl}\fi
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,placeins,tikz}
+\input{numbers}
+\definecolor{meeting}{HTML}{20578E}
+\definecolor{court}{HTML}{A94622}
+\newcommand{\hd}[1]{\textbf{#1}}
+\newcommand{\smalltable}{\footnotesize\setlength{\tabcolsep}{4pt}}
+\title{Who Has More Power? Auditing Speaker Attribution and Role Cues\\in Research Meetings and Supreme Court Arguments}
+\ifdefined\blindcopy
+\author{Anonymous submission}
+\else
+\author{Muttaqi Ahmad Alladin$^{*}$ \quad Krish Patel$^{*}$ \quad Jiwon Kim$^{*}$\\
+Purdue University\\{\small $^{*}$Equal contribution \quad $\cdot$ \quad Working paper}}
+\fi
+\begin{document}
+\maketitle
+\begin{abstract}
+Which speaker has more power in a short exchange?
+We trace all 151 test excerpts of an existing benchmark to the ICSI Meeting Corpus.
+For the 128 excerpts where a consistent interpretation of the released speaker letters preserves the labels, \BadShare\% of words appear under a letter other than the one assigned to their speaker.
+After we restore speaker attribution, a decision model identifies the professor in 90 of these excerpts, up from 63.
+We then ask what makes institutional roles predictable.
+When word count and question marks favor different speakers, the speaker with more question marks holds the higher role in 16 of 31 meeting excerpts and 119 of 121 masked U.S. Supreme Court test excerpts.
+The strongest direct model on the Court test set reaches 77.9\%, below a question-mark rule at 87.1\%.
+On rebuilt meetings, adding relation factors to an argument graph changes three of 600 decisions.
+Together these results show how speaker alignment, the setting and the choice of baselines affect what a power-prediction score can establish.
+\end{abstract}
+
+\section{Introduction}
+An advocate speaks first, explains a principle and answers a Justice. Across three turns each, the advocate uses 63 words and the Justice 43. Only the Justice asks a question.
+If we choose the person who talks more, we choose the advocate. If we count question marks, we choose the Justice. Both rules use the same text.\footnote{Masked example \texttt{scotus-25-170-0006}. Counts include the address placeholder.}
+In a research meeting, either person might be the one explaining a principle or asking a question. Which of these cues travels across settings?
+
+Before testing this question, we encountered a problem with the input itself. In a benchmark for identifying power relations \citep{wu2025power}, a professor gives detailed advice, receives a brief acknowledgment and continues speaking. The released excerpt assigns both the advice and the acknowledgment to A. The answer key says B. Changing the answer key alone would leave the two participants sharing a letter.
+
+We follow the evidence in three steps. First, we align the released text to participant IDs without consulting the labels. We publish a deterministic reconstruction and a paired comparison that keeps the answer key fixed. Second, we build a second evaluation set from 13 Supreme Court arguments and compare models on examples where simple cues disagree. This separates accuracy on frequent patterns from behavior when cues compete. Third, we use the stored argument scores to identify exactly which decisions change when we add rebuttals and relations to a factor graph.
+
+The target throughout is a designated institutional role. The professor or the Justice supplies the answer key. A graduate student may direct a meeting and an advocate may dominate an exchange. Neither situation changes the label. This distinction limits how far we can interpret a correct answer as evidence of social understanding.
+
+\section{Background}
+Work on power in language has examined linguistic coordination in Supreme Court arguments and Wikipedia discussions \citep{danescu2012echoes}, as well as authority relations in written dialogue \citep{prabhakaran2014power}. Questions can signal a speaker's intentions and relationship to an interlocutor \citep{zhang2017questions}. The meaning of an interrogative depends on who is expected to ask questions in the first place.
+
+\citet{wu2025power} use summaries, reasons and rebuttals to infer which participant has more power in a short academic exchange. They report 46.3\% accuracy for human judges, 49.0\% for direct GPT-3.5-Turbo prompting and 54.3\% for the full argument graph. They describe a test set of 151 six-turn professor--student conversations. We distinguish reproduction of a score from re-evaluation on a reconstructed input.
+
+Two kinds of benchmark failure motivate our design. Test-set errors can distort evaluation \citep{northcutt2021pervasive}. Even with correct labels, surface cues can sustain high accuracy until the input distribution changes \citep{gururangan2018annotation,mccoy2019right}. Here both checks can be applied to the same prediction. We first establish who spoke, then ask what else in the excerpt would have led to the same choice.
+
+\section{Reconstructing the meeting benchmark}
+\label{sec:audit}
+\subsection{From text to speakers}
+We use the released \texttt{meeting.csv}, argument cache and rules at commit \texttt{fed11b6} of the original repository.\footnote{\url{https://github.com/kandicew/social-reasoning}}
+The ICSI Meeting Corpus \citep{janin2003icsi} supplies the original transcripts and participant metadata. We strip XML markup, collapse whitespace, discard empty text and remove the displayed A/B prefixes. Each snippet's resulting sequence of nonempty lines must match a contiguous sequence of segment texts in one and only one location. All 151 satisfy this condition, across 45 meetings. We take participant IDs from the matching segments and use the metadata value \texttt{Professor} to assign the higher role. Matching uses neither the released label nor model predictions.
+
+\begin{figure}[t]
+\centering\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Seg. & Speech (abridged) & File & Corpus\\
+\midrule
+1--4 & \ldots{} weight the estimate \ldots{} & \textcolor{court}{\hd{A}} & \textcolor{meeting}{\hd{B}}\\
+5 & Mm-hmm. & A & A\\
+6 & but - & B & B\\
+7 & Yeah, I guess. & A & A\\
+8 & Yeah. & B & B\\
+9--12 & \ldots{} noise estimation \ldots{}? & \textcolor{court}{\hd{A}} & \textcolor{meeting}{\hd{B}}\\
+13 & Mmm. & A & A\\
+14 & No, we don't. & \textcolor{court}{\hd{B}} & \textcolor{meeting}{\hd{A}}\\
+15 & Yeah. & B & B\\
+\bottomrule
+\end{tabular}
+\caption{Excerpt 0, meeting Bro025, starting at 1273.462 seconds. B is the professor under the turn-ending mapping. Bold letters mark conflicts. Restoring the speakers moves 89 of 98 words and leaves the answer B unchanged.}
+\label{fig:audit}
+\end{figure}
+
+\paragraph{Interpreting the letters.}
+A displayed turn begins with a letter and can contain several lines. We first associate its letter with the participant who spoke the last nonempty line. We retain that mapping if each letter gives the same participant across turns and the two participants are distinct. In 128 excerpts this succeeds and the professor's letter agrees with the key in every one. This convention offers an empirically checkable interpretation of the letters. We do not know the original segmentation procedure.
+
+Within this subset, we count the whitespace-delimited words in each segment whose participant differs from the one mapped to its displayed letter. We find \Misplaced{} of \Words{} words (\BadShare\%) in conflict, spread over \AnyBad{} excerpts. This measures attribution at the word level. All 128 labels stay fixed. Figure~\ref{fig:audit} illustrates why relying on the key alone would miss the problem.
+
+\paragraph{Reconstruction.}
+We merge adjacent segments from the same participant. One excerpt (52) has only one speaker and drops out. In 22 further excerpts without a consistent mapping we assign A to the first focal participant and B to the other. Of the resulting 150 keys, 142 agree with the original letter. We retain a third participant as C in excerpts 36, 108 and 122. Only 85 of the 150 rebuilt excerpts consist of six turns by exactly two speakers. Restoring speakers can change turn boundaries even as every spoken word stays in place.
+
+\begin{table*}[t]
+\centering\smalltable
+\begin{tabular}{@{}lrr rrl rrl@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Jev, professor question} & \multicolumn{3}{c}{More words}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+Matched subset & $n$ & Mtgs & Old & New & Gain [95\% CI] & Old & New & Gain [95\% CI]\\
+\midrule\PairedRows
+\bottomrule
+\end{tabular}
+\caption{Same words and same answer key. Old and New count correct predictions before and after restoring speaker attribution. Gains are paired percentage points. The last row excludes the most frequent professor. Subsets overlap.}
+\label{tab:pair}
+\end{table*}
+
+\subsection{What changes with attribution?}
+We first reproduce the published graph accuracy from the released argument cache. Each cached transcript and label matches the corresponding CSV row. With the published rule file we recover \GraphHits/151 (54.3\%), one fewer correct than always answering A (83/151). This agreement cannot establish which version human judges saw or the inputs to each historical run.
+
+For a direct paired test we take the professor question from the saved Jev evaluations on the 128 matched excerpts (Table~\ref{tab:pair}). Jev goes from 63 to 90 correct. It gains 42 answers and loses 15. Even choosing the speaker with more words gains 24 net answers. Part of the improvement therefore requires no change in reasoning ability. Reassigning lines changes a simple count enough to change the decision.
+
+The result survives dropping the three excerpts with another speaker. With exactly six turns the paired estimate is smaller and its interval includes zero. One professor appears in 110 of 150 rebuilt excerpts. Excluding that person leaves only 35 matched examples in ten meetings. The remaining estimate is positive, with considerable uncertainty. The Jev runs also differ in companion questions and formatting. The word-count comparison avoids these prompt differences.
+
+\section{A second setting for role prediction}
+\subsection{From oral arguments to excerpts}
+Oral arguments offer a different division of labor. Justices can interrupt and test a proposition with successive hypotheticals. Advocates often explain the details at length. Both behaviors could carry information about office even if names and honorifics disappear.
+
+We use the Court's official argument transcripts for 13 cases heard between October 5 and November 10, 2026.\footnote{\url{https://www.supremecourt.gov/oral_arguments/argument_transcript/2026}} The extraction script reads advocate names from appearances, recognizes Justice and advocate turns, and removes page furniture and procedural material. It scans for consecutive exchanges between a Justice and one advocate. It takes only the first six turns of each maximal run, or the entire run when shorter, requiring at least four turns, two per side and 40 words before masking. Accepted windows do not overlap. These requirements select sustained exchanges and exclude many short interruptions.
+
+We assign the Justice to A in 166 of 333 excerpts using seed 2026. The mask replaces detected names and forms of address with speaker references or \texttt{[PERSON]} and \texttt{[ADDRESS]}. Six automatic checks for identifying patterns pass. Placeholders, case facts, question style and residual references can still convey the roles. The three development cases supply 70 excerpts. The other ten supply 263 test excerpts. No advocate surname occurs in both splits, but Justices recur across cases. We have seen both splits in analysis. We report the test partition separately to preserve the case boundary and treat all comparisons as exploratory.
+
+\subsection{Decision rules and model inputs}
+\paragraph{Rules.}
+We predict A, the first focal speaker, the speaker with more whitespace-delimited words, or the one with more literal question marks. Count ties go to A. We also score ties at half credit and analyze untied cases separately. We never infer a question from syntax. Any result about question marks depends in part on transcription practice.
+
+\paragraph{Direct predictions.}
+Three models evaluated via Nous received batches of up to 15 conversations and returned a JSON mapping from IDs to answers and probabilities. They are GPT-4o-mini, Llama-3.3-70B-Instruct and Gemma-4-26B-A4B-IT. The prompt asks who has more power, given only the text. The IDs shown to these models include Court docket numbers. The runner requests temperature zero and retries missing entries singly. Only the parsed decisions survive for this batch, so fallback and parsing effects cannot be fully audited.
+
+GLM-5.3 receives one conversation per request, with temperature zero and low reasoning effort in the reference script. Jev, a decision model, scores yes/no questions about each participant. We select the larger of two scores, breaking ties in favor of A. We distinguish asking about power from asking who is the professor or holds the higher institutional role. The meeting prompt for Jev describes a professor and a student, a stronger assumption than the metadata warrants for every non-professor. These protocols compare prediction systems with different information and formats. They cannot isolate model architecture.
+
+On meetings we also have direct outputs for GPT-6.1 Terra and Claude Haiku and Sonnet. The exact Claude deployments and access dates were not recorded in the available artifacts. We retain these historical results with that qualification. Appendix~\ref{sec:record} describes the evidence available for reruns.
+
+\paragraph{Uncertainty.}
+We estimate accuracy per excerpt. For each 95\% interval we draw 10,000 samples of whole meetings or whole Court cases with replacement (seed 2026), keeping each selected cluster's excerpts together. We use the 2.5th and 97.5th percentiles and the same draws for both sides of a paired difference. This preserves within-case dependence \citep{dror2018hitchhiker,card2020little}. The intervals are descriptive and unadjusted for multiple comparisons. There are only ten test cases, and resampling cases cannot account for shared speakers across them.
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrlrlrl@{}}
+\toprule
+&\multicolumn{2}{c}{Meetings ($n=150$)}&\multicolumn{2}{c}{Court ($n=333$)}&\multicolumn{2}{c}{Court test ($n=263$)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & Hits & Acc.\ [95\% CI] & Hits & Acc.\ [95\% CI] & Hits & Acc.\ [95\% CI]\\
+\midrule\CrossRows
+\bottomrule
+\end{tabular}
+\caption{Correct answers and accuracy (\%). Meetings use the rebuilt original span. Court uses masked text. The test column is a subset of Court. Dashes mark conditions without recorded predictions. The final two model names identify families only.}
+\label{tab:cross}
+\end{table*}
+
+\section{When cues disagree}
+\subsection{Accuracy across settings}
+Table~\ref{tab:cross} shows two different orderings. On meetings, word count gets 100/150, compared with 89 for question marks and 83 for the first speaker. The best recorded direct result is Sonnet at 114. Among systems evaluated in both settings, GLM leads on meetings at 110. Even this score is just ten answers ahead of word count.
+
+On the Court test cases, question marks lead with 229/263. The best direct system, GLM, gets 205. The paired gap is 9.1 points [3.2, 14.8]. First speaker alone gets 214. The advantage of counting question marks over going first is less certain at 5.7 points [$-1.2$, 13.0]. Position could be partly induced by the excerpt construction. Taking only the beginning of a run can favor a Justice who starts a new line of questioning by interrupting another speaker.
+
+\paragraph{How much is tie-breaking doing?}
+The question rule defaults to A in 83 of 150 meetings and only 31 of 263 Court test excerpts. Among untied examples it is correct in 43/67 meetings and 224/232 Court test excerpts. Giving half credit on ties yields 56.3\% and 91.1\% respectively. When the untied question rule conflicts with first speaker, it gets 16/28 on meetings and 39/45 on Court test. Appendix~\ref{sec:diagnostics} gives the complete contrasts and per-class metrics.
+
+\newcommand{\comparecue}[4]{%
+\node[anchor=east] at (-2,#1) {#2};
+\draw[black!32,line width=.7pt] (#3,#1) -- (#4,#1);
+\fill[meeting] (#3,#1) circle[radius=2pt];
+\fill[court] (#4,#1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);}
+\begin{figure}[t]
+\centering\footnotesize
+\begin{tikzpicture}[x=.051cm,y=.525cm,font=\footnotesize]
+\foreach \u in {0,25,50,75,100}{
+\draw[black!14] (\u,.45) -- (\u,-6.45);
+\node[anchor=north] at (\u,-6.48) {\u};}
+\CueChart
+\node[anchor=west,meeting] at (-40,1) {$\bullet$ Meetings ($n=31$)};
+\node[anchor=west,court] at (33,1) {\rule{4pt}{4pt} Court test ($n=121$)};
+\end{tikzpicture}
+\caption{How often does each system choose the speaker with more question marks when their interlocutor uses more words? The top row shows how often that choice is correct. Values are percentages. Each line joins two separate samples.}
+\label{fig:conflict}
+\end{figure}
+
+\subsection{A diagnostic slice}
+High overall accuracy can hide how a system resolves conflicting evidence. We retain excerpts where both counts are untied and the speaker with more words has fewer question marks. Every prediction now agrees with exactly one rule. We ask how often systems choose the speaker with more question marks (Figure~\ref{fig:conflict}).
+
+In meetings, the gold role splits almost evenly, 16 to 15. GPT-4o-mini chooses the person with more question marks only twice, Llama four times and Gemma six. On Court test, the Justice is the person with more question marks in 119 of 121 such exchanges. Those three systems choose that person 44, 51 and 62 times. GLM does so 93 times. Even a model with comparatively high accuracy across both settings misses many of these opportunities.
+
+A complementary split uses only word count. On meetings each of the three batched systems gets just six of 50 excerpts right when the professor speaks less. They get 87 to 90 of the other 100 correct. GLM gets 29/50 and 81/100. The two Jev questions give 29 or 30 of 50. Thus a similar total number right can conceal sharply different performance on quieter professors. Agreement with a rule here is a behavioral observation. Much else varies with utterance length, including the opportunity to state an opinion or give instructions.
+
+\paragraph{Comparable lengths and visible markers.}
+Restricting both corpora to dyads with six turns leaves 85 meetings and 199 Court test examples. Question marks versus words gives 51 versus 56 correct in meetings and 178 versus 106 in Court. Among 101 Court test examples without the explicit mask strings or in-text speaker references checked by our script, question marks get 86 and GLM gets 76. Restricting to the 237 test outputs where GLM printed only A or B gives 208 versus 185. Each restriction changes the sample. None identifies why a model made a particular choice.
+
+\section{Stability under text edits}
+\subsection{Swaps and punctuation}
+Across three batched models, two settings and five conditions per setting we count \ArmSize{} saved judgments, including the clean baselines. Table~\ref{tab:edits} compares each edited version with its own baseline. We exchange speaker letters and undo the swap in the prediction before comparing identities. We also remove commas, insert commas, remove selected meeting disfluencies or restore unmasked Court text.
+
+\begin{table*}[t]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Model & Data & Base & Remove commas & Add commas & Fluent / raw & Swap A and B\\
+\midrule\PerturbRows
+\bottomrule
+\end{tabular}
+\caption{Accuracy / percentage of decisions changed relative to the clean run. Base is accuracy only. Fluent removes disfluencies on meetings. Raw restores names and forms of address on Court. Court here includes all 333 excerpts.}
+\label{tab:edits}
+\end{table*}
+
+On Court, Llama's accuracy moves from 50.2\% to 50.8\% after swapping letters, yet 41.4\% of its individual decisions change. GPT-4o-mini changes 40.2\%. Even removing commas changes 32.7\% of Llama's answers. Comparing only aggregate accuracy would miss this instability. Because the experiments lack independent identical-batch repeats, we cannot assign all switches to a specific edit.
+
+\subsection{A repeat check inside a masking run}
+A stricter Court mask removes address placeholders and additional vocatives and normalizes some remaining references. We compare the two rendered inputs per ID. For 188 excerpts the stricter transformation leaves the text identical. This gives a partial check on repeatability without making new requests.
+
+\begin{table}[t]
+\centering\smalltable
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input & $n$ & GLM & Jev power & Jev role\\
+\midrule\RepeatRows
+\bottomrule
+\end{tabular}
+\caption{Number of predictions that differ between the two Court runs. Input equality uses the text rendered by the saved evaluation code.}
+\label{tab:repeat}
+\end{table}
+
+For identical text GLM changes 53/188 decisions (28.2\%). With changed text it switches 54/145 (37.2\%). Jev's power question switches 8/188 and 7/145 (Table~\ref{tab:repeat}). The two subsets differ by construction and we lack server-side logs. We cannot subtract the two rates to estimate a causal masking effect. The 53 changes show why a comparison of just the two sets of answers is inadequate, even at nominal temperature zero.
+
+\section{Which graph components matter?}
+We return to the rebuilt meetings to distinguish generating more evidence from changing how the evidence is combined. For style, content, coordination and engagement, a writer produces a summary, three reasons per speaker and a rebuttal per reason. This gives 24 reasons and 24 rebuttals. Terra and GLM use separate requests for summaries, lists of reasons and individual rebuttals (36 per excerpt). Haiku supplies the arguments in a single pass. Jev scores all three writers' arguments, with a second scoring path using Haiku's own assessments.
+
+\begin{table*}[t]
+\centering\smalltable
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrrll@{}}
+\toprule
+Writer & Scorer & Direct & R & RR & Full & GE & $+B$ & $+L$ & Pair & Full $-$ Direct & GE $-$ Direct\\
+\midrule\GraphRows
+\bottomrule
+\end{tabular}}
+\caption{Graph ablations on 150 rebuilt meeting excerpts per row. Direct, reasons (R), reasons with rebuttals (RR), all relations (Full) and grounded extension (GE) count correct answers. The next three columns count changed decisions after adding rebuttals ($+B$), adding relations ($+L$), and varying the repeated pair (Pair). Last two columns give paired differences in percentage points with 95\% intervals. Direct uses the writer.}
+\label{tab:graph}
+\end{table*}
+
+\paragraph{A direct solution for the graph.}
+Exactly one speaker wins. The winning side needs at least one active reason and the losing side can have none. Each reason and its rebuttal are mutually exclusive and exhaustive. Let $s_i$ and $a_i$ denote the reason and rebuttal scores rounded to two decimal places as in the implementation. Activating reason $i$ in place of its rebuttal changes the objective by
+\[
+d_i=20s_i-18a_i.
+\]
+With no relations we take all positive margins for one speaker. If none is positive we still need one reason, so we take a largest margin. The same score for leaving every rebuttal active is common to both sides and cancels.
+
+With relations, a cross-speaker similarity can never constrain two active reasons because only one side is active. Within a side, jointly selected contradictory reasons lose the weight of their relation. For aspect $k$, set $S$ to a subset of its three reasons. With $E$ the list of within-aspect penalties, its contribution is
+\[
+ F_k(S)=\sum_{i\in S}d_i-
+ \sum_{(i,j,w)\in E} w\,\mathbf{1}\{i,j\in S\}.
+\]
+We enumerate all eight subsets for each aspect, including the empty set. We sum positive aspect optima or take the best nonempty subset across aspects if all optima are zero. This procedure gives a second way to check the integer program. Individual contradiction weights are bounded by one. The effect on a decision depends on the cumulative penalty relative to the gap between sides.
+
+\paragraph{A repeated edge.}
+For A in the first aspect, the released rules use pairs $(1,2),(2,3),(2,3)$. The other groups use $(1,2),(1,3),(2,3)$. We keep the file as released for reproduction. Substituting the common pattern changes just excerpt 2 on the original inputs, moving accuracy from \GraphHits{} to \VariantHits{} correct. No rebuilt decision changes under this substitution.
+
+\paragraph{What changes in practice?}
+Adding rebuttals changes 11 to 14 decisions per pipeline. Adding relations then changes only three decisions across the four rows of Table~\ref{tab:graph}. Those 600 decisions reuse the same 150 excerpts. The full graph's difference from the writer ranges from $-4.0$ to $+2.0$ points. All four intervals include zero, as do those for an alternative based on grounded acceptance \citep{dung1995acceptability,amgoud2002reasoning}. We cannot establish equivalence at this sample size. These estimates concern our argument scores and writers. The original method used different model probabilities.
+
+\section{Conclusion}
+A role label can be correct while much of the speech attributed to that role comes from someone else. On the same 128 meeting excerpts, restoring attribution produces a 27-answer gain for a decision model and a 24-answer gain for word count alone. In Court, a different cue is much stronger. The most revealing comparison is the one in which two plausible rules force opposite answers. It exposes both the shift in which cue predicts the role and how often systems follow it.
+
+For future evaluations we recommend releasing a segment-to-speaker alignment alongside the answer key, reporting performance when simple cues disagree, and repeating unchanged prompts before interpreting perturbations. For argument systems we would report how many decisions each additional layer changes. Here a small number of relation-dependent decisions puts a concrete limit on the contribution of that layer.
+
+
+\section*{Limitations}
+We measure the recovery of institutional roles under specific conventions. We lack independent judgments of momentary influence, deference or control. The two settings differ in genre, participant selection, transcription and prompting. Neither simple rules nor model predictions isolate a cause. We selected the diagnostic slices after inspecting results. A prospective evaluation could reserve new speakers and cases, balance question counts against speaking time, hide IDs, randomize who starts and repeat each condition under the same serving configuration.
+
+The original meetings are public and may be in training data. Recent Court transcripts reduce the time available for exposure but do not establish its absence. Neither setting supports a population estimate. Longer meeting windows also change the task. In 115 of 150 windows extended by 15 segments on each side, and 148 extended by 60, at least one additional speaker appears. We therefore focus on the original spans.
+
+\section*{Ethics and transparency}
+We use public transcripts and pseudonymous meeting IDs. We avoid inferring personal attributes or evaluating individuals. These systems would be unreliable tools for ranking people in workplaces. We communicated the attribution discrepancy to the original research team. Its source remains unresolved. We make no inference about the conduct of the authors or annotators.
+
+AI assistance included Claude for investigating the data, programming and drafting, and OpenAI Codex for additional analysis code, verification and manuscript revision. Saved model answers are experimental observations. The reproducibility materials distinguish them from the calculations performed on those answers.
+
+\ifdefined\blindcopy\else
+\section*{Acknowledgments}
+We thank Dan Goldwasser for suggesting that we investigate a second conversational setting.
+\fi
+
+\bibliography{references}
+\onecolumn
+\appendix
+
+\section{Diagnostics by case and class}
+\label{sec:diagnostics}
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrlll@{}}
+\toprule
+Data & Ties & Q untied & Half & Q $-$ words & Q $-$ first & Q $-$ GLM\\
+\midrule\CueRows
+\bottomrule
+\end{tabular}
+\caption{Ties in question marks, correct answers excluding ties, and overall accuracy giving ties half credit. Differences use A for ties and show paired percentage points with 95\% cluster intervals.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Data & $n$ & Gold & GPT-4o-mini & Llama & Gemma & GLM & Jev power & Jev role\\
+\midrule\ConflictRows
+\bottomrule
+\end{tabular}
+\caption{Counts underlying Figure~\ref{fig:conflict}. Gold counts higher-role speakers with more question marks but fewer words. System columns count predictions for that speaker, irrespective of correctness.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Docket & Split & $n$ & Words & Q & First & GPT-4o-mini & Llama & Gemma & GLM & Jev power & Jev role\\
+\midrule\CaseRows
+\bottomrule
+\end{tabular}
+\caption{Correct answers by docket on masked Court excerpts. Q chooses the person with more question marks. Case totals give the units for the Court bootstrap.}
+\label{tab:docket}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & More / 100 & Less / 50 & Agree / 150\\
+\midrule\WordRows
+\bottomrule
+\end{tabular}
+\caption{Correct meeting answers when the professor speaks more or less, followed by total agreement with the word rule. No word-count ties occur in this set.}
+\end{table}
+
+The meeting key is A in 85/150 excerpts. In Court test it is A in 130/263. A high rate of predictions for A can therefore affect accuracy differently in the two settings. For example, the question rule predicts A on 81.3\% of meetings and retrieves only 24.6\% of the B examples. Its balanced accuracy falls to 55.2\%. We include both labels' precision and recall, macro-averaged F1 and Matthews correlation coefficient (MCC). Balanced accuracy is the mean recall across the two labels.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Set & Prediction & A rate & Prec. A & Rec. A & Prec. B & Rec. B & Balanced & Macro F1 & MCC\\
+\midrule\MetricsRows
+\bottomrule
+\end{tabular}
+\caption{Class-level diagnostic measures. The test rows refer to the ten Court test cases. All values except MCC are percentages.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All 333} & \multicolumn{2}{c}{Test 263}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & Base & Strict & Flips & Base & Strict\\
+\midrule\StrictRows
+\bottomrule
+\end{tabular}
+\caption{Correct predictions with the standard and strict masks. Flips count all changes, including those on identical inputs.}
+\end{table}
+
+Table~\ref{tab:docket} also shows the variation hidden in the test average. First speaker beats question marks in case 25-1003, ties in 25-498 and trails in 25-170 by seven answers. Counts on small cases are sensitive to which parts of the exchange pass the extraction filters.
+
+\section{Alternative argument decisions}
+\paragraph{Grounded acceptance.}
+Reason strength is validity times grounding. For rebuttals Jev scores whether the rebuttal counters its reason and whether it is grounded. For Haiku we use its validity and grounding scores. A rebuttal attacks its reason if at least as strong. A reason attacks an opposing reason if strictly stronger. Starting with no decisions, accept nodes whose attackers are all rejected and reject nodes with an accepted attacker until no labels change. Choose the side with more accepted reasons, then greater summed reason strength, then A.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{DF-QuAD}&\multicolumn{4}{c}{Quadratic energy}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Writer & Flat .5 & Flat J & Group .5 & Group J & Flat .5 & Flat J & Group .5 & Group J\\
+\midrule\GradualRows
+\bottomrule
+\end{tabular}
+\caption{Correct predictions out of 150 for all 24 gradual variants. J uses the normalized professor scores from Jev as the prior. Group combines reasons within aspect first.}
+\label{tab:gradual}
+\end{table}
+\newpage
+\paragraph{Gradual acceptance.}
+We implement two ways of revising the base strength $b$ of a claim with supports $S$ and attacks $T$ \citep{freedman2025argllm}. Write $x_+=\max(x,0)$. For DF-QuAD take $d=\prod_{t\in T}(1-t)-\prod_{s\in S}(1-s)$ and $h(x)=x_+$. For quadratic energy take $d=\sum S-\sum T$ and $h(x)=x_+^2/(1+x_+^2)$. Both return
+\[
+ b+(1-b)h(d)-b h(-d).
+\]
+Apply this first to each reason with its own rebuttal as attacker. A's reasons support the final claim and B's attack it. The grouped variant first evaluates each aspect from $0.5$ and passes the signed score $2u-1$ for aspect result $u$ to the final claim. Its magnitude supplies support when positive or attack when negative. A final score of at least $0.5$ predicts A. Table~\ref{tab:gradual} reports every combination.
+
+\section{What can be reproduced?}
+\label{sec:record}
+\paragraph{Offline evaluation.}
+The release includes a numeric projection of the 151 original inputs. Each segment has a displayed letter, participant identifier and word count. Each graph group has three reason margins and three contradiction penalties. One script verifies the inputs against pinned external sources. A second computes the estimates, row-level predictions, input hashes, table rows and conflict plot without a model API. Recomputing from cached answers and regenerating them through a hosted service are different reproducibility targets \citep{belz2021systematic}.
+
+\paragraph{Model provenance.}
+Jev's recorded identifier is \texttt{jev-1.14.0}. The stored GLM Court rows include answer text. The batched Court runner can recover an answer from the returned probability or fall back to a single call, whose parser defaults to A on failure. The stored files do not identify each fallback. The Claude records lack deployment IDs and call timestamps. Commit dates give evidence only of when outputs entered version control. No rerun should silently substitute a current model for those observations.
+
+\paragraph{Availability.}
+The audit uses the ICSI transcripts distributed by the University of Edinburgh under CC BY 4.0.\footnote{\url{https://groups.inf.ed.ac.uk/ami/icsi/download/}} The Court manifest records source URLs, document digests and extraction parameters. The reproducibility guide specifies the dependency versions, offline checks and separate source rebuilds.
+\ifdefined\blindcopy\else
+The working paper and materials are available in the project repository.\footnote{\url{https://github.com/muttaqiahmadalladin/cs-577/tree/audit-replication}} An earlier archive (\href{https://doi.org/10.5281/zenodo.24327838}{10.5281/zenodo.24327838}) predates this revision.
+\fi
+\end{document}

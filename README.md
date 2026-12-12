@@ -1,16 +1,37 @@
-# CS 577 project: conversational power in ICSI meeting excerpts
+# Who Has More Power?
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24327838.svg)](https://doi.org/10.5281/zenodo.24327838)
+**Auditing Speaker Attribution and Role Cues in Research Meetings and Supreme Court Arguments**
 
-Muttaqi Ahmad Alladin\*, Krish Patel\*, Jiwon Kim\* (Purdue University)
+Muttaqi Ahmad Alladin, Krish Patel and Jiwon Kim · Purdue University · Equal contribution
 
-\* These authors contributed equally.
+[Working paper](report/paper/paper.pdf) · [Anonymous PDF](report/paper/review.pdf) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
 
-Report: [report/report.pdf](report/report.pdf)
+This branch is a working draft for coauthor review. It revisits [Wu et al. (NAACL 2025)](https://github.com/kandicew/social-reasoning) and examines when simple cues recover a speaker's institutional role. The gold answer is the professor or the Justice. It need not be the person steering the exchange.
 
-We revisit the multi-agent social reasoning method of Wu et al. (NAACL 2025), which predicts which of two speakers in a short ICSI meeting excerpt is the professor. We evaluate their factor graph, Dung's grounded extension, a System One decision model (Jev), and Claude models, on the released snippets and on a snippet set rebuilt from the ICSI corpus.
+| Comparison | Result |
+| --- | --- |
+| Released graph and cache | 82/151 correct, matching the reported 54.3%. Always A gets 83. |
+| Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution moves Jev from 63 to 90 correct and word count from 59 to 83. |
+| Word count and question marks favor different speakers | The person with more question marks holds the higher role in 16/31 meetings and 119/121 Court test excerpts. |
+| Ten Court test cases | Question marks get 229/263, first speaker 214/263 and GLM 205/263. |
+| Repeated Court inputs | GLM switches on 53/188 inputs with identical reconstructed text. Differences between runs cannot all be assigned to masking. |
+| Four argument pipelines on 150 rebuilt meeting excerpts | Adding relation factors changes 3 of 600 paired decisions. The pipelines reuse the same excerpts. |
 
-## Results
+## Verify the revision
+
+Using Python 3.12 in a fresh environment, run these commands from the repository root. Once dependencies are installed, the checks work offline without credentials.
+
+```bash
+python3 -m pip install -r requirements-paper.txt
+python3 scripts/paper_results.py
+python3 -m unittest discover -s tests -q
+```
+
+[Full estimates and intervals](results/paper/estimates.json) · [SHA-256 input inventory](results/paper/inputs.sha256) · [LaTeX](report/paper/paper.tex)
+
+The [course report](report/report.pdf), [earlier manuscript](report/v1/) and [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24327838) are historical snapshots. The DOI predates this revision. Cite the commit you use. The observations support exploratory comparisons. Some original deployment details and raw responses are unavailable, as documented in the [run inventory](docs/PAPER.md#recorded-model-runs).
+
+## Historical course results
 
 Released snippets (151, always answering A scores 55.0%): the XOR factor graph reproduces the published 54.3%, and no method we tried scores higher than the base rate. Details are in the report.
 
@@ -34,11 +55,11 @@ Argument-based methods on the same span, by who wrote and who scored the argumen
 
 Claude Sonnet asked directly scores 76.0%. In no row does the full graph differ significantly from asking the model directly (largest gap: GLM-5.3, 69.3% against 73.3%, p = 0.44). Gradual argumentation (68.7% to 74.0% over 24 variants) and a debate judged by GLM-5.3 (67.3% and 69.3%) give the same picture. A majority vote of four direct answers scores 77.3% (p = 0.078 against Jev alone).
 
-The released cached GPT-3.5 arguments were generated on the mismatched text of `meeting.csv`, and our solver run on them reproduces the published 54.3% factor-graph result exactly (82 of 151), so that result was computed on this text. We cannot tell what text the human judges saw. These observations have not yet been confirmed with the authors of Wu et al.
+The released cache matches the CSV and gives 82/151 correct. We cannot establish what the human judges saw or how every original run was constructed.
 
-## Post-Cutoff SCOTUS OT2026 Dataset & Perturbation Suite
+## Court and meeting perturbations
 
-To test whether zero-shot power prediction on ICSI relies on pretraining exposure or fragile punctuation/label cues, we construct a fresh post-training-cutoff dataset of **333 non-overlapping role-masked dyadic excerpts** from all 13 October--November 2026 U.S. Supreme Court oral argument transcripts (`2026-10-05` to `2026-11-10`) and evaluate three open/API models across 30 experimental arms ($6{,}993$ snippet judgments; see [docs/SCOTUS_DATA.md](docs/SCOTUS_DATA.md) and Section 4.1 of [report/report.pdf](report/report.pdf)):
+The 30 conditions below contain **7,245 stored judgments** across three batched models. The original course report stated 6,993. The experiment covers five conditions on each of 150 meeting and 333 Court excerpts for each model. The [new analysis](docs/PAPER.md) adds GLM, Jev, cue comparisons, and an unchanged-text check.
 
 | Dataset / Condition | Gemma-4-26B | Llama-3.3-70B | GPT-4o-mini |
 | --- | ---: | ---: | ---: |
@@ -47,7 +68,7 @@ To test whether zero-shot power prediction on ICSI relies on pretraining exposur
 | **ICSI-150** (`extra_commas`) — Acc (Flip%) | 66.7% (6.7%) | 64.7% (3.3%) | 60.0% (3.3%) |
 | **ICSI-150** (`no_disfluencies`) — Acc (Flip%) | 66.7% (4.0%) | 67.3% (3.3%) | 61.3% (6.0%) |
 | **ICSI-150** (`letter_swap`) — Acc (Flip%) | 71.3% (11.3%) | 66.7% (9.3%) | 64.7% (14.7%) |
-| **SCOTUS-333 OT2026** (`masked` post-cutoff) — Acc / MCC | **66.7%** / **+.336** | 50.2% / +.004 | 45.9% / -.081 |
+| **SCOTUS-333 OT2026** (`masked`) — Acc / MCC | **66.7%** / **+.336** | 50.2% / +.004 | 45.9% / -.081 |
 | **SCOTUS-263** (`masked test` split) — Acc / Macro-$F_1$ | **65.4%** / **65.2%** | 49.4% / 48.6% | 44.9% / 44.8% |
 | **SCOTUS-333** (`raw` unmasked titles) — Acc (Flip%) | **72.1%** (16.8%) | 50.8% (36.6%) | 49.2% (21.3%) |
 | **SCOTUS-333** (`masked no_commas`) — Acc (Flip%) | 65.8% (13.5%) | 50.5% (32.7%) | 47.7% (21.0%) |
@@ -58,7 +79,7 @@ To test whether zero-shot power prediction on ICSI relies on pretraining exposur
 
 - [docs/REPRODUCE.md](docs/REPRODUCE.md): how to regenerate the data and every number, step by step.
 - [docs/DATA.md](docs/DATA.md): the ICSI dataset, its sources, how it is built, and its schema.
-- [docs/SCOTUS_DATA.md](docs/SCOTUS_DATA.md): the post-cutoff SCOTUS OT2026 dataset, role/identity masking rules, leak verification, perturbations, and two-class precision/recall/MCC evaluator.
+- [docs/SCOTUS_DATA.md](docs/SCOTUS_DATA.md): the SCOTUS OT2026 dataset, role/identity masking rules, leak verification, perturbations, and two-class precision/recall/MCC evaluator.
 - [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md): every run, method and script, with caveats.
 - [docs/PRESENTATION.md](docs/PRESENTATION.md): timed 5-minute slide-by-slide presentation guide for all three authors.
 
@@ -79,7 +100,7 @@ python3 scripts/reproduce.py
 Or run the SCOTUS & Nous steps individually:
 
 ```bash
-# Fetch the 13 official SCOTUS OT2026 PDFs (if not cached in sources/) and verify byte-for-byte + 0 leaks
+# Fetch the 13 official SCOTUS OT2026 PDFs (if not cached in sources/) and verify byte-for-byte + six pattern checks
 python3 scripts/build_scotus_dataset.py --download --check
 
 # Recompute all 30-arm Nous evaluation, perturbation, and two-class Precision/Recall/F1/MCC tables
@@ -92,11 +113,7 @@ python3 scripts/perturb_and_metrics.py --metrics results/glm_run/zero_shot.jsonl
 python3 -m unittest discover -s tests -v
 ```
 
-To re-query the Nous API live across all 30 arms ($6{,}993$ snippet evaluations, $\sim\$0.88$ total API cost):
-
-```bash
-LLM_API_KEY="sk-..." python3 scripts/run_scotus_and_perturbations.py   # NOUS_API_KEY also accepted
-```
+The live evaluation runner can incur API costs. The offline checks above use saved predictions. See [the guide](docs/PAPER.md) for the limits of regeneration.
 
 To regenerate the vector figure `report/fig_scotus_transfer.pdf` (requires `matplotlib`) and recompile `report/report.pdf`:
 

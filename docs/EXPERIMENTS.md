@@ -117,7 +117,7 @@ Step-by-step instructions and expected outputs are in [REPRODUCE.md](REPRODUCE.m
 
 - The released file has no development split, and the runs on it were exploratory.
 - The questions used on the rebuilt snippets were fixed before that data was built, and each run was made once.
-- Only Jev, GPT-6.1 Terra and Claude models were run on the rebuilt snippets. GPT-3.5, Gemma and a human study were not.
+- The initial rebuilt runs used Jev, GPT-6.1 Terra and Claude. The [revised analysis](PAPER.md) also includes GLM, Gemma, Llama and GPT-4o-mini on those inputs. No new human study or GPT-3.5 run was performed.
 - The Terra run is call by call but its scores come from Jev, since the Codex command line does not expose token probabilities. Codex's own evaluation of that run (`results/wu_graph_terra/codex_results.txt`) reports 101 correct for the reasons-only graph where `analyze.py` gets 100; the other variants agree.
 - The Haiku run is not call by call: each snippet's arguments were written in one pass, and the Haiku scores are stated probabilities with about 15 distinct values.
 - Four professors appear in the 150 snippets, and one of them in 110.

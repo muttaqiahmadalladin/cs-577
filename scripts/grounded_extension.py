@@ -46,7 +46,8 @@ def grounded_labels(nodes, attacks):
 
 
 def strengths_haiku(i):
-    sc = json.load(open(RUN / "scores" / f"{i}.json"))["aspects"]; s = {}
+    sc = json.loads((RUN / "scores" / f"{i}.json").read_text(encoding="utf-8"))["aspects"]
+    s = {}
     for a in ASPECTS:
         for side in "AB":
             for j in range(3):

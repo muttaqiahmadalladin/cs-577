@@ -1,12 +1,12 @@
-# SCOTUS OT2026 post-cutoff conversational power dataset
+# SCOTUS OT2026 conversational role dataset
 
-This directory and [`data/scotus_ot2026/`](../data/scotus_ot2026/) add a fresh, post-training-cutoff evaluation set and the perturbation / precision-recall tools requested in the post-PR #2 advisor review.
+The [333 Court excerpts](../data/scotus_ot2026/) provide a second setting for role prediction. The [working paper](PAPER.md) evaluates the question-mark and first-speaker baselines, includes the separate GLM and Jev runs, and distinguishes text edits from repeat variability.
 
 ## Why this dataset exists
 
 1. **Pretraining contamination cannot be ruled out on ICSI by choosing an older LLM.** The ICSI Meeting Corpus (2000–2002) has been public for two decades, and Wu et al.'s `meeting.csv` has been on GitHub since 2025. The 30 unused ICSI meetings contain no new professor + known non-professor focal pair.
-2. **Every dialogue here was heard and first published between 2026-10-05 and 2026-11-10** (October Term 2026 of the U.S. Supreme Court). The dialogue text cannot appear in any pretraining corpus with a cutoff before 2026-10-05.
-3. **Speaker attribution and institutional power labels are official facts.** Heritage Reporting Corporation's same-day transcripts label every turn (`CHIEF JUSTICE ROBERTS:`, `JUSTICE KAGAN:`, `MR. WESSLER:`, `GENERAL PRELOGAR:`), and the `APPEARANCES` page lists every advocate. A Justice holds the higher institutional role; an advocate arguing before the Court holds the lower role. This is the same institutional-power operationalization used by Danescu-Niculescu-Mizil et al. (2012, *Echoes of Power*, WWW).
+2. **These cases were heard from October 5 to November 10, 2026.** The dates allow a temporal comparison for models with verified earlier training cutoffs. We cannot establish the training coverage of every hosted model.
+3. **Transcripts supply roles and speaker names.** We derive labels from Justice and advocate turn markers and the appearances page. We define the Justice as the higher institutional role. This operational choice does not say who controls any particular exchange.
 
 ## Sources
 

@@ -1,0 +1,807 @@
+"""Recompute the research paper offline. Default is read-only verification."""
+
+import argparse
+from collections import Counter
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import numpy as np
+from paper_graph import choice, project
+from grounded_extension import decide, strengths_haiku, strengths_jev
+from v1_numbers import graph_rows
+from perturb_and_metrics import classification_metrics, swap_ab
+from qbaf import claim_strength, dfquad, qenergy
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA, RES, TEX = ROOT / "data", ROOT / "results", ROOT / "report/paper"
+NAMES = dict(
+    gemma="Gemma",
+    llama="Llama",
+    mini="GPT-4o-mini",
+    glm="GLM",
+    jev="Jev (power)",
+    role="Jev (role)",
+    terra="Terra",
+    sonnet="Sonnet",
+    haiku="Haiku",
+    first="First speaker",
+    word="More words",
+    question="More question marks",
+    always="Always A",
+)
+NOUS = {"gemma": "gemma-4-26b", "llama": "llama-3.3-70b", "mini": "gpt-4o-mini"}
+DIRECT = ["mini", "llama", "gemma", "glm", "jev", "role"]
+TABLES = {}
+OUT = {}
+INPUTS = set()
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+
+def read(path):
+    INPUTS.add(path)
+    return path.read_text(encoding="utf-8")
+
+
+def rows(path, condition=None):
+    data = [json.loads(l) for l in read(path).splitlines() if l.strip()]
+    if condition:
+        data = [x for x in data if x.get("cond") == condition]
+    return data
+
+
+def lookup(records, ids=None):
+    z = {d["id"]: d for d in records}
+    require(len(z) == len(records), "Duplicate ID")
+    if ids is not None:
+        require(set(z) == set(ids), "Unexpected or missing IDs: " + str(set(z) ^ set(ids)))
+    return z
+
+
+def a_or_b(a, b):
+    return "A" if a >= b else "B"
+
+
+def field(path, ids, key, cond=None):
+    z = lookup(rows(path, cond), ids)
+    return {i: z[i][key] for i in ids}
+
+
+def answers(path, ids, key, cond=None):
+    return {
+        i: a_or_b(x[key + "_A"], x[key + "_B"])
+        for i, x in field(path, ids, "answers", cond).items()
+    }
+
+
+def tab(name, table):
+    TABLES[name] = "\n".join(" & ".join(map(str, r)) + r" \\" for r in table)
+
+
+def macro(name, value):
+    TABLES[name] = str(value)
+
+
+def pct(n, d):
+    return f"{100*n/d:.1f}" if d else "--"
+
+
+def compare(group, prediction, other=None):
+    """Two-sided percentile intervals. Resample whole clusters with replacement.
+    Weight each retained excerpt equally, including copies of sampled clusters.
+    """
+    clusters = sorted({r["meeting"] for r in group})
+    mat = np.zeros((len(clusters), 3), dtype=np.int64)
+    for r in group:
+        i = r["id"]
+        d = int(prediction[i] == r["professor"])
+        b = int(other[i] == r["professor"]) if other else 0
+        mat[clusters.index(r["meeting"])] += [1, d, b]
+    draws = np.random.default_rng(2026).integers(len(clusters), size=(10000, len(clusters)))
+    count, hit, base = mat[draws].sum(axis=1).T
+    ci = np.percentile(100 * (hit - base) / count, [2.5, 97.5])
+    n, k, h = map(int, mat.sum(axis=0))
+    return dict(
+        n=n,
+        clusters=len(clusters),
+        hits=k,
+        base_hits=h,
+        estimate=round(100 * (k - h) / n, 3),
+        ci=[round(float(x), 3) for x in ci],
+    )
+
+
+def interval(m):
+    return "%.1f [%.1f, %.1f]" % (100 * (m["hits"] - m["base_hits"]) / m["n"], *m["ci"])
+
+
+def signals(rec):
+    t = rec["turns_same_span"]
+    w, q = Counter(), Counter()
+    for x in t:
+        w[x["speaker"]] += len(x["text"].split())
+        q[x["speaker"]] += x["text"].count("?")
+    first = next(x["speaker"] for x in t if x["speaker"] in ("A", "B"))
+    return dict(
+        word=a_or_b(w["A"], w["B"]),
+        question=a_or_b(q["A"], q["B"]),
+        first=first,
+        word_gap=w["A"] - w["B"],
+        q_gap=q["A"] - q["B"],
+        always="A",
+    )
+
+
+def direct(docs, court):
+    ids = [d["id"] for d in docs]
+    s = {d["id"]: signals(d) for d in docs}
+    p = {k: {i: x[k] for i, x in s.items()} for k in ("word", "question", "always", "first")}
+    sub = "scotus_masked" if court else "icsi_clean"
+    for k, m in NOUS.items():
+        p[k] = field(RES / "nous_eval/predictions" / m / (sub + ".jsonl"), ids, "prediction")
+    if court:
+        folder = RES / "scotus_direct"
+        for kind in ["masked", "strict"]:
+            suffix = "" if kind == "masked" else "_strict"
+            p["glm" + suffix] = field(folder / f"glm_{kind}.jsonl", ids, "prediction")
+            for k, q in [("jev", "more_power"), ("role", "role")]:
+                p[k + suffix] = answers(folder / f"jev_{kind}.jsonl", ids, q)
+    else:
+        for k, q in [("jev", "more_power"), ("role", "professor")]:
+            p[k] = answers(RES / "jev_arm4.jsonl", ids, q, "fixed")
+        p["glm"] = {
+            i: a_or_b(x, 0.5)
+            for i, x in field(RES / "glm_run/zero_shot.jsonl", ids, "p_A").items()
+        }
+        p["terra"] = field(RES / "wu_graph_terra/zero_shot.jsonl", ids, "prediction")
+        for k in ("haiku", "sonnet"):
+            batches = sorted((RES / "wu_graph_claude" / ("zero_" + k)).glob("zero_*.json"))
+            items = [(i, r["answer"]) for f in batches for i, r in json.loads(read(f)).items()]
+            p[k] = dict(items)
+            require(len(items) == len(p[k]) and set(p[k]) == set(ids), k + " IDs")
+    for k, z in p.items():
+        require(set(z) == set(ids) and set(z.values()) <= {"A", "B"}, k + " bad answer")
+    return s, p
+
+
+def audit(docs, p):
+    orig = rows(DATA / "icsi_audit_inputs.jsonl")
+    orig_by_id = lookup(orig, [str(i) for i in range(151)])
+    csvrows = lookup(
+        list(csv.DictReader(io.StringIO(read(DATA / "released_vs_rebuilt.csv")))), orig_by_id
+    )
+    one = answers(RES / "jev_arm1.jsonl", orig_by_id, "professor")
+    old_words, graph, variant = {}, {}, {}
+    audit_rows = []
+    for r in orig:
+        i = r["id"]
+        graph[i] = choice(r["graph"])
+        variant[i] = choice(r["graph"], True)
+        w = Counter()
+        for c, s, n in r["segments"]:
+            w[c] += n
+        old_words[i] = a_or_b(w["A"], w["B"])
+        m = csvrows[i]
+        require(
+            r["label"] == m["released"] and sum(w.values()) == int(m["words"]), i + " word count"
+        )
+        ends = dict(r["ends"])
+        valid = len(set(map(tuple, r["ends"]))) == 2 and len(set(ends.values())) == 2
+        require(valid == (m["letters"] == "kept"), "Incorrect turn-ending mapping at " + i)
+        if not valid:
+            continue
+        require(r["education"][ends[r["label"]]] == "Professor", "role " + i)
+        bad = sum(n for c, s, n in r["segments"] if ends[c] != s)
+        require(bad == int(m["misplaced"]), i + " audit count")
+        audit_rows.append((bad, sum(w.values())))
+    wrong = sum(x for x, _ in audit_rows)
+    total = sum(x for _, x in audit_rows)
+    kept = [r for r in docs if r["letters_from_released"]]
+    require(
+        len(kept) == len(audit_rows) and all(r["professor"] == r["released_label"] for r in kept),
+        "mapping",
+    )
+    require(
+        all(
+            csvrows[r["id"]]["rebuilt"] == r["professor"]
+            and csvrows[r["id"]]["meeting"] == r["meeting"]
+            and r["released_label"] == orig_by_id[r["id"]]["label"]
+            for r in docs
+        ),
+        "rebuilt labels",
+    )
+    discrepancy = [i for i in graph if graph[i] != variant[i]]
+    summary = dict(
+        misplaced=wrong,
+        words=total,
+        any_misplaced=sum(a > 0 for a, b in audit_rows),
+        changed_rule_ids=discrepancy,
+        always_a=sum(x["label"] == "A" for x in orig),
+        released=sum(graph[i] == orig_by_id[i]["label"] for i in graph),
+        alternative=sum(variant[i] == orig_by_id[i]["label"] for i in graph),
+    )
+    OUT["audit"] = summary
+    macro("Misplaced", f"{wrong:,}")
+    macro("Words", f"{total:,}")
+    macro("BadShare", pct(wrong, total))
+    macro("GraphHits", summary["released"])
+    macro("VariantHits", summary["alternative"])
+    macro("AnyBad", summary["any_misplaced"])
+
+    def two(r):
+        return len(r["speakers"]) == 2
+
+    def six(r):
+        return two(r) and len(r["turns_same_span"]) == 6
+
+    prof = Counter(r["speakers"][r["professor"]] for r in docs).most_common(1)[0][0]
+    cuts = {
+        "All matched": kept,
+        "Two speakers": [r for r in kept if two(r)],
+        "Two speakers, six turns": [r for r in kept if six(r)],
+        "Other professors": [r for r in kept if r["speakers"][r["professor"]] != prof],
+    }
+    lines = []
+    OUT["paired"] = {}
+    for name, subset in cuts.items():
+        j = compare(subset, p["role"], one)
+        w = compare(subset, p["word"], old_words)
+
+        def transitions(new, old):
+            gained = sum(new[r["id"]] == r["professor"] != old[r["id"]] for r in subset)
+            lost = sum(old[r["id"]] == r["professor"] != new[r["id"]] for r in subset)
+            return dict(gained=gained, lost=lost)
+
+        OUT["paired"][name] = dict(
+            jev=j,
+            words=w,
+            role_changes=transitions(p["role"], one),
+            word_changes=transitions(p["word"], old_words),
+        )
+        lines.append(
+            [
+                name,
+                len(subset),
+                j["clusters"],
+                j["base_hits"],
+                j["hits"],
+                interval(j),
+                w["base_hits"],
+                w["hits"],
+                interval(w),
+            ]
+        )
+    tab("PairedRows", lines)
+    OUT["original_window"] = {
+        "turn_counts": dict(Counter(str(len(d["turns_same_span"])) for d in docs)),
+        "extra_speaker_ids": [d["id"] for d in docs if not two(d)],
+        "dropped_ids": sorted(set(orig_by_id) - {d["id"] for d in docs}),
+        "unchanged_label_count": sum(r["released_label"] == r["professor"] for r in docs),
+        "extra_voice_count": {
+            k: sum(any(t["speaker"] not in ("A", "B") for t in d[k]) for d in docs)
+            for k in ("turns_same_span", "turns_pm15", "turns_pm60")
+        },
+    }
+    return one, old_words
+
+
+def hits(rows, z):
+    return sum(z[r["id"]] == r["professor"] for r in rows)
+
+
+def cross(I, S, si, ss, pi, ps):
+    test = [d for d in S if d["split"] == "test"]
+    dev = [d for d in S if d["split"] == "dev"]
+    require(len(test) == 263 and len(dev) == 70, "Court sizes")
+    require(not {r["meeting"] for r in test} & {r["meeting"] for r in dev}, "Case leakage")
+    for part in (dev, test):
+        for r in part:
+            require(r["roles"][r["professor"]] == "justice", "Bad gold")
+    scores = {}
+    cases = []
+    table = []
+    # Reconstruct both model inputs using the logged prompt templates.
+    from run_scotus_direct import load, conversation, ZERO_SHOT
+
+    strict = lookup(load("strict"), [r["id"] for r in S])
+    same = {r["id"]: r["turns_same_span"] == strict[r["id"]]["turns_same_span"] for r in S}
+    for r in S:
+        i = r["id"]
+        require(
+            same[i]
+            == (
+                ZERO_SHOT.format(conversation=conversation(r["turns_same_span"]))
+                == ZERO_SHOT.format(conversation=conversation(strict[i]["turns_same_span"]))
+            ),
+            "Serialization",
+        )
+    OUT["repeat"] = {}
+    rep = []
+    for title, equal in [("Identical text", True), ("Changed text", False)]:
+        group = [r for r in S if same[r["id"]] == equal]
+        entry = {
+            k: sum(ps[k][d["id"]] != ps[k + "_strict"][d["id"]] for d in group)
+            for k in ("glm", "jev", "role")
+        }
+        OUT["repeat"][title] = dict(n=len(group), **entry)
+        rep.append([title, len(group), *entry.values()])
+    tab("RepeatRows", rep)
+
+    for title, docs, p in [
+        ("ICSI", I, pi),
+        ("Court", S, ps),
+        ("test", test, ps),
+        ("dev", dev, ps),
+    ]:
+        scores[title] = {}
+        for k, z in p.items():
+            if k.endswith("_strict") and title == "dev":
+                continue
+            metrics = classification_metrics([(r["professor"], z[r["id"]]) for r in docs])
+            scores[title][k] = dict(summary=compare(docs, z), metrics=metrics)
+    for k in ["always", "first", "word", "question", *DIRECT, "terra", "haiku", "sonnet"]:
+        line = [NAMES[k]]
+        for title in ("ICSI", "Court", "test"):
+            m = scores[title].get(k)
+            line += [m["summary"]["hits"], interval(m["summary"])] if m else ["--", "--"]
+        table.append(line)
+    tab("CrossRows", table)
+    tab(
+        "MetricsRows",
+        [
+            [
+                title,
+                NAMES[k],
+                *[
+                    f"{100*v:.1f}"
+                    for v in (
+                        m["predicted_A_rate"],
+                        m["class_A"]["precision"],
+                        m["class_A"]["recall"],
+                        m["class_B"]["precision"],
+                        m["class_B"]["recall"],
+                        m["balanced_accuracy"],
+                        m["macro_f1"],
+                    )
+                ],
+                f"{m['mcc']:.3f}",
+            ]
+            for title in ("ICSI", "test")
+            for k in ("word", "question", "first", *DIRECT)
+            for m in [scores[title][k]["metrics"]]
+        ],
+    )
+
+    OUT["scores"] = scores
+    for c in sorted(set(r["meeting"] for r in S)):
+        subset = [r for r in S if r["meeting"] == c]
+        cases.append(
+            [c, subset[0]["split"], len(subset)]
+            + [hits(subset, ps[k]) for k in ("word", "question", "first", *DIRECT)]
+        )
+    tab("CaseRows", cases)
+    contrasts = {}
+    for name, mrows, p, s in [
+        ("Meetings", I, pi, si),
+        ("Court", S, ps, ss),
+        ("Court test", test, ps, ss),
+    ]:
+        notie = [r for r in mrows if s[r["id"]]["q_gap"] != 0]
+        diff = [
+            r
+            for r in notie
+            if s[r["id"]]["word_gap"] != 0 and p["word"][r["id"]] != p["question"][r["id"]]
+        ]
+        pos = [r for r in notie if p["first"][r["id"]] != p["question"][r["id"]]]
+
+        def split(group):
+            return dict(
+                n=len(group),
+                gold_question=hits(group, p["question"]),
+                pick_question={
+                    k: sum(p[k][d["id"]] == p["question"][d["id"]] for d in group) for k in DIRECT
+                },
+            )
+
+        what = dict(
+            untied=split(notie),
+            conflict=split(diff),
+            position=split(pos),
+            ties=len(mrows) - len(notie),
+            half_ties_pct=(100 * hits(notie, p["question"]) + 50 * (len(mrows) - len(notie)))
+            / len(mrows),
+            q_minus_word=compare(mrows, p["question"], p["word"]),
+            q_minus_first=compare(mrows, p["question"], p["first"]),
+            q_minus_glm=compare(mrows, p["question"], p["glm"]),
+        )
+        contrasts[name] = what
+    OUT["contrasts"] = contrasts
+    markers = []
+    for j, k in enumerate(["gold", *DIRECT]):
+
+        def share(name):
+            v = contrasts[name]["conflict"]
+            num = v["gold_question"] if k == "gold" else v["pick_question"][k]
+            return pct(num, v["n"])
+
+        markers.append(
+            r"\comparecue{%s}{%s}{%s}{%s}"
+            % (-j, NAMES.get(k, "Gold role"), share("Meetings"), share("Court test"))
+        )
+    macro("CueChart", "\n".join(markers))
+    tab(
+        "ConflictRows",
+        [
+            [
+                name,
+                v["conflict"]["n"],
+                v["conflict"]["gold_question"],
+                *v["conflict"]["pick_question"].values(),
+            ]
+            for name, v in contrasts.items()
+        ],
+    )
+    tab(
+        "CueRows",
+        [
+            [
+                name,
+                v["ties"],
+                f"{v['untied']['gold_question']}/{v['untied']['n']}",
+                f"{v['half_ties_pct']:.1f}",
+                interval(v["q_minus_word"]),
+                interval(v["q_minus_first"]),
+                interval(v["q_minus_glm"]),
+            ]
+            for name, v in contrasts.items()
+        ],
+    )
+    bywords = []
+    for k in [*DIRECT, "terra", "haiku", "sonnet"]:
+        more = [r for r in I if pi["word"][r["id"]] == r["professor"]]
+        fewer = [r for r in I if pi["word"][r["id"]] != r["professor"]]
+        bywords.append(
+            [
+                NAMES[k],
+                hits(more, pi[k]),
+                hits(fewer, pi[k]),
+                sum(pi[k][i] == pi["word"][i] for i in pi[k]),
+            ]
+        )
+    OUT["word_split"] = bywords
+    tab("WordRows", bywords)
+    # Matched-length descriptive sensitivity across settings.
+    OUT["six"] = {}
+    for name, docs, p in [("ICSI", I, pi), ("Court test", test, ps)]:
+        sub = [r for r in docs if len(r["turns_same_span"]) == 6 and len(r["speakers"]) == 2]
+        OUT["six"][name] = dict(
+            n=len(sub),
+            correct={k: hits(sub, p[k]) for k in ["first", "word", "question", *DIRECT]},
+        )
+    no_marker = [
+        r
+        for r in test
+        if all(
+            not re.search(r"\[(?:ADDRESS|PERSON)\]|Speaker [AB]", t["text"])
+            for t in r["turns_same_span"]
+        )
+    ]
+    OUT["court_without_markers"] = dict(
+        n=len(no_marker),
+        correct={k: hits(no_marker, ps[k]) for k in ["first", "question", *DIRECT]},
+    )
+    # Leave one higher-status participant out at a time.
+    tab(
+        "StrictRows",
+        [
+            [
+                NAMES[k],
+                hits(S, ps[k]),
+                hits(S, ps[k + "_strict"]),
+                sum(ps[k][i] != ps[k + "_strict"][i] for i in ps[k]),
+                hits(test, ps[k]),
+                hits(test, ps[k + "_strict"]),
+            ]
+            for k in ("glm", "jev", "role")
+        ],
+    )
+    for name, docs, p in [("ICSI", I, pi), ("Court", S, ps)]:
+        sub = {}
+        for person in sorted({x["speakers"][x["professor"]] for x in docs}):
+            rest = [x for x in docs if x["speakers"][x["professor"]] != person]
+            sub[person] = {
+                "n_remaining": len(rest),
+                **{k: hits(rest, p[k]) for k in ["first", "word", "question", *DIRECT]},
+            }
+        OUT[name + "_leave_out"] = sub
+    return test
+
+
+def perturb(I, S, pi, ps):
+    summary = json.loads(read(RES / "nous_eval/summary.json"))
+    require(summary["batch_size"] == 15, "Batch setting changed")
+    n = 0
+    out = {}
+    table = []
+    for k, model in NOUS.items():
+        for label, docs, p, base, arms in [
+            (
+                "ICSI",
+                I,
+                pi,
+                "icsi_clean",
+                [
+                    "icsi_no_commas",
+                    "icsi_extra_commas",
+                    "icsi_no_disfluencies",
+                    "icsi_letter_swap",
+                ],
+            ),
+            (
+                "Court",
+                S,
+                ps,
+                "scotus_masked",
+                [
+                    "scotus_masked_no_commas",
+                    "scotus_masked_extra_commas",
+                    "scotus_raw",
+                    "scotus_masked_letter_swap",
+                ],
+            ),
+        ]:
+            flips = []
+            acc = []
+            group = lookup(docs)
+            for arm in [base] + arms:
+                rec = lookup(rows(RES / "nous_eval/predictions" / model / (arm + ".jsonl")), group)
+                swap = arm.endswith("letter_swap")
+                correct = changes = 0
+                for i, r in rec.items():
+                    require(
+                        r["model"] == summary["models"][model]["model_id"], arm + " deployment"
+                    )
+                    require(
+                        r["prediction"] in ("A", "B") and r["answer"] == r["prediction"],
+                        arm + " invalid answer",
+                    )
+                    pred = swap_ab(r["prediction"]) if swap else r["prediction"]
+                    gold = group[i]["professor"]
+                    require(
+                        (swap_ab(r["gold"]) if swap else r["gold"]) == gold,
+                        arm + ": bad label " + i,
+                    )
+                    changes += pred != p[k][i]
+                    correct += pred == gold
+                n += len(rec)
+                acc.append(pct(correct, len(rec)))
+                if arm != base:
+                    flips.append(pct(changes, len(rec)))
+                out[model + "/" + arm] = dict(correct=correct, flips=changes, n=len(rec))
+            table.append(
+                [NAMES[k], label, acc[0]] + [a + " / " + f for a, f in zip(acc[1:], flips)]
+            )
+    require(n == 7245, "Unexpected perturbation count: " + str(n))
+    OUT["arms"] = out
+    macro("ArmSize", f"{n:,}")
+    tab("PerturbRows", table)
+
+
+def aggregate(I, p, verify=None):
+    ids = [d["id"] for d in I]
+    table = []
+    qtable = []
+    all_results = {}
+    allpred = {}
+    for w, folder in [
+        ("terra", "wu_graph_terra"),
+        ("glm", "glm_run"),
+        ("haiku", "wu_graph_claude"),
+    ]:
+        J = field(RES / folder / "jev_scores.jsonl", ids, "answers")
+        for scorer in ["jev", "haiku"] if w == "haiku" else ["jev"]:
+            name = w + "_" + scorer
+            pred = {k: {} for k in ["reasons", "rr", "all", "variant", "grounded"]}
+            for i in ids:
+                h = None
+                if scorer == "haiku":
+                    rec = json.loads(read(RES / folder / "scores" / (i + ".json")))
+                    require(rec["id"] == i, "Wrong Haiku score file")
+                    h = rec["aspects"]
+                for mode in ("reasons", "rr", "all"):
+                    args = graph_rows(J[i], h, mode)
+                    g = project(*args)
+                    if verify is not None:
+                        verify(*args, choice(g), f"{name}/{mode}/{i}")
+                    pred[mode][i] = choice(g)
+                    if mode == "all":
+                        pred["variant"][i] = choice(g, True)
+                s = strengths_haiku(i) if h else strengths_jev(J[i])
+                pred["grounded"][i] = decide(s, "preference")[0]
+            for mode, z in pred.items():
+                allpred[name if mode == "all" else name + "_" + mode] = z
+            scores = {k: hits(I, z) for k, z in pred.items()}
+            changes = [
+                sum(pred[k][i] != pred[l][i] for i in ids)
+                for k, l in [("reasons", "rr"), ("rr", "all"), ("all", "variant")]
+            ]
+            graph = compare(I, pred["all"], p[w])
+            ground = compare(I, pred["grounded"], p[w])
+            all_results[name] = dict(correct=scores, changes=changes, graph=graph, grounded=ground)
+            table.append(
+                [
+                    NAMES[w],
+                    scorer.title(),
+                    hits(I, p[w]),
+                    scores["reasons"],
+                    scores["rr"],
+                    scores["all"],
+                    scores["grounded"],
+                    *changes,
+                    interval(graph),
+                    interval(ground),
+                ]
+            )
+        A = field(RES / "jev_arm4.jsonl", ids, "answers", "fixed")
+        prior = {
+            i: A[i]["professor_A"] / max(A[i]["professor_A"] + A[i]["professor_B"], 1e-9)
+            for i in ids
+        }
+        qtab = [NAMES[w]]
+        for sem in (dfquad, qenergy):
+            for grouped in (False, True):
+                for informed in (False, True):
+                    z = {
+                        i: a_or_b(
+                            claim_strength(J[i], sem, grouped, prior[i] if informed else 0.5), 0.5
+                        )
+                        for i in ids
+                    }
+                    qtab.append(hits(I, z))
+        qtable.append(qtab)
+    OUT["graphs"] = all_results
+    OUT["gradual"] = qtable
+    tab("GraphRows", table)
+    tab("GradualRows", qtable)
+    return allpred
+
+
+def dataset_csv(name, docs, s, p):
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(
+        [
+            "id",
+            "cluster",
+            "split",
+            "gold",
+            "turns",
+            "word_gap_A_minus_B",
+            "question_gap_A_minus_B",
+            *p,
+        ]
+    )
+    for d in docs:
+        i = d["id"]
+        writer.writerow(
+            [
+                i,
+                d["meeting"],
+                d.get("split", "all"),
+                d["professor"],
+                len(d["turns_same_span"]),
+                s[i]["word_gap"],
+                s[i]["q_gap"],
+                *[z[i] for z in p.values()],
+            ]
+        )
+    return buf.getvalue()
+
+
+def solver_check():
+    # Optional cross-check against the independent mixed-integer formulation.
+    from factor_graph import xor
+    from paper_graph import RULE_SHA
+
+    rules = (ROOT / "work/rules.txt").read_bytes()
+    require(hashlib.sha256(rules).hexdigest() == RULE_SHA, "Wrong rule file")
+
+    def verify(arguments, relations, answer, label):
+        require(xor(arguments, relations, rules.decode()) == answer, "Solver mismatch: " + label)
+
+    original = [
+        json.loads(line) for line in (ROOT / "work/snippets.jsonl").read_text().splitlines()
+    ]
+    projection = lookup(rows(DATA / "icsi_audit_inputs.jsonl"))
+    lookup(original, projection)
+    for row in original:
+        verify(
+            row["arguments"], row["relations"], choice(projection[row["id"]]["graph"]), row["id"]
+        )
+    return verify
+
+
+def compute(solver=False):
+    TABLES.clear()
+    INPUTS.clear()
+    OUT.clear()
+    I = rows(DATA / "icsi_rebuilt_snippets.jsonl")
+    S = rows(DATA / "scotus_ot2026/snippets_masked.jsonl")
+    require(len(lookup(I)) == 150 and len(lookup(S)) == 333, "Corpus size")
+    manifest = json.loads(read(DATA / "scotus_ot2026/manifest.json"))
+    for name, digest in manifest["files"].items():
+        f = DATA / "scotus_ot2026" / name
+        INPUTS.add(f)
+        require(hashlib.sha256(f.read_bytes()).hexdigest() == digest, name + " digest")
+    si, pi = direct(I, False)
+    ss, ps = direct(S, True)
+    one, old_words = audit(I, pi)
+    test = cross(I, S, si, ss, pi, ps)
+    perturb(I, S, pi, ps)
+    graphs = aggregate(I, pi, solver_check() if solver else None)
+    OUT["strict_glm"] = {}
+    for cond in ["masked", "strict"]:
+        raw = lookup(rows(RES / "scotus_direct" / ("glm_" + cond + ".jsonl")))
+        literal = [d for d in test if raw[d["id"]]["output"].strip() in ("A", "B")]
+        OUT["strict_glm"][cond] = dict(
+            n=len(literal),
+            glm=hits(literal, ps["glm" if cond == "masked" else "glm_strict"]),
+            question=hits(literal, ps["question"]),
+        )
+    tex = "% Generated by scripts/paper_results.py\n" + "".join(
+        "\\newcommand{\\" + k + "}{%\n" + str(v) + "%\n}\n" for k, v in sorted(TABLES.items())
+    )
+    out = RES / "paper"
+    files = {
+        TEX / "numbers.tex": tex,
+        out / "estimates.json": json.dumps(OUT, indent=2, sort_keys=True) + "\n",
+        out / "court.csv": dataset_csv("Court", S, ss, ps),
+        out
+        / "meetings.csv": dataset_csv(
+            "ICSI",
+            I,
+            si,
+            dict(
+                pi,
+                **graphs,
+                released_role=one,
+                released_word=old_words,
+                released_gold={d["id"]: d["released_label"] for d in I},
+            ),
+        ),
+    }
+    files[out / "inputs.sha256"] = "".join(
+        hashlib.sha256(f.read_bytes()).hexdigest() + "  " + str(f.relative_to(ROOT)) + "\n"
+        for f in sorted(INPUTS)
+    )
+    return files
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--write", action="store_true", help="Regenerate checked-in tables and estimates."
+    )
+    parser.add_argument(
+        "--solver",
+        action="store_true",
+        help="Check 1,951 decisions against CBC using untracked source work files.",
+    )
+    args = parser.parse_args()
+    for f, text in compute(args.solver).items():
+        if args.write:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_text(text, encoding="utf-8")
+        else:
+            require(f.exists() and f.read_bytes() == text.encode(), f"Output differs: {f.name}")
+    print(
+        "Paper results verified. Inputs:",
+        len(INPUTS),
+        "files. 151 released, 150 rebuilt, 333 Court, 30 batch conditions.",
+    )

@@ -1,13 +1,9 @@
 #!/usr/bin/env python3
 """Run the Nous API zero-shot power evaluation across ICSI-150 (original + perturbations) and SCOTUS OT2026 (masked + raw + perturbations).
 
-Because the Nous API enforces a 50 requests/minute rate limit (2,100/hour) alongside a 500,000 tokens/minute limit,
-we support both:
-  1. Single-snippet mode (--batch-size 1): exact first-token logprob scoring on individual snippets.
-  2. Batched JSON mode (--batch-size 15, default): packs 15 conversations per request (same blind batch protocol as
-     results/wu_graph_claude/INSTRUCTIONS_zero.md) and asks for {"<id>": {"answer": "A"|"B", "p_A": 0.0-1.0}}.
-     With --batch-size 15, all 30 arms across 3 models (6,993 snippet evaluations) take only ~480 HTTP requests
-     (~10 minutes within the 50 req/min limit) and cost < $1.50 total.
+The recorded evaluation used batches of up to 15, with a single-item fallback
+for missing answers. The 30 conditions contain 7,245 stored judgments.
+Use --score-only to verify the summary without any live requests.
 
 Every response is cached on disk under work/nous_cache/ (gitignored) and written cleanly to
 results/nous_eval/predictions/<model_slug>/<arm>.jsonl, with an aggregate summary in
@@ -221,21 +217,25 @@ def flip_rate(base_preds, pert_preds, is_letter_swap=False):
 
 
 def main():
-    load_env()
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base-url", default=os.environ.get("LLM_BASE_URL", "https://inference-api.nousresearch.com/v1"))
     ap.add_argument("--batch-size", type=int, default=15)
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--model", help="run only this model slug (gemma-4-26b, llama-3.3-70b, gpt-4o-mini)")
+    ap.add_argument("--model", choices=[m[0] for m in DEFAULT_MODELS], help="run only this model slug (gemma-4-26b, llama-3.3-70b, gpt-4o-mini)")
     ap.add_argument("--max-usd", type=float, default=5.0)
     ap.add_argument("--cache-dir", type=Path, default=ROOT / "work" / "nous_cache")
     ap.add_argument("--out-dir", type=Path, default=ROOT / "results" / "nous_eval")
-    ap.add_argument("--score-only", action="store_true", help="recompute summary.json from already committed prediction files")
+    ap.add_argument("--score-only", action="store_true", help="verify committed summary from stored predictions without network access or writes")
     a = ap.parse_args()
 
     arms = build_arms()
-    a.out_dir.mkdir(parents=True, exist_ok=True)
-    if not a.score_only:
+    if a.score_only:
+        recorded = json.loads((a.out_dir / "summary.json").read_text(encoding="utf-8"))
+        a.base_url = recorded["base_url"]
+        a.batch_size = recorded["batch_size"]
+    else:
+        a.out_dir.mkdir(parents=True, exist_ok=True)
+        load_env()
         api_key = os.environ.get("LLM_API_KEY") or os.environ.get("NOUS_API_KEY") or ""
         if not api_key:
             sys.exit("Missing LLM_API_KEY (or NOUS_API_KEY) in environment or .env")
@@ -248,7 +248,8 @@ def main():
     models_to_run = [m for m in DEFAULT_MODELS if not a.model or m[0] == a.model]
     for slug, model_id in models_to_run:
         model_dir = a.out_dir / "predictions" / slug
-        model_dir.mkdir(parents=True, exist_ok=True)
+        if not a.score_only:
+            model_dir.mkdir(parents=True, exist_ok=True)
         model_res = {"model_id": model_id, "arms": {}, "flips": {}}
         stored_preds = {}
 
@@ -263,6 +264,12 @@ def main():
             else:
                 preds = []
 
+            if a.score_only:
+                expected = {r['id']: r['professor'] for r in rows}
+                if len(preds) != len(rows) or {p['id'] for p in preds} != set(expected):
+                    sys.exit(f"Missing or duplicate IDs in {pred_file}. Refusing to run live requests.")
+                if any(p['prediction'] not in ('A','B') or p['gold'] != expected[p['id']] for p in preds):
+                    sys.exit(f"Invalid prediction or label in {pred_file}")
             if not preds:
                 chunks = [rows[i:i + a.batch_size] for i in range(0, len(rows), a.batch_size)]
                 def run_chunk(chunk):
@@ -303,6 +310,13 @@ def main():
         summary["models"][slug] = model_res
 
     summary["total_cost_usd"] = round(total_recorded_cost, 6)
+    if a.score_only:
+        expected = recorded if not a.model else recorded["models"][a.model]
+        actual = summary if not a.model else summary["models"][a.model]
+        if actual != expected:
+            sys.exit("Stored predictions disagree with summary.json")
+        print("Verified saved evaluation summary without API calls.")
+        return
     (a.out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(f"Done. Summary written to {a.out_dir / 'summary.json'} (total recorded cost: ${summary['total_cost_usd']:.4f})")
 

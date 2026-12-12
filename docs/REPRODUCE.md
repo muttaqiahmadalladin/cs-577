@@ -1,4 +1,6 @@
-# Reproducing this project
+# Reproducing the course report
+
+For the revised two-corpus paper, start with [the working paper guide](PAPER.md). The steps below target the historical report.
 
 There are three levels. Levels 1 and 2 are fully deterministic and need no API key. Level 3 re-collects model outputs and cannot be bit-for-bit reproducible, because it depends on hosted models.
 
