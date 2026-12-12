@@ -859,5 +859,35 @@
    72.0
   ],
   "haiku_arguments_jev_vs_haiku_scores": 76.7
- }
+ },
+ "closed_form": {
+  "terra_jev": {
+   "differs_from_rebuttal_graph": 0,
+   "snippets_with_margin_at_most_1": 0
+  },
+  "glm_jev": {
+   "differs_from_rebuttal_graph": 0,
+   "snippets_with_margin_at_most_1": 3
+  },
+  "haiku_jev": {
+   "differs_from_rebuttal_graph": 0,
+   "snippets_with_margin_at_most_1": 0
+  },
+  "haiku_haiku": {
+   "differs_from_rebuttal_graph": 0,
+   "snippets_with_margin_at_most_1": 4
+  }
+ },
+ "ClosedFormDiffMax": 0,
+ "MarginWithinOneLo": 0,
+ "MarginWithinOneHi": 4,
+ "ShareMedianPct": 74,
+ "ShareUnderQuarter": 25,
+ "ShareOverThreeQuarters": 74,
+ "ExDecidesModels": 5,
+ "ExDecidesGraphs": 3,
+ "ExDecidesProfWords": 27,
+ "ExListensModels": 2,
+ "ExListensGraphs": 0,
+ "ExListensProfWords": 6
 }

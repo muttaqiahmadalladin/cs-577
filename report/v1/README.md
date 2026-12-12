@@ -15,6 +15,10 @@ The earlier four-page note is kept at the git tag `v1-short-note`.
 
 NAACL 2027 Student Research Workshop, research paper, long (up to 8 pages of content; Limitations, ethics, references and appendices do not count). Direct submission through OpenReview by 11 January 2027 (anywhere on earth). Review is double-blind; non-anonymous preprints are allowed.
 
+## Whose text is where
+
+The description of the audit step, the direct question, the grounded-labelling and QBAF method text with its equations, and the AI-use disclosure follow Jiwon Kim's hand-written revision of the course report (commit `bed9b33`, pull request 5), edited only for grammar and to match the code. The body is fitted to end on page 8 of the anonymous build; recheck that after any edit.
+
 ## Scope
 
 ICSI only, and only model outputs already in `results/`. No new model calls.

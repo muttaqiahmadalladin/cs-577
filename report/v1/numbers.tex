@@ -263,6 +263,18 @@
 \newcommand{\VTerraGraphVsSumW}{11}
 \newcommand{\VTerraGraphVsSumL}{3}
 \newcommand{\VTerraGraphVsSumP}{0.057}
+\newcommand{\VClosedFormDiffMax}{0}
+\newcommand{\VMarginWithinOneLo}{0}
+\newcommand{\VMarginWithinOneHi}{4}
+\newcommand{\VShareMedianPct}{74}
+\newcommand{\VShareUnderQuarter}{25}
+\newcommand{\VShareOverThreeQuarters}{74}
+\newcommand{\VExDecidesModels}{5}
+\newcommand{\VExDecidesGraphs}{3}
+\newcommand{\VExDecidesProfWords}{27}
+\newcommand{\VExListensModels}{2}
+\newcommand{\VExListensGraphs}{0}
+\newcommand{\VExListensProfWords}{6}
 \newcommand{\VTableDirect}{%
 Always A & -- & 85 & 56.7 & 49--64 & -- \\
 More words & rule & 100 & 66.7 & 59--74 & 44/29, 0.10 \\
@@ -311,4 +323,17 @@ GPT-6.1 Terra & Jev & 66.7 & 0 & 14 & 0 & 81 & 82 & 67 \\
 GLM-5.3 & Jev & 71.3 & 0 & 11 & 2 & 72 & 83 & 66 \\
 Claude Haiku & Jev & 73.3 & 0 & 11 & 0 & 83 & 83 & 65 \\
 Claude Haiku & Claude Haiku & 68.7 & 0 & 12 & 1 & 89 & 66 & 51 \\
+}
+\newcommand{\VFigSplit}{%
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.78\columnwidth, height=7.6cm, bar width=3.4pt, xmin=0, xmax=100,
+  xlabel={Correct (\%)}, ytick={0,1,2,3,4,5,6,7,8}, yticklabels={{Jev},{GLM-5.3},{Claude Sonnet},{GPT-6.1 Terra},{Claude Haiku},{Gemma-4-26B},{Llama-3.3-70B},{GPT-4o-mini},{Always A}},
+  yticklabel style={font=\footnotesize}, xticklabel style={font=\footnotesize}, xlabel style={font=\footnotesize},
+  enlarge y limits=0.07, legend style={font=\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=1, draw=none},
+  extra x ticks={50}, extra x tick labels={}, extra x tick style={grid=major, grid style={dashed, black!50}}]
+\addplot[fill=black!25, draw=black!60] coordinates {(77,0) (81,1) (91,2) (92,3) (91,4) (90,5) (90,6) (87,7) (56,8)};
+\addplot[fill=black!80, draw=black] coordinates {(60,0) (58,1) (46,2) (34,3) (22,4) (12,5) (12,6) (12,7) (58,8)};
+\legend{{Professor says more words ($n=100$)}, {Professor says fewer words ($n=50$)}}
+\end{axis}
+\end{tikzpicture}
 }

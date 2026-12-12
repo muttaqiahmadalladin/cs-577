@@ -292,6 +292,50 @@ def main():
         M[f"RecallA{tag}"] = pct(ok[k][gold].mean()); M[f"RecallB{tag}"] = pct(ok[k][~gold].mean())
     w_, l_, p_ = mcnemar(ok["terra_jev_all"], ok["terra_jev_sum"]); M["TerraGraphVsSumW"], M["TerraGraphVsSumL"], M["TerraGraphVsSumP"] = str(w_), str(l_), pfmt(p_)
 
+    # ---- (f) the reasons-and-rebuttals graph against its closed form; how often relation factors can bind
+    def weights(i, w, s_):
+        a_, _ = graph_rows(JEV[w][i], HAIKU[i] if s_ == "haiku" else None, "rr")
+        return {a["variable"]: (20 if a["kind"] == "reason" else 18) * round(math.exp(a["validity"] + a["grounding"]), 2) for a in a_}, a_
+    def closed(i, w, s_):   # each reason counts by its margin over its own rebuttal, floored at zero
+        W, a_ = weights(i, w, s_); tot = {"A": 0.0, "B": 0.0}
+        for a in a_:
+            if a["kind"] == "reason": tot[a["side"]] += max(W[a["variable"]] - W[a["variable"] + 6], 0)
+        return tot["A"] >= tot["B"], abs(tot["A"] - tot["B"])
+    N["closed_form"] = {}; cf_diff, within1 = [], []
+    for w, s_ in PIPES:
+        c = [closed(i, w, s_) for i in ids]; k = f"{w}_{s_}"
+        d_ = int((np.array([x[0] for x in c]) != P[k + "_rebuttals"]).sum()); near = int(sum(x[1] <= 1 for x in c))
+        N["closed_form"][k] = dict(differs_from_rebuttal_graph=d_, snippets_with_margin_at_most_1=near); cf_diff.append(d_); within1.append(near)
+    num("ClosedFormDiffMax", max(cf_diff)); num("MarginWithinOneLo", min(within1)); num("MarginWithinOneHi", max(within1))
+
+    # ---- (g) the professor's share of the words, two quoted examples, and figure coordinates
+    import ast
+    def turns(d): t = d["turns_same_span"]; return ast.literal_eval(t) if isinstance(t, str) else t
+    share = []
+    for d in D:
+        wds = {}
+        for t in turns(d): wds[t["speaker"]] = wds.get(t["speaker"], 0) + len(t["text"].split())
+        pr = d["professor"]; ot = "B" if pr == "A" else "A"; share.append(wds[pr] / (wds[pr] + wds[ot]))
+    share = np.array(share); assert bool(((share > 0.5) == more).all())
+    num("ShareMedianPct", int(round(100 * float(np.median(share))))); num("ShareUnderQuarter", int((share < 0.25).sum())); num("ShareOverThreeQuarters", int((share > 0.75).sum()))
+    for ex, tag in (("19", "ExDecides"), ("33", "ExListens")):
+        j = ids.index(ex); assert not more[j]
+        num(f"{tag}Models", sum(int(ok[k][j]) for k in allm)); num(f"{tag}Graphs", sum(int(ok[f"{w}_{s_}_all"][j]) for w, s_ in PIPES))
+        num(f"{tag}ProfWords", int(round(share[j] * 100)))
+    fig = [("always_a", "Always A")] + [r for r in split_rows if r and not r[0].endswith("_all") and r[0] != "always_a"]
+    fig = fig[::-1]   # pgfplots draws the first coordinate at the bottom
+    more_c = " ".join(f"({100 * ok[k][more].mean():.0f},{j})" for j, (k, _) in enumerate(fig)); fewer_c = " ".join(f"({100 * ok[k][~more].mean():.0f},{j})" for j, (k, _) in enumerate(fig))
+    labels = ",".join("{" + lab.replace(" (professor)", "") + "}" for _, lab in fig); ticks = ",".join(str(j) for j in range(len(fig)))
+    M["FigSplit"] = ("\\begin{tikzpicture}\n\\begin{axis}[xbar, width=0.78\\columnwidth, height=7.6cm, bar width=3.4pt, xmin=0, xmax=100,\n"
+        "  xlabel={Correct (\\%)}, ytick={" + ticks + "}, yticklabels={" + labels + "},\n"
+        "  yticklabel style={font=\\footnotesize}, xticklabel style={font=\\footnotesize}, xlabel style={font=\\footnotesize},\n"
+        "  enlarge y limits=0.07, legend style={font=\\footnotesize, at={(0.5,1.03)}, anchor=south, legend columns=1, draw=none},\n"
+        "  extra x ticks={50}, extra x tick labels={}, extra x tick style={grid=major, grid style={dashed, black!50}}]\n"
+        "\\addplot[fill=black!25, draw=black!60] coordinates {" + more_c + "};\n"
+        "\\addplot[fill=black!80, draw=black] coordinates {" + fewer_c + "};\n"
+        "\\legend{{Professor says more words ($n=" + str(int(more.sum())) + "$)}, {Professor says fewer words ($n=" + str(int((~more).sum())) + "$)}}\n"
+        "\\end{axis}\n\\end{tikzpicture}")
+
     tex = "% Written by scripts/v1_numbers.py. Do not edit.\n" + "".join(f"\\newcommand{{\\V{k}}}{{{v}}}\n" for k, v in M.items() if "\n" not in v)
     tex += "".join(f"\\newcommand{{\\V{k}}}{{%\n{v}\n}}\n" for k, v in M.items() if "\n" in v)
     out = {ROOT / "report" / "v1" / "numbers.tex": tex, RES / "v1_numbers.json": json.dumps(N, indent=1, default=lambda o: o.item()) + "\n"}

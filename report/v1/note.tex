@@ -18,6 +18,9 @@
 \usepackage{longtable}
 \usepackage{amsmath}
 \usepackage{xcolor}
+\usepackage{placeins}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
 
 % Every result below is a macro from numbers.tex, written by scripts/v1_numbers.py. Do not type results by hand.
 \input{numbers}
@@ -108,32 +111,53 @@ After removing markup, the lines of each released snippet equal a run of consecu
 This step uses only the released text and not its labels.
 It gives, for every displayed line, the participant who said it.
 
-\begin{table}[t]
+\begin{figure*}[t]
 \centering\small
-\begin{tabular}{lll}
+\begin{minipage}[t]{0.53\textwidth}
+\textbf{Released text} (label: B)\\[2pt]
+\begin{tabular}{@{}llp{0.64\linewidth}@{}}
 \toprule
 Shown & Said by & Text \\
 \midrule
-A & professor & Uh, maybe you have to\ldots \\
+A & professor & [\ldots] Uh, maybe you have to weight the estimate from the first -teen - fifteen frames more heavily than - than was done in your first attempt. But - \\
 A & other & Mm-hmm. \\
 B & professor & but - \\
 A & other & Yeah, I guess. \\
 B & professor & Yeah. \\
-A & professor & do you have any way of\ldots \\
+A & professor & Um. No, I mean - Um, do you have any way of assessing how well or how poorly the noise estimation is currently doing? \\
 A & other & Mmm. \\
 B & other & No, we don't. \\
 B & professor & Yeah. \\
 \bottomrule
 \end{tabular}
-\caption{Released snippet 0 (meeting Bro025, 1273.5\,s, abridged). ``Shown'' is the letter in \texttt{meeting.csv}; ``Said by'' is the role of the corpus participant. The released label is B.}
-\label{tab:example}
-\end{table}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}
+\textbf{Rebuilt text} (professor: B)\\[2pt]
+\begin{tabular}{@{}lp{0.80\linewidth}@{}}
+\toprule
+Turn & Text \\
+\midrule
+B & [\ldots] Uh, maybe you have to weight the estimate from the first -teen - fifteen frames more heavily than - than was done in your first attempt. But - \\
+A & Mm-hmm. \\
+B & but - \\
+A & Yeah, I guess. \\
+B & Yeah. Um. No, I mean - Um, do you have any way of assessing how well or how poorly the noise estimation is currently doing? \\
+A & Mmm. No, we don't. \\
+B & Yeah. \\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Snippet 0 (meeting Bro025, 1273.5\,s; the start of the first turn is cut). Left: the released file, one row per corpus segment, with the letter it is shown under and the role of the participant who said it. The professor's long opening turn is shown under A, and the released label is B. Right: the same segments in the rebuilt set, where each letter is one participant.}
+\label{fig:example}
+\end{figure*}
 
 \paragraph{What the letters show.}
-In the released text, each displayed turn (the lines under one \textbf{A:} or \textbf{B:} header) ends with the first segment of the next corpus speaker (Table~\ref{tab:example}).
+In the released text, we noticed that every displayed turn of one speaker (a turn is the dialogue under one \textbf{A:} or \textbf{B:}) ends with the first segment of the \emph{next} corpus speaker (Figure~\ref{fig:example}).
+In the figure, the other participant's ``Mm-hmm.'' closes the professor's opening turn, and the professor's ``Yeah.'' closes the other participant's last one.
 A letter therefore does not stand for one participant throughout a snippet, and there are two ways to read it.
 
 \emph{Reading 1: a letter is the speaker of the last line of its turns.}
+We matched each turn's letter to whoever spoke its last line in the original ICSI segments.
 The two letters then map one-to-one onto two participants, exactly one of them a professor, in \VAuditOneToOne{} snippets, and the released label names the professor in all \VAuditLabelOk.
 Under this reading \VAuditWrongWords{} of \VAuditWords{} words (\VAuditPct\%) are displayed under the other participant's letter.
 In \VAuditHeavy{} of the \VAuditOneToOne{} snippets more than half of the words are displayed under the other letter, in \VNumAnyMisplaced{} at least one word is, and the median share is \VMedianMisplacedPct\%.
@@ -178,7 +202,7 @@ All results below use the original span unless stated.
 
 \paragraph{Direct answers.}
 We evaluate two rules with no parameters (the speaker with more words, and the speaker with longer turns) and eight models.
-Of the models, \VNumDirectLlm{} are language models asked which of A and B has more power, the question of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Sonnet, Claude Haiku, Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini.
+Of the models, \VNumDirectLlm{} are language models asked a direct zero-shot question as to which speaker has more power over the other, the question of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Sonnet, Claude Haiku, Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini.
 The eighth is Jev (\texttt{jev-1.14.0}, TypeSafe AI), a hosted decision model that returns a probability for a yes/no question about a supplied text and does not generate text.
 Jev was asked both ``Does speaker X hold more power?'' and ``Is speaker X the professor?'', and its request states that exactly one of the two speakers is a professor.
 The models were queried through different interfaces (one request per snippet for Jev, Terra, and GLM-5.3; several snippets per request for the others), and GLM-5.3 ran at low reasoning effort; we did not vary these settings.
@@ -191,17 +215,70 @@ Each argument is scored for validity and grounding, each rebuttal for whether it
 Jev scored all three sets of arguments; Haiku also scored its own, with stated probabilities.
 This differs from the original, which used GPT-3.5-Turbo for both steps, token probabilities for the scores, and the approximate solver AD3 where we solve the graph exactly.
 
-\paragraph{Aggregation.}
-We aggregate the scored arguments in three ways, none of which calls a model.
-(1)~\emph{The factor graph of \citet{wu2025power}}, with their rule file and weights, in their three variants: reasons only, reasons and rebuttals, and all relations.
-(2)~\emph{A preference-based grounded extension} \citep{dung1995acceptability,amgoud2002reasoning}: a rebuttal defeats its reason, and a reason defeats an opposing reason, only if it is at least as strong; the speaker with more accepted reasons is predicted.
-(3)~\emph{Gradual argumentation} in the manner of \citet{freedman2025argllm}: the reasons and rebuttals form a quantitative bipolar argumentation framework for the claim that A has more power, evaluated under two gradual semantics in \VNumQbaf{} fixed variants.
-Appendix~\ref{sec:methods} defines (2) and (3).
-
 \paragraph{Statistics.}
 Paired comparisons use the exact two-sided McNemar test, reported without correction for multiple comparisons.
 Intervals for a single accuracy are Wilson intervals.
 Intervals for a difference between two methods come from a bootstrap that resamples whole meetings (10,000 resamples), since snippets from one meeting share speakers.
+
+\section{Aggregation Methods}
+\label{sec:methods}
+
+Over the same 48 generated statements for each dialogue we compute a strength for every reason and every rebuttal.
+Reason strength is defined as $P(\textrm{valid})\cdot P(\textrm{grounded})$, and rebuttal strength as $P(\textrm{counters})\cdot P(\textrm{grounded})$ under Jev's scores and $P(\textrm{valid})\cdot P(\textrm{grounded})$ under Haiku's.
+For speaker $X$ and reason $i$ we write $s_{X,i}$ for the strength of the reason and $a_{X,i}$ for the strength of its rebuttal.
+With these scores we use three aggregators, none of which calls a model.
+
+\paragraph{(1) The factor graph of \citet{wu2025power}.}
+We use their rule file and weights, in their three variants: reasons only, reasons and rebuttals, and all relations.
+
+\paragraph{(2) Dung's grounded labelling.}
+In grounded labelling \citep{dung1995acceptability}, an argument is \textsc{in} when every attacker is \textsc{out}, and \textsc{out} when at least one attacker is \textsc{in}; the speaker with more \textsc{in} reasons has more power.
+Each speaker has 12 reasons and 12 rebuttals.
+On the unweighted attack graph this fails: every rebuttal attacks its reason and nothing attacks a rebuttal, so every rebuttal is \textsc{in} and no reason is.
+We therefore use a \emph{preference-based} attack relation \citep{amgoud2002reasoning}, which brings the scores in: an attacking node succeeds only if its strength is at least as large as its target's.
+A rebuttal attacks its own reason, and a reason attacks an opposing reason that is strictly weaker.
+The rest follows Dung's labelling; ties go to the larger sum of reason strengths, then to A.
+
+\paragraph{(3) Gradual argumentation.}
+We evaluate a quantitative bipolar argumentation framework (QBAF) in the manner of \citet{freedman2025argllm}.
+The claim is ``A has more power than B'', with starting score $b$.
+Reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason.
+
+\emph{DF-QuAD} pools a list of strengths using
+\[
+F(x_1,\ldots,x_n)=1-\prod_{i=1}^{n}(1-x_i).
+\]
+We first apply each rebuttal to its target reason, giving the adjusted strength $r_{X,i}=s_{X,i}(1-a_{X,i})$.
+In the flat graph we pool the 12 adjusted reasons of each speaker separately, and take the difference between pooled support and pooled attack, $d=F(\mathbf{r}_A)-F(\mathbf{r}_B)$.
+The final strength of the claim is
+\[
+\sigma_{\mathrm{DF}}=
+\begin{cases}
+b+(1-b)\,d & \text{if } d\geq 0,\\
+b+b\,d & \text{if } d<0.
+\end{cases}
+\]
+
+\emph{Quadratic Energy} uses $h(x)=x^2/(1+x^2)$ for $x\geq 0$.
+Applying a rebuttal to its target reason gives $r_{X,i}=s_{X,i}(1-h(a_{X,i}))$, and the energy is the difference between the sums of adjusted strengths, $E=\sum_{i}r_{A,i}-\sum_{i}r_{B,i}$.
+The final strength of the claim is
+\[
+\sigma_{\mathrm{QE}}=
+\begin{cases}
+b+(1-b)\,h(E) & \text{if } E\geq 0,\\
+b-b\,h(-E) & \text{if } E<0.
+\end{cases}
+\]
+
+\emph{Aspect-grouped graphs.}
+We first apply the chosen formula within each aspect, using a starting score of $0.5$ and three adjusted reasons per speaker.
+An aspect score $u>0.5$ supports the main claim with strength $2(u-0.5)$, and a score $u<0.5$ attacks it with strength $2(0.5-u)$.
+We then apply the same formula to these aspect-level strengths using the claim's starting score $b$.
+
+\emph{Priors and prediction.}
+The uniform prior sets $b=0.5$; the Jev prior uses Jev's direct probability that A is the professor.
+A is predicted when the final score is at least $0.5$.
+Both formulas, both graph structures, and both priors, for each of the three sets of arguments scored by Jev, give \VNumQbaf{} runs; all are reported and none was selected on the test set.
 
 \section{Results}
 \label{sec:results}
@@ -267,11 +344,12 @@ Method & ($n=\VSplitMoreN$) & Corr. & \% & 95\% CI & (\%) \\
 \end{table}
 
 The more-words rule scores \VAccWords\%, about the same as Haiku, so accuracy alone does not show that a model reads anything beyond verbosity.
+In the rebuilt set the professor says a median of \VShareMedianPct\% of the words the two speakers say; the professor says more than three quarters of them in \VShareOverThreeQuarters{} snippets and less than one quarter in \VShareUnderQuarter.
 As an exploratory check, made after seeing the main results, we split the snippets by whether the professor says more words than the other speaker (\VSplitMoreN{} snippets) or fewer (\VSplitFewerN; there are no ties).
 The professor is A in \VSplitMoreProfA{} of the first group and \VSplitFewerProfA{} of the second, so a preference for one letter does not separate them.
 If verbosity played no part in a method's answers, we would not expect its accuracy to differ much between the two groups.
 
-Table~\ref{tab:split} shows that it differs for every method.
+Table~\ref{tab:split} and Figure~\ref{fig:split} show that it differs for every method.
 Where the professor says more, every model is correct in \VSplitStrongMoreLo{} to \VSplitStrongMoreHi{} of \VSplitMoreN{} snippets.
 Where the professor says fewer words, GPT-4o-mini, Llama-3.3-70B, and Gemma-4-26B are each correct in \VSplitSmallFewerHi{} of \VSplitFewerN, far below chance, and Haiku in \VSplitHaikuFewer.
 These four give the same answer as the more-words rule on \VAgreeSmallLo\%--\VAgreeSmallHi\% of all snippets.
@@ -280,6 +358,45 @@ The factor graphs show the same pattern (\VSplitHaikuGraphFewer{} to \VSplitJevG
 
 This is an association, not a demonstration of what the models compute: verbosity is correlated with other cues, such as who explains and who acknowledges.
 What the split does show is that \VSplitNumBelowHalf{} of the \VSplitNumModels{} models have intervals wholly below one half on the \VSplitFewerN{} snippets where the professor says fewer words, and that this third of the set is where the methods differ.
+
+\begin{figure}[t]
+\centering
+\VFigSplit
+\caption{Accuracy on the two groups of Table~\ref{tab:split}. The dashed line is one half.}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}lp{0.88\columnwidth}@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textbf{Snippet 19} (Bmr005; the professor is A)} \\
+\midrule
+A & Yeah. \\
+B & And so I have some scripts that let you very quickly extract the sections of each utterance. But I haven't been ru- I haven't been doing that. Um, if I did that, is someone gonna be working on it? \\
+A & Uh, yeah, I - I think \\
+B & I mean, is it something of interest? \\
+A & definitely s- so- Absolutely. Yeah, whoever we have working on \\
+B & O\_K. \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Snippet 33} (Bro027; the professor is B)} \\
+\midrule
+A & So it was like, uh, forty-five cepstrum plus twenty-three mel - log mel. \\
+B & Yeah. \\
+A & And - and , just, like, it gave me the baseline performance of the Aurora, which is like zero improvement. \\
+B & Yeah. Yeah. \\
+A & So I just tried it on Italian just to know that everything is - But I - I didn't export anything out of it because it was, like, a weird feature set. \\
+B & Yeah. \\
+\bottomrule
+\end{tabular}
+\caption{Two rebuilt snippets in which the professor says fewer words than the other speaker.}
+\label{tab:quiet}
+\end{table}
+
+Table~\ref{tab:quiet} shows two of the \VSplitFewerN.
+In snippet 19 the professor says little, but the other speaker asks whether the work is of interest and whether someone will be assigned to it, and the professor answers both; \VExDecidesModels{} of the \VSplitNumModels{} models name the professor.
+In snippet 33 the other speaker reports results and the professor says only ``Yeah''; \VExListensModels{} of \VSplitNumModels{} models name the professor.
+On our reading, the first snippet carries a cue to role that does not depend on length and the second carries very little, so some of the \VSplitFewerN{} may not be decidable from the text alone.
 
 \subsection{Aggregating Arguments Against Asking Directly}
 \label{sec:agg}
@@ -338,12 +455,30 @@ Arguments by & Scores by & reasons (\%) & the graph & rebuttals & relations & wr
 
 Because the aggregation step is a function of stored scores, we can ask which of its parts changes any answer (Table~\ref{tab:structure}).
 
-\paragraph{The reasons-only graph is a sum.}
+\paragraph{The reasons-only graph is a sum, by construction.}
 In all four pipelines the reasons-only graph gives the same prediction as the plain sum of reason scores on every snippet.
+This follows from the released rule file and is not a property of our data.
+The rules choose exactly one speaker, and a reason can be switched on only for the chosen speaker.
+All weights are positive, so the best solution switches on every reason of the chosen speaker, and the graph picks the speaker with the larger total.
 
-\paragraph{Rebuttals change about one answer in twelve; relations almost none.}
-Adding rebuttals changes \VRebChangeLo{} to \VRebChangeHi{} of \VNumRebuilt{} predictions.
-Adding the similarity and contradiction relations on top changes \VRelChangeLo{} to \VRelChangeHi.
+\paragraph{With rebuttals, each reason counts by its margin.}
+Each reason is tied to its rebuttal so that exactly one of the two is on.
+The losing speaker's rebuttals are therefore all on, and for the chosen speaker each pair contributes the larger of the two weights.
+A reason has weight $20\,s_{X,i}$ and its rebuttal $18\,a_{X,i}$.
+Writing $m_{X,i}=\max(20\,s_{X,i}-18\,a_{X,i},\,0)$ for the margin of a reason over its rebuttal, the graph chooses A exactly when
+\[
+\sum_i m_{A,i}\;\geq\;\sum_i m_{B,i}.
+\]
+A reason counts by how far it outweighs its own rebuttal, and not at all if it does not.
+This closed form gives the same prediction as the solved graph on all \VNumRebuilt{} snippets in each pipeline.
+Adding rebuttals changes \VRebChangeLo{} to \VRebChangeHi{} predictions relative to the plain sum.
+
+\paragraph{Relations can decide only near-ties.}
+Adding the similarity and contradiction relations changes \VRelChangeLo{} to \VRelChangeHi{} further predictions.
+The rules explain this as well.
+A similarity relation links a reason for A with a reason for B, which are never on together, so it never constrains anything.
+A contradiction relation links two reasons for one speaker, but it carries a weight of at most 1 where an argument's weight can reach 20, so it can change the answer only when the two speakers' totals are nearly level.
+The totals are within one unit of each other in \VMarginWithinOneLo{} to \VMarginWithinOneHi{} snippets, depending on the pipeline.
 With Terra's arguments the full graph is nominally ahead of the sum (\VTerraGraphVsSumW{} snippets gained, \VTerraGraphVsSumL{} lost, $p=\VTerraGraphVsSumP$); in the other three pipelines it is nominally behind.
 
 \paragraph{The aggregate tracks the scorer.}
@@ -355,6 +490,37 @@ Within that limit, the graph's output depends at least as much on which model sc
 
 \section{Discussion}
 \label{sec:discussion}
+
+The paragraphs below offer possible explanations for the patterns above.
+They are our conjectures, tied to the numbers they try to explain, and none is tested here.
+
+\paragraph{Why would the professor usually talk more?}
+The professor says most of the words in two thirds of the snippets, and usually by a wide margin.
+A plausible reason is the kind of meeting: these are weekly research-group meetings, in which the professor often explains, proposes, and sums up.
+The exceptions look like status reports.
+In snippet 33 a group member describes an experiment and the professor listens.
+If that is right, the snippets where the professor says fewer words are not noise.
+They are a second, less common situation in the same meetings, in which the person with more power is the audience.
+
+\paragraph{Why might models follow word count?}
+The four models that agree most with the more-words rule also score lowest where it fails.
+One reading is that, in a short excerpt with no names or titles, holding the floor is the most visible cue, and it is usually right.
+A model that leans on it does well on average and fails in a predictable place.
+We cannot tell from accuracy alone whether a model counts words or reads something that travels with them, such as who gives explanations and who gives acknowledgments.
+Separating the two needs controlled edits to the text, which we leave to future work.
+
+\paragraph{Why do Jev and GLM-5.3 hold up better on the quiet-professor snippets?}
+We do not know, and the result needs care.
+Their intervals on the \VSplitFewerN{} snippets include one half.
+Always answering A is right on \VSplitFewerProfA{} of the \VSplitFewerN, and Jev answers A on \VARateJev\% of all snippets, so a preference for the letter A could produce part of Jev's score there.
+Jev was also told that one speaker is a professor, which the language models were not.
+The safest statement is that no method we tested is reliably above chance on these snippets.
+
+\paragraph{Why does the graph's answer follow the scorer?}
+By design, the writer produces the same number of reasons for each speaker whatever it believes.
+The writer's own opinion is therefore not in the structure of the graph.
+What separates the two speakers is the scores, and Section~\ref{sec:structure} shows that the graph is close to a sum of those scores.
+On this view the pipeline is one model's judgment collected through many small questions, which would explain why it tracks that model's direct answer and inherits its preference for A.
 
 \paragraph{A data error can look like a hard task.}
 On the released text, a decision model, a word-count rule, and the published factor graph are all at or below the majority class.
@@ -373,6 +539,7 @@ Our results neither confirm nor refute that argument graphs help.
 They show that, for these writers and scorers, any effect on \VNumRebuilt{} snippets is smaller than this set can detect, that the relation factors are close to inert here, and that the scorer's own tendencies pass through to the output.
 A test of the original claim needs the original setting, one model writing and scoring with token probabilities, across model sizes, on the rebuilt text.
 
+\FloatBarrier
 \section*{Limitations}
 \label{sec:limits}
 
@@ -405,8 +572,9 @@ The rebuilt snippets, the build, every model output, and the scripts are at \url
 Every result in this paper is written by one script from the stored outputs; no step calls a model.
 
 \section*{Acknowledgments}
-We used Claude (Anthropic) to help find the speaker misalignment in the released snippets, to help set up and run the experiments and analyses, and to help draft this paper.
-We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts.
+In this project we used Claude (Anthropic) to help us find the speaker misalignment in the ICSI dialogue data.
+We also used it to help set up the experiments for the methods compared here, which include Dung's grounded labelling with unweighted and weighted attacks, the decision model Jev, gradual argumentation with QBAF variants, and the factor graph of Wu et al.\ on the correctly aligned data, and to help draft this paper.
+We reviewed all of the AI-assisted work and we take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
 
 \bibliography{references}
 
@@ -441,39 +609,5 @@ ID & Meeting & Start & Seg. & Words & Misplaced & \% & Rel. & Reb. & Letters & N
 \input{appendix_table}
 \end{longtable}
 }
-
-\section{Aggregation methods: definitions}
-\label{sec:methods}
-
-Each snippet has 24 reasons, three per speaker per aspect, and one rebuttal for every reason.
-A reason for X supports the claim that X holds more power.
-A reason has strength $P(\textrm{valid})\cdot P(\textrm{grounded})$.
-A rebuttal has strength $P(\textrm{counters its reason})\cdot P(\textrm{grounded})$ under Jev's scores and $P(\textrm{valid})\cdot P(\textrm{grounded})$ under Haiku's.
-
-\paragraph{Preference-based grounded extension.}
-A rebuttal attacks its reason if it is at least as strong, and a reason attacks an opposing reason if it is strictly stronger.
-The grounded labelling \citep{dung1995acceptability} is the least fixed point of two rules: an argument is \textsc{in} when every attacker is \textsc{out}, and \textsc{out} when at least one attacker is \textsc{in}.
-The speaker with more \textsc{in} reasons is predicted; ties go to the larger sum of reason strengths, then to A.
-Without the strength condition, every rebuttal is unattacked and therefore \textsc{in}, every reason is \textsc{out}, and the decision falls to the tie-break in every snippet, which is why we use the preference-based relation.
-
-\paragraph{Gradual argumentation.}
-The claim is ``A has more power than B'' with starting score $b$.
-Reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason.
-For speaker $X$ and reason $i$, $s_{X,i}$ is the strength of the reason and $a_{X,i}$ the strength of its rebuttal.
-We use the two gradual semantics evaluated by \citet{freedman2025argllm}, DF-QuAD and Quadratic Energy.
-
-\emph{DF-QuAD} pools a list of strengths with $F(x_1,\ldots,x_n)=1-\prod_{i}(1-x_i)$.
-A rebuttal lowers its reason to $r_{X,i}=s_{X,i}(1-a_{X,i})$.
-With $d=F(\mathbf{r}_A)-F(\mathbf{r}_B)$, the strength of the claim is $b+(1-b)d$ if $d\geq 0$ and $b+bd$ otherwise.
-
-\emph{Quadratic Energy} uses $h(x)=x^2/(1+x^2)$.
-A rebuttal lowers its reason to $r_{X,i}=s_{X,i}(1-h(a_{X,i}))$.
-With $E=\sum_i r_{A,i}-\sum_i r_{B,i}$, the strength of the claim is $b+(1-b)h(E)$ if $E\geq 0$ and $b-b\,h(-E)$ otherwise.
-
-In the \emph{flat} structure all 12 reasons per speaker act on the claim.
-In the \emph{aspect-grouped} structure the formula is first applied within each aspect from a starting score of $0.5$; an aspect score $u>0.5$ then supports the claim with strength $2(u-0.5)$ and a score $u<0.5$ attacks it with strength $2(0.5-u)$.
-The starting score $b$ is either $0.5$ or Jev's direct probability that A is the professor.
-A is predicted when the claim's strength is at least $0.5$.
-Two formulas, two structures, and two starting scores, for each of the three sets of arguments scored by Jev, give the \VNumQbaf{} variants; all are reported and none was selected on the test set.
 
 \end{document}
