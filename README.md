@@ -1,10 +1,10 @@
-# Who Has More Power?
+# Right Label, Wrong Speaker? Auditing Role Prediction in Dialogue
 
-**Auditing Speaker Attribution and Role Cues in Research Meetings and Supreme Court Arguments**
+**Short paper** · Four pages of main text, one page of references and one appendix on graph ablations. The [long manuscript](https://github.com/muttaqiahmadalladin/cs-577/blob/audit-replication/report/paper/paper.pdf) remains on the separate `audit-replication` branch. Both versions use the same underlying experiments and supplement.
 
 Muttaqi Ahmad Alladin, Krish Patel and Jiwon Kim · Purdue University · Equal contribution
 
-[Paper and appendices](report/paper/paper.pdf) · [Later Court test](docs/COURT_FOLLOWUP.md) · [Next experiments](docs/NEXT_EXPERIMENTS.md) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
+[Four-page paper and appendix](report/paper/paper.pdf) · [Later Court test](docs/COURT_FOLLOWUP.md) · [Next experiments](docs/NEXT_EXPERIMENTS.md) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
 
 This branch is a working draft for coauthor review. It revisits [Wu et al. (NAACL 2025)](https://aclanthology.org/2025.naacl-short.72/) and examines when simple cues recover a speaker's institutional role. The gold answer is the professor or the Justice. It need not be the person steering the exchange.
 
@@ -13,7 +13,7 @@ This branch is a working draft for coauthor review. It revisits [Wu et al. (NAAC
 | Released graph and cache | 82/151 correct, matching the reported 54.3%. Always A gets 83. |
 | Independent source check | An XML parser and a separate search recovered the same 151 locations and 1,881 participant assignments. Both implementations read the original ICSI transcripts. |
 | Attribution without a letter convention | 326 of 906 displayed turns contain multiple speaker IDs. Even the best A/B assignment per two-person excerpt leaves 4,191 of 15,043 words in conflict (27.9%). |
-| Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution takes word count from 59 to 83 correct. Jev rises from 63 to 90 with additional prompt differences. |
+| Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Word count changes 90 decisions, correcting 57 errors and introducing 33. Its score rises from 59 to 83. Jev rises from 63 to 90 with additional prompt differences. |
 | Word count and question marks favor different speakers | The person with more question marks holds the higher role in 16/31 meetings and 119/121 Court test excerpts. |
 | Ten Court test cases | Question marks get 229/263, first speaker 214/263 and GLM 205/263. |
 | When question counts tie | On Court test, choosing A yields 229/263 overall, B yields 250, more words yields 244 and the first speaker yields 247. The latter rule gets only 87/150 in meetings. These are exploratory comparisons. |

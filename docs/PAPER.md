@@ -1,6 +1,6 @@
 # Reproducing the working paper
 
-[Full paper and appendices](../report/paper/paper.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
+[Short paper and appendix](../report/paper/paper.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
 
 This revision starts from commit `f062e64`. The older [course report](../report/report.pdf) and [v1 draft](../report/v1/) remain unchanged for comparison. Their text, submission notes, and numerical summaries are historical. The Zenodo v1.0.0 DOI identifies an earlier snapshot. This branch carries no new archival DOI.
 
@@ -17,7 +17,7 @@ python scripts/run_scotus_and_perturbations.py --score-only
 python -m unittest discover -s tests -q
 ```
 
-The first command after installation reads 209 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. The 35 tests include checks on the compiled PDF, paired swaps, tie policies, graph ablations, speaker attribution and the separate follow-up scorer. A failing check should be investigated before any regeneration.
+The first command after installation reads 209 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. The tests include checks on the compiled PDF, paired swaps, tie policies, graph ablations, speaker attribution and the separate follow-up scorer. A failing check should be investigated before any regeneration.
 
 | Output | What it records |
 | --- | --- |
@@ -25,7 +25,7 @@ The first command after installation reads 209 inputs, reruns the analysis and c
 | [court.csv](../results/paper/court.csv) | Case, split, key, signed cue gaps, predictions and both masking conditions. |
 | [estimates.json](../results/paper/estimates.json) | Paired results, intervals, confusion metrics, leave-one-speaker-out counts, subgroup checks, perturbations and graph comparisons. |
 | [inputs.sha256](../results/paper/inputs.sha256) | SHA-256 digests of analysis inputs. Use `shasum -a 256 -c results/paper/inputs.sha256` as a quick integrity check. |
-| [numbers.tex](../report/paper/numbers.tex) | Main results tables, appendix tables, cue figure coordinates and audit macros. The worked example, mapping bounds, three changed decisions and prose are typeset in the source. |
+| [numbers.tex](../report/paper/numbers.tex) | Main results tables, appendix tables, cue figure coordinates and audit macros. The worked example, mapping bound and graph summary are typeset in the short paper. |
 
 The original letter in `released_gold` can have a different interpretation on reassigned rows. Restrict comparisons to `letters == kept` in [released_vs_rebuilt.csv](../data/released_vs_rebuilt.csv) and join by string ID. Row 52 has no rebuilt counterpart. The historical field `professor` denotes the higher-role letter in both corpora. In Court that is the Justice.
 
@@ -92,7 +92,7 @@ cd report/paper
 tectonic paper.tex
 ```
 
-The manuscript has eight pages of content, a references page, and six pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. For a local preview of the same paper in review mode run `python scripts/build_arr_preview.py` from the repository root. Inspect the result and any supplement for anonymity before submission. See [submission tasks](NEXT_EXPERIMENTS.md#pending-before-main-conference-review). PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
+This branch contains the short version. Four pages of main text are followed by the references on page 5 and a one-page graph appendix on page 6. See the [NAACL 2027 SRW rules](https://naacl27-srw.github.io/). Build the anonymous version from the same source using `python scripts/build_arr_preview.py` in the repository root. This writes `work/srw-short-review.pdf`, checks author anonymization and verifies pagination. Run `python scripts/package_review.py` for the offline replay ZIP. Both lengths share the full analysis, including additional diagnostics beyond the short paper. See the [submission checklist](NEXT_EXPERIMENTS.md#naacl-2027-student-research-workshop). PDF bytes can vary between TeX installations. Tests check the PDF contents and layout separately from the byte checks on numeric files.
 
 ## Where to check each finding
 

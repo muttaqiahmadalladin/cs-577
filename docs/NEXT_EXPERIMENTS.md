@@ -4,12 +4,12 @@ The model-free follow-up on the later Court session and the independent XML reco
 
 ## NAACL 2027 Student Research Workshop
 
-The target is the **archival long Student Research Paper**. The [workshop call](https://naacl27-srw.github.io/) specifies direct OpenReview submission by January 11, 2027, 11:59 p.m. Anywhere on Earth. The workshop allows eight pages of content plus references and appendices. [Supplementary material](https://naacl27-srw.github.io/author-guidelines.html) must also be anonymous. Avoid concurrent archival submissions.
+This branch is the **archival short Student Research Paper** option. Choose one length for submission after coauthor review. The [workshop call](https://naacl27-srw.github.io/) specifies direct OpenReview submission by January 11, 2027, 11:59 p.m. Anywhere on Earth. The workshop allows four pages of short-paper content plus references and appendices. [Supplementary material](https://naacl27-srw.github.io/author-guidelines.html) must also be anonymous. Avoid concurrent archival submissions.
 
-- [x] Build the double-blind PDF from the common source. Run `python scripts/build_arr_preview.py` with Tectonic and the paper dependencies. The main text ends on page 8. References start on page 9 and appendices on page 10.
+- [x] Build the double-blind PDF from the common source. Run `python scripts/build_arr_preview.py` with Tectonic and the paper dependencies. The main text ends on page 4. References start on page 5 and the graph appendix on page 6.
 - [x] Build and verify the anonymous supplement with `python scripts/package_review.py`. The [offline replay](REVIEW_REPLAY.md) must reproduce the four result files byte for byte after clean extraction. The repository ZIP and Git bundle contain identifying details.
 - [ ] Have all authors review the manuscript, author order, contribution statement, venue, AI assistance and prior versions, including the older Zenodo snapshot. Confirm student status, permissions and any overlapping submissions.
-- [ ] After author approval, submit `work/acl-review.pdf` and attach `work/review-supplement.zip` through the workshop form. Select archival when submitting. Upload first-author student proof separately. A graduate who completed the work as a student in 2026 can use proof covering that period.
+- [ ] After author approval, submit `work/srw-short-review.pdf` and attach `work/review-supplement.zip` through the workshop form. Select archival when submitting. Upload first-author student proof separately. A graduate who completed the work as a student in 2026 can use proof covering that period.
 
 The build commands submit nothing. Checks comparing the original AD3 relaxation against binary optimization and rerunning the direct PDF parser on later cases remain optional follow-ups. The paper identifies these limits. Future model experiments are outside this submission.
 

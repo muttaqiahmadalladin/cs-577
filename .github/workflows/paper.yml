@@ -1,7 +1,7 @@
 name: Verify working paper
 on:
   push:
-    branches: [audit-replication]
+    branches: [audit-replication, srw-short]
   workflow_dispatch:
 permissions:
   contents: read

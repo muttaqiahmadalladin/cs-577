@@ -341,21 +341,35 @@ class TestPaper(unittest.TestCase):
             all(a["matching"][mode]["boundary"] == 0 for a in z for mode in ("rr", "all"))
         )
 
-    def test_single_eight_content_page_paper(self):
+    def test_short_paper_headlines(self):
+        matched = self.results["paired"]["All matched"]
+        self.assertEqual(matched["word_changes"], {"gained": 57, "lost": 33})
+        self.assertEqual([r[2] for r in self.results["word_split"][:3]], [6, 6, 6])
+        record = json.loads((ROOT / "data/icsi_audit_inputs.jsonl").read_text().splitlines()[0])
+        self.assertEqual((record["id"], record["label"]), ("0", "B"))
+        ends = dict(record["ends"])
+        matrix = [[sum(n for c, speaker, n in record["segments"]
+                       if c == displayed and speaker == ends[actual])
+                   for actual in "AB"] for displayed in "AB"]
+        self.assertEqual(matrix, [[5, 86], [3, 4]])
+
+    def test_short_paper_and_graph_appendix(self):
         from pypdf import PdfReader
 
         reader = PdfReader(ROOT / "report/paper/paper.pdf")
         pages = [page.extract_text().strip() for page in reader.pages]
-        self.assertEqual(len(pages), 15)
-        self.assertTrue(pages[8].startswith("References"))
-        self.assertNotIn("References", "\n".join(pages[:8]))
-        self.assertIn("Limitations", pages[7])
-        self.assertIn("What survives", pages[9])
-        self.assertIn("Reassigning rebuttals", pages[-2])
-        self.assertIn("Later Court cases", pages[-1])
-        self.assertIn("228/241", "".join(pages[:8]))
-        self.assertIn("110/111", "".join(pages[:8]))
-        self.assertGreater(min(map(len, pages)), 1850)
+        self.assertEqual(len(pages), 6)
+        self.assertTrue(pages[4].startswith("References"))
+        body = "\n".join(pages[:4])
+        self.assertNotIn("References", body)
+        for tag in ("Conclusion", "Limitations", "Ethics and reproducibility"):
+            self.assertIn(tag, pages[3])
+        self.assertIn("Which arguments", pages[5])
+        self.assertIn("588", pages[5])
+        self.assertIn("Table 5:", pages[5])
+        for tag in ("228/241", "110/111", "Figure 1:", "Table 4:"):
+            self.assertIn(tag, body)
+        self.assertGreater(min(map(len, pages)), 1500)
         text = "\n".join(pages)
         self.assertIn("References", text)
         self.assertIn("Limitations", text)
