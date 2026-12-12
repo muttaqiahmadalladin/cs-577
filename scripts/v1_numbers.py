@@ -92,6 +92,8 @@ def main():
     for w, s in PIPES:
         for mode, tag in MODES:
             ok[f"{w}_{s}_{tag}"] = np.array([xor(*graph_rows(JEV[w][i], HAIKU[i] if s == "haiku" else None, mode), rules) == "A" for i in ids]) == gold
+        ok[f"{w}_{s}_sum"] = np.array([sum(math.exp(a["validity"] + a["grounding"]) * (1 if a["side"] == "A" else -1)
+                                           for a in graph_rows(JEV[w][i], HAIKU[i] if s == "haiku" else None, "reasons")[0]) >= 0 for i in ids]) == gold
         S = {i: strengths_haiku(i) if s == "haiku" else strengths_jev(JEV[w][i]) for i in ids}
         ok[f"{w}_{s}_grounded"] = np.array([decide(S[i], "preference")[0] == "A" for i in ids]) == gold
 
@@ -188,9 +190,109 @@ def main():
     ok["vote"] = np.where(votes == 2, jp, votes > 2) == gold; assert int(ok["vote"].sum()) == e["correct"]
     pair("VoteVsSonnet", "vote", "sonnet"); pair("VoteVsJev", "vote", "jev")
 
+    # ================= analyses added for the full paper (all from stored outputs) =================
+    P = {k: v == gold for k, v in ok.items()}          # True where the method answers A (ok = (answer == gold))
+    meet = np.array([d["meeting"] for d in D])
+    def pct(x): return f"{100 * float(x):.0f}"
+    def pct1(x): return f"{100 * float(x):.1f}"
+
+    # ---- (a) released against rebuilt text on the snippets whose letters and labels are unchanged
+    import re
+    R = {r["id"]: r for r in jsonl(ROOT / "work" / "snippets.jsonl")}; A1 = {d["id"]: d["answers"] for d in jsonl(RES / "jev_arm1.jsonl")}
+    relgold = np.array([d["released_label"] == "A" for d in D]); kept = np.array([d["letters_from_released"] for d in D])
+    assert bool((relgold == gold)[kept].all())          # on kept-letter snippets the released and rebuilt labels are identical
+    rel_jev = np.array([A1[i]["professor_A"] >= A1[i]["professor_B"] for i in ids]) == relgold
+    def words_released(i):
+        t = re.split(r"(?m)^\s*([AB]):", R[i]["transcript"]); w = {"A": 0, "B": 0}
+        for j in range(1, len(t) - 1, 2): w[t[j]] += len(t[j + 1].split())
+        return w["A"] - w["B"]
+    rel_words = (np.array([words_released(i) for i in ids]) >= 0) == relgold
+    assert int(rel_jev.sum()) == N["CorRelJevSame"] and int(rel_words.sum()) == N["CorRelWordsSame"]
+    num("KeptN", int(kept.sum())); num("KeptAlwaysA", int(gold[kept].sum())); num("KeptAlwaysAPct", round(100 * float(gold[kept].mean()), 1), "{:.1f}")
+    for tag, rel, reb in (("Jev", rel_jev, ok["jev"]), ("Words", rel_words, ok["words"])):
+        num(f"Kept{tag}Rel", int(rel[kept].sum())); num(f"Kept{tag}Reb", int(reb[kept].sum()))
+        num(f"Kept{tag}RelPct", round(100 * float(rel[kept].mean()), 1), "{:.1f}"); num(f"Kept{tag}RebPct", round(100 * float(reb[kept].mean()), 1), "{:.1f}")
+        w, l, pv = mcnemar(reb[kept], rel[kept]); M[f"Kept{tag}W"], M[f"Kept{tag}L"], M[f"Kept{tag}P"] = str(w), str(l), pfmt(pv); N[f"Kept{tag}Paired"] = dict(wins=w, losses=l, mcnemar_p=round(pv, 5))
+    w, l, pv = mcnemar(ok["words"], rel_words); M["WordsRebuiltVsRelW"], M["WordsRebuiltVsRelL"], M["WordsRebuiltVsRelP"] = str(w), str(l), pfmt(pv)
+    num("AccRelJevSame", round(100 * float(rel_jev.mean()), 1), "{:.1f}"); num("AccRelWordsSame", round(100 * float(rel_words.mean()), 1), "{:.1f}")
+    num("RelAlwaysASame", int(relgold.sum())); num("RelAlwaysASamePct", round(100 * float(relgold.mean()), 1), "{:.1f}")
+
+    # ---- (b) exploratory: split by whether the professor says more words than the other speaker
+    more = ok["words"]; num("SplitMoreN", int(more.sum())); num("SplitFewerN", int((~more).sum()))
+    split_rows = [("fouromini", "GPT-4o-mini"), ("llama", "Llama-3.3-70B"), ("gemma", "Gemma-4-26B"), ("haiku", "Claude Haiku"), ("terra", "GPT-6.1 Terra"), ("sonnet", "Claude Sonnet"),
+                  ("glm", "GLM-5.3"), ("jev", "Jev (professor)"), None, ("terra_jev_all", "Graph: Terra args, Jev scores"), ("glm_jev_all", "Graph: GLM-5.3 args, Jev scores"),
+                  ("haiku_jev_all", "Graph: Haiku args, Jev scores"), ("haiku_haiku_all", "Graph: Haiku args, Haiku scores")]
+    lines = []; N["split"] = {}
+    for row in split_rows:
+        if row is None: lines.append("\\midrule"); continue
+        k, label = row; a, b = int(ok[k][more].sum()), int(ok[k][~more].sum()); lo, hi = wilson(b, int((~more).sum())); agree = float((P[k] == P["words"]).mean())
+        N["split"][k] = dict(professor_more_correct=a, professor_fewer_correct=b, fewer_wilson_95=[round(lo, 1), round(hi, 1)], agrees_with_more_words=round(100 * agree, 1), predicts_A=round(100 * float(P[k].mean()), 1))
+        lines.append(f"{label} & {a} & {b} & {100 * b / (~more).sum():.0f} & {lo:.0f}--{hi:.0f} & {pct(agree)} \\\\")
+    M["TableSplit"] = "\n".join(lines)
+    small = ("fouromini", "llama", "gemma"); strong = ("terra", "sonnet", "glm", "jev")
+    num("SplitSmallFewerLo", min(int(ok[k][~more].sum()) for k in small)); num("SplitSmallFewerHi", max(int(ok[k][~more].sum()) for k in small))
+    num("SplitSmallMoreLo", min(int(ok[k][more].sum()) for k in small)); num("SplitSmallMoreHi", max(int(ok[k][more].sum()) for k in small))
+    num("SplitHaikuFewer", int(ok["haiku"][~more].sum())); num("SplitHaikuMore", int(ok["haiku"][more].sum()))
+    num("SplitStrongFewerLo", min(int(ok[k][~more].sum()) for k in strong)); num("SplitStrongFewerHi", max(int(ok[k][~more].sum()) for k in strong))
+    num("SplitStrongMoreLo", min(int(ok[k][more].sum()) for k in strong)); num("SplitStrongMoreHi", max(int(ok[k][more].sum()) for k in strong))
+    for k, tag in (("terra", "Terra"), ("sonnet", "Sonnet"), ("glm", "Glm"), ("jev", "Jev")): num(f"Split{tag}Fewer", int(ok[k][~more].sum())); num(f"Split{tag}More", int(ok[k][more].sum()))
+    allm = [k for k in ("fouromini", "llama", "gemma", "haiku", "terra", "sonnet", "glm", "jev")]
+    num("SplitAnyAboveHalf", sum(int(ok[k][~more].sum()) > (~more).sum() / 2 for k in allm)); num("SplitNumModels", len(allm))
+    M["AgreeSmallLo"] = pct(min((P[k] == P["words"]).mean() for k in small + ("haiku",))); M["AgreeSmallHi"] = pct(max((P[k] == P["words"]).mean() for k in small + ("haiku",)))
+    jg = [f"{w}_jev_all" for w in RUNS]
+    num("SplitJevGraphFewerLo", min(int(ok[k][~more].sum()) for k in jg)); num("SplitJevGraphFewerHi", max(int(ok[k][~more].sum()) for k in jg))
+    num("SplitHaikuGraphFewer", int(ok["haiku_haiku_all"][~more].sum()))
+
+    # ---- (c) paired differences with intervals from a bootstrap over meetings (seed 2026, 10,000 resamples)
+    rng = np.random.default_rng(2026); ms = sorted(set(meet)); idx = {m: np.where(meet == m)[0] for m in ms}
+    samples = [np.concatenate([idx[m] for m in rng.choice(ms, len(ms))]) for _ in range(10000)]
+    def diff_ci(a, b):
+        d = [ok[a][s_].mean() - ok[b][s_].mean() for s_ in samples]
+        return 100 * float(ok[a].mean() - ok[b].mean()), 100 * float(np.percentile(d, 2.5)), 100 * float(np.percentile(d, 97.5))
+    def sgn(x): return ("+" if x > 0 else "$-$" if x < 0 else "") + f"{abs(x):.1f}"
+    def cell(a, b): d, lo, hi = diff_ci(a, b); return f"{sgn(d)} [{sgn(lo)}, {sgn(hi)}]", (round(d, 1), round(lo, 1), round(hi, 1))
+    lines = []; N["paired_ci"] = {}; los, his, ds = [], [], []
+    for w, s_ in PIPES:
+        cells = [NAME[w], NAME[s_], f"{acc(w):.1f}"] + [f"{acc(f'{w}_{s_}_{tag}'):.1f}" for _, tag in MODES] + [f"{acc(f'{w}_{s_}_grounded'):.1f}"]
+        for agg in ("all", "grounded"):
+            c, v = cell(f"{w}_{s_}_{agg}", w); cells.append(c); N["paired_ci"][f"{w}_{s_}_{agg} minus {w} direct"] = v; ds.append(v[0]); los.append(v[1]); his.append(v[2])
+            _, v2 = cell(f"{w}_{s_}_{agg}", "jev"); N["paired_ci"][f"{w}_{s_}_{agg} minus jev direct"] = v2; ds.append(v2[0]); los.append(v2[1]); his.append(v2[2])
+        lines.append(" & ".join(cells) + " \\\\")
+    M["TableAggCI"] = "\n".join(lines)
+    M["DiffLo"], M["DiffHi"] = sgn(min(ds)), sgn(max(ds)); M["CiLo"], M["CiHi"] = sgn(min(los)), sgn(max(his)); num("NumCi", len(ds))
+    num("NumCiExcludeZero", sum(1 for lo, hi in zip(los, his) if lo > 0 or hi < 0))
+    def need(nd):   # smallest split of nd discordant snippets that reaches p < 0.05 in the exact McNemar test
+        for k in range((nd + 1) // 2, nd + 1):
+            if min(1, 2 * sum(math.comb(nd, j) for j in range(0, nd - k + 1)) / 2 ** nd) < 0.05: return 2 * k - nd
+    lo_d, hi_d = N["DiscordantLo"], N["DiscordantHi"]
+    num("NeedNetLo", need(lo_d)); num("NeedNetHi", need(hi_d)); M["NeedPtsLo"] = f"{100 * need(lo_d) / n:.1f}"; M["NeedPtsHi"] = f"{100 * need(hi_d) / n:.1f}"
+
+    # ---- (d) what the graph adds to a plain sum of reason scores; (e) whose answer the aggregate follows
+    lines = []; N["structure"] = {}
+    for w, s_ in PIPES:
+        k = f"{w}_{s_}"; d_r = int((P[k + "_reasons"] != P[k + "_sum"]).sum()); d_b = int((P[k + "_rebuttals"] != P[k + "_reasons"]).sum()); d_rel = int((P[k + "_all"] != P[k + "_rebuttals"]).sum())
+        aw = float((P[k + "_all"] == P[w]).mean()); aj = float((P[k + "_all"] == P["jev"]).mean()); ar = float(P[k + "_all"].mean())
+        N["structure"][k] = dict(sum_correct=int(ok[k + "_sum"].sum()), reasons_graph_differs_from_sum=d_r, rebuttals_change=d_b, relations_change=d_rel, agree_writer_direct=round(100 * aw, 1), agree_jev_direct=round(100 * aj, 1), predicts_A=round(100 * ar, 1))
+        lines.append(f"{NAME[w]} & {NAME[s_]} & {acc(k + '_sum'):.1f} & {d_r} & {d_b} & {d_rel} & {pct(aw)} & {pct(aj)} & {pct(ar)} \\\\")
+    M["TableStructure"] = "\n".join(lines)
+    st = N["structure"].values()
+    num("SumDiffMax", max(v["reasons_graph_differs_from_sum"] for v in st)); num("RebChangeLo", min(v["rebuttals_change"] for v in st)); num("RebChangeHi", max(v["rebuttals_change"] for v in st))
+    num("RelChangeLo", min(v["relations_change"] for v in st)); num("RelChangeHi", max(v["relations_change"] for v in st))
+    def agree(a, b): return float((P[a] == P[b]).mean())
+    same_scorer = [agree(f"{a}_jev_all", f"{b}_jev_all") for a, b in (("terra", "glm"), ("terra", "haiku"), ("glm", "haiku"))]
+    direct_pairs = [agree(a, b) for a, b in (("terra", "glm"), ("terra", "haiku"), ("glm", "haiku"))]
+    M["SameScorerLo"], M["SameScorerHi"] = pct(min(same_scorer)), pct(max(same_scorer)); M["DirectPairLo"], M["DirectPairHi"] = pct(min(direct_pairs)), pct(max(direct_pairs))
+    M["SameWriterTwoScorers"] = pct(agree("haiku_jev_all", "haiku_haiku_all"))
+    N["agreement"] = dict(jev_scored_graphs_across_writers=[round(100 * x, 1) for x in same_scorer], same_writers_asked_directly=[round(100 * x, 1) for x in direct_pairs], haiku_arguments_jev_vs_haiku_scores=round(100 * agree("haiku_jev_all", "haiku_haiku_all"), 1))
+    M["ARateJev"] = pct(P["jev"].mean()); M["ARateHaiku"] = pct(P["haiku"].mean()); M["ARateHaikuGraph"] = pct(P["haiku_haiku_all"].mean())
+    M["ARateJevGraphLo"] = pct(min(P[k].mean() for k in jg)); M["ARateJevGraphHi"] = pct(max(P[k].mean() for k in jg))
+    for k, tag in (("terra_jev_all", "TerraJev"), ("glm_jev_all", "GlmJev"), ("haiku_jev_all", "HaikuJev"), ("haiku_haiku_all", "HaikuHaiku")):
+        M[f"RecallA{tag}"] = pct(ok[k][gold].mean()); M[f"RecallB{tag}"] = pct(ok[k][~gold].mean())
+    w_, l_, p_ = mcnemar(ok["terra_jev_all"], ok["terra_jev_sum"]); M["TerraGraphVsSumW"], M["TerraGraphVsSumL"], M["TerraGraphVsSumP"] = str(w_), str(l_), pfmt(p_)
+
     tex = "% Written by scripts/v1_numbers.py. Do not edit.\n" + "".join(f"\\newcommand{{\\V{k}}}{{{v}}}\n" for k, v in M.items() if "\n" not in v)
     tex += "".join(f"\\newcommand{{\\V{k}}}{{%\n{v}\n}}\n" for k, v in M.items() if "\n" in v)
-    out = {ROOT / "report" / "v1" / "numbers.tex": tex, RES / "v1_numbers.json": json.dumps(N, indent=1) + "\n"}
+    out = {ROOT / "report" / "v1" / "numbers.tex": tex, RES / "v1_numbers.json": json.dumps(N, indent=1, default=lambda o: o.item()) + "\n"}
     if "--check" in sys.argv:
         bad = [p.name for p, s in out.items() if not p.exists() or p.read_text() != s]
         print("check: " + ("numbers.tex and v1_numbers.json reproduced exactly" if not bad else "DIFFERS: " + ", ".join(bad))); sys.exit(1 if bad else 0)

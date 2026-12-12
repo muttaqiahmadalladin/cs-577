@@ -532,5 +532,319 @@
   "wins": 15,
   "losses": 6,
   "mcnemar_p": 0.0784
+ },
+ "KeptN": 128,
+ "KeptAlwaysA": 70,
+ "KeptAlwaysAPct": 54.7,
+ "KeptJevRel": 63,
+ "KeptJevReb": 90,
+ "KeptJevRelPct": 49.2,
+ "KeptJevRebPct": 70.3,
+ "KeptJevPaired": {
+  "wins": 42,
+  "losses": 15,
+  "mcnemar_p": 0.00046
+ },
+ "KeptWordsRel": 59,
+ "KeptWordsReb": 83,
+ "KeptWordsRelPct": 46.1,
+ "KeptWordsRebPct": 64.8,
+ "KeptWordsPaired": {
+  "wins": 57,
+  "losses": 33,
+  "mcnemar_p": 0.01487
+ },
+ "AccRelJevSame": 48.0,
+ "AccRelWordsSame": 46.0,
+ "RelAlwaysASame": 83,
+ "RelAlwaysASamePct": 55.3,
+ "SplitMoreN": 100,
+ "SplitFewerN": 50,
+ "split": {
+  "fouromini": {
+   "professor_more_correct": 87,
+   "professor_fewer_correct": 6,
+   "fewer_wilson_95": [
+    5.6,
+    23.8
+   ],
+   "agrees_with_more_words": 87.3,
+   "predicts_A": 45.3
+  },
+  "llama": {
+   "professor_more_correct": 90,
+   "professor_fewer_correct": 6,
+   "fewer_wilson_95": [
+    5.6,
+    23.8
+   ],
+   "agrees_with_more_words": 89.3,
+   "predicts_A": 54.0
+  },
+  "gemma": {
+   "professor_more_correct": 90,
+   "professor_fewer_correct": 6,
+   "fewer_wilson_95": [
+    5.6,
+    23.8
+   ],
+   "agrees_with_more_words": 89.3,
+   "predicts_A": 47.3
+  },
+  "haiku": {
+   "professor_more_correct": 91,
+   "professor_fewer_correct": 11,
+   "fewer_wilson_95": [
+    12.8,
+    35.2
+   ],
+   "agrees_with_more_words": 86.7,
+   "predicts_A": 54.0
+  },
+  "terra": {
+   "professor_more_correct": 92,
+   "professor_fewer_correct": 17,
+   "fewer_wilson_95": [
+    22.4,
+    47.8
+   ],
+   "agrees_with_more_words": 83.3,
+   "predicts_A": 54.7
+  },
+  "sonnet": {
+   "professor_more_correct": 91,
+   "professor_fewer_correct": 23,
+   "fewer_wilson_95": [
+    33.0,
+    59.6
+   ],
+   "agrees_with_more_words": 78.7,
+   "predicts_A": 48.7
+  },
+  "glm": {
+   "professor_more_correct": 81,
+   "professor_fewer_correct": 29,
+   "fewer_wilson_95": [
+    44.2,
+    70.6
+   ],
+   "agrees_with_more_words": 68.0,
+   "predicts_A": 51.3
+  },
+  "jev": {
+   "professor_more_correct": 77,
+   "professor_fewer_correct": 30,
+   "fewer_wilson_95": [
+    46.2,
+    72.4
+   ],
+   "agrees_with_more_words": 64.7,
+   "predicts_A": 69.3
+  },
+  "terra_jev_all": {
+   "professor_more_correct": 84,
+   "professor_fewer_correct": 24,
+   "fewer_wilson_95": [
+    34.8,
+    61.5
+   ],
+   "agrees_with_more_words": 73.3,
+   "predicts_A": 67.3
+  },
+  "glm_jev_all": {
+   "professor_more_correct": 81,
+   "professor_fewer_correct": 23,
+   "fewer_wilson_95": [
+    33.0,
+    59.6
+   ],
+   "agrees_with_more_words": 72.0,
+   "predicts_A": 66.0
+  },
+  "haiku_jev_all": {
+   "professor_more_correct": 84,
+   "professor_fewer_correct": 21,
+   "fewer_wilson_95": [
+    29.4,
+    55.8
+   ],
+   "agrees_with_more_words": 75.3,
+   "predicts_A": 65.3
+  },
+  "haiku_haiku_all": {
+   "professor_more_correct": 90,
+   "professor_fewer_correct": 12,
+   "fewer_wilson_95": [
+    14.3,
+    37.4
+   ],
+   "agrees_with_more_words": 85.3,
+   "predicts_A": 51.3
+  }
+ },
+ "SplitSmallFewerLo": 6,
+ "SplitSmallFewerHi": 6,
+ "SplitSmallMoreLo": 87,
+ "SplitSmallMoreHi": 90,
+ "SplitHaikuFewer": 11,
+ "SplitHaikuMore": 91,
+ "SplitStrongFewerLo": 17,
+ "SplitStrongFewerHi": 30,
+ "SplitStrongMoreLo": 77,
+ "SplitStrongMoreHi": 92,
+ "SplitTerraFewer": 17,
+ "SplitTerraMore": 92,
+ "SplitSonnetFewer": 23,
+ "SplitSonnetMore": 91,
+ "SplitGlmFewer": 29,
+ "SplitGlmMore": 81,
+ "SplitJevFewer": 30,
+ "SplitJevMore": 77,
+ "SplitAnyAboveHalf": 2,
+ "SplitNumModels": 8,
+ "SplitJevGraphFewerLo": 21,
+ "SplitJevGraphFewerHi": 24,
+ "SplitHaikuGraphFewer": 12,
+ "paired_ci": {
+  "terra_jev_all minus terra direct": [
+   -0.7,
+   -7.9,
+   6.5
+  ],
+  "terra_jev_all minus jev direct": [
+   0.7,
+   -4.3,
+   5.9
+  ],
+  "terra_jev_grounded minus terra direct": [
+   -2.7,
+   -11.3,
+   4.9
+  ],
+  "terra_jev_grounded minus jev direct": [
+   -1.3,
+   -7.1,
+   3.9
+  ],
+  "glm_jev_all minus glm direct": [
+   -4.0,
+   -10.9,
+   3.0
+  ],
+  "glm_jev_all minus jev direct": [
+   -2.0,
+   -7.4,
+   3.7
+  ],
+  "glm_jev_grounded minus glm direct": [
+   -6.0,
+   -14.0,
+   0.7
+  ],
+  "glm_jev_grounded minus jev direct": [
+   -4.0,
+   -10.7,
+   2.2
+  ],
+  "haiku_jev_all minus haiku direct": [
+   2.0,
+   -5.6,
+   9.6
+  ],
+  "haiku_jev_all minus jev direct": [
+   -1.3,
+   -7.6,
+   4.1
+  ],
+  "haiku_jev_grounded minus haiku direct": [
+   5.3,
+   -3.0,
+   12.9
+  ],
+  "haiku_jev_grounded minus jev direct": [
+   2.0,
+   -3.6,
+   6.8
+  ],
+  "haiku_haiku_all minus haiku direct": [
+   0.0,
+   -4.4,
+   4.9
+  ],
+  "haiku_haiku_all minus jev direct": [
+   -3.3,
+   -11.9,
+   5.7
+  ],
+  "haiku_haiku_grounded minus haiku direct": [
+   -3.3,
+   -8.2,
+   2.1
+  ],
+  "haiku_haiku_grounded minus jev direct": [
+   -6.7,
+   -15.9,
+   3.3
+  ]
+ },
+ "NumCi": 16,
+ "NumCiExcludeZero": 0,
+ "NeedNetLo": 10,
+ "NeedNetHi": 16,
+ "structure": {
+  "terra_jev": {
+   "sum_correct": 100,
+   "reasons_graph_differs_from_sum": 0,
+   "rebuttals_change": 14,
+   "relations_change": 0,
+   "agree_writer_direct": 80.7,
+   "agree_jev_direct": 82.0,
+   "predicts_A": 67.3
+  },
+  "glm_jev": {
+   "sum_correct": 107,
+   "reasons_graph_differs_from_sum": 0,
+   "rebuttals_change": 11,
+   "relations_change": 2,
+   "agree_writer_direct": 72.0,
+   "agree_jev_direct": 83.3,
+   "predicts_A": 66.0
+  },
+  "haiku_jev": {
+   "sum_correct": 110,
+   "reasons_graph_differs_from_sum": 0,
+   "rebuttals_change": 11,
+   "relations_change": 0,
+   "agree_writer_direct": 83.3,
+   "agree_jev_direct": 82.7,
+   "predicts_A": 65.3
+  },
+  "haiku_haiku": {
+   "sum_correct": 103,
+   "reasons_graph_differs_from_sum": 0,
+   "rebuttals_change": 12,
+   "relations_change": 1,
+   "agree_writer_direct": 89.3,
+   "agree_jev_direct": 66.0,
+   "predicts_A": 51.3
+  }
+ },
+ "SumDiffMax": 0,
+ "RebChangeLo": 11,
+ "RebChangeHi": 14,
+ "RelChangeLo": 0,
+ "RelChangeHi": 2,
+ "agreement": {
+  "jev_scored_graphs_across_writers": [
+   93.3,
+   90.0,
+   90.0
+  ],
+  "same_writers_asked_directly": [
+   74.0,
+   88.7,
+   72.0
+  ],
+  "haiku_arguments_jev_vs_haiku_scores": 76.7
  }
 }

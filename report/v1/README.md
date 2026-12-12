@@ -1,22 +1,42 @@
-# arXiv v1 note
+# Paper: "Who Said What? Auditing and Rebuilding a Conversational Power Benchmark"
 
-`note.tex` is a short technical note for arXiv. It is separate from the course report in `report/report.tex`, which is unchanged.
+One LaTeX source, two builds. It is separate from the course report in `report/report.tex`, which is unchanged.
+
+| File | What it is |
+| --- | --- |
+| `note.tex` | The source. Builds the named preprint for arXiv (`note.pdf`). |
+| `note_anonymous.tex` | Two-line wrapper that builds the anonymous review copy (`note_anonymous.pdf`): no names, no repository link, line numbers. |
+| `numbers.tex` | Every result, written by `scripts/v1_numbers.py`. Do not edit. |
+| `references.bib` | Only entries checked against the ACL Anthology, a DOI record, or the audited paper's own reference list. |
+
+The earlier four-page note is kept at the git tag `v1-short-note`.
+
+## Target
+
+NAACL 2027 Student Research Workshop, research paper, long (up to 8 pages of content; Limitations, ethics, references and appendices do not count). Direct submission through OpenReview by 11 January 2027 (anywhere on earth). Review is double-blind; non-anonymous preprints are allowed.
 
 ## Scope
 
-ICSI only, and only results already in `results/`. No new experiments.
+ICSI only, and only model outputs already in `results/`. No new model calls.
 
-In: the audit of the released `meeting.csv`, the rebuilt 150 snippets, direct answers on the rebuilt snippets, and argument aggregation (the Wu et al. factor graph, the preference-based grounded extension, gradual argumentation) against direct answers.
+- Audit of the released `meeting.csv` and exact reproduction of the published factor-graph number.
+- The rebuilt 150 snippets.
+- Released against rebuilt text, including the 128 snippets whose letters and labels are unchanged.
+- Direct answers on the rebuilt snippets.
+- Exploratory split by whether the professor says more or fewer words.
+- Argument aggregation against direct answers, with bootstrap intervals.
+- Which parts of the factor graph change any prediction, and whose answer it tracks.
 
-Out, kept for a later version: the Supreme Court set, comma and noise perturbations, the quiet-professor analysis, the typed-statement graph, the debate judge, the grounded policy search, and any claim about model size. The four-model vote is computed by the script but not reported in the note.
+Left out: the Supreme Court set, comma and noise perturbations, the typed-statement graph, the debate judge, the grounded policy search, the four-model vote, and any claim about model size.
 
 ## Numbers
 
-No result is typed by hand. `scripts/v1_numbers.py` recomputes everything from the stored model outputs and writes `numbers.tex` (LaTeX macros and table rows) and `results/v1_numbers.json`.
+No result is typed by hand. `scripts/v1_numbers.py` recomputes everything from the stored outputs and writes `numbers.tex` and `results/v1_numbers.json`.
 
 ```bash
 python3 scripts/get_sources.py && python3 scripts/build_dataset.py && python3 scripts/convert_released_cache.py
 python3 scripts/analyze.py --check
+python3 scripts/qbaf.py
 python3 scripts/v1_numbers.py --check
 ```
 
@@ -25,18 +45,21 @@ The last command fails if the committed `numbers.tex` would change.
 ## Build
 
 ```bash
-cd report/v1 && tectonic note.tex
+cd report/v1 && tectonic note.tex && tectonic note_anonymous.tex
 ```
 
-The folder is self-contained (style file, bibliography, appendix table), so it can be uploaded to arXiv as is.
+## Before posting or submitting
 
-## Before posting
+The PDFs print open items in red (`\todo{...}` in `note.tex`). Resolve and delete each one:
 
-The PDF prints open items in red (`\todo{...}` in `note.tex`). Resolve and delete each one:
+1. The exact Claude Haiku and Claude Sonnet versions and the model access dates, which the repository does not record (both builds).
+2. The Zenodo DOI: confirm it is the all-versions DOI, and cut a release that includes this branch (named build only).
 
-1. The Zenodo DOI: confirm it is the all-versions DOI, and cut a release that includes this branch.
-2. The exact Claude Haiku and Claude Sonnet versions and the model access dates, which the repository does not record.
+Also needed for the workshop submission:
 
-The note states that the authors were informed by email on 17 November and 4 December 2026 (the dates of the two emails). It says nothing about their response; add that only if they confirm in writing.
+- An anonymized copy of the code and data for the supplementary upload. The repository as it stands names the authors in `CITATION.cff`, `README.md`, `LICENSE`, the course report and the git history.
+- The Responsible NLP checklist, including the AI-use disclosure, filled in on OpenReview.
+- Proof of student status for the first author, uploaded separately from the paper.
+- A decision on archival or non-archival; it cannot be changed after acceptance.
 
-Also check the three references added for this note (Rago et al. 2016, Potyka 2018, Amgoud and Cayrol 2002) against the published versions; their page numbers are left out because they were not verified.
+The paper states that the authors of the released file were informed by email on 17 November and 4 December 2026. It says nothing about their response.

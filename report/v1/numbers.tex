@@ -173,6 +173,93 @@
 \newcommand{\VVoteVsJevW}{15}
 \newcommand{\VVoteVsJevL}{6}
 \newcommand{\VVoteVsJevP}{0.078}
+\newcommand{\VKeptN}{128}
+\newcommand{\VKeptAlwaysA}{70}
+\newcommand{\VKeptAlwaysAPct}{54.7}
+\newcommand{\VKeptJevRel}{63}
+\newcommand{\VKeptJevReb}{90}
+\newcommand{\VKeptJevRelPct}{49.2}
+\newcommand{\VKeptJevRebPct}{70.3}
+\newcommand{\VKeptJevW}{42}
+\newcommand{\VKeptJevL}{15}
+\newcommand{\VKeptJevP}{<0.001}
+\newcommand{\VKeptWordsRel}{59}
+\newcommand{\VKeptWordsReb}{83}
+\newcommand{\VKeptWordsRelPct}{46.1}
+\newcommand{\VKeptWordsRebPct}{64.8}
+\newcommand{\VKeptWordsW}{57}
+\newcommand{\VKeptWordsL}{33}
+\newcommand{\VKeptWordsP}{0.015}
+\newcommand{\VWordsRebuiltVsRelW}{69}
+\newcommand{\VWordsRebuiltVsRelL}{38}
+\newcommand{\VWordsRebuiltVsRelP}{0.004}
+\newcommand{\VAccRelJevSame}{48.0}
+\newcommand{\VAccRelWordsSame}{46.0}
+\newcommand{\VRelAlwaysASame}{83}
+\newcommand{\VRelAlwaysASamePct}{55.3}
+\newcommand{\VSplitMoreN}{100}
+\newcommand{\VSplitFewerN}{50}
+\newcommand{\VSplitSmallFewerLo}{6}
+\newcommand{\VSplitSmallFewerHi}{6}
+\newcommand{\VSplitSmallMoreLo}{87}
+\newcommand{\VSplitSmallMoreHi}{90}
+\newcommand{\VSplitHaikuFewer}{11}
+\newcommand{\VSplitHaikuMore}{91}
+\newcommand{\VSplitStrongFewerLo}{17}
+\newcommand{\VSplitStrongFewerHi}{30}
+\newcommand{\VSplitStrongMoreLo}{77}
+\newcommand{\VSplitStrongMoreHi}{92}
+\newcommand{\VSplitTerraFewer}{17}
+\newcommand{\VSplitTerraMore}{92}
+\newcommand{\VSplitSonnetFewer}{23}
+\newcommand{\VSplitSonnetMore}{91}
+\newcommand{\VSplitGlmFewer}{29}
+\newcommand{\VSplitGlmMore}{81}
+\newcommand{\VSplitJevFewer}{30}
+\newcommand{\VSplitJevMore}{77}
+\newcommand{\VSplitAnyAboveHalf}{2}
+\newcommand{\VSplitNumModels}{8}
+\newcommand{\VAgreeSmallLo}{87}
+\newcommand{\VAgreeSmallHi}{89}
+\newcommand{\VSplitJevGraphFewerLo}{21}
+\newcommand{\VSplitJevGraphFewerHi}{24}
+\newcommand{\VSplitHaikuGraphFewer}{12}
+\newcommand{\VDiffLo}{$-$6.7}
+\newcommand{\VDiffHi}{+5.3}
+\newcommand{\VCiLo}{$-$15.9}
+\newcommand{\VCiHi}{+12.9}
+\newcommand{\VNumCi}{16}
+\newcommand{\VNumCiExcludeZero}{0}
+\newcommand{\VNeedNetLo}{10}
+\newcommand{\VNeedNetHi}{16}
+\newcommand{\VNeedPtsLo}{6.7}
+\newcommand{\VNeedPtsHi}{10.7}
+\newcommand{\VSumDiffMax}{0}
+\newcommand{\VRebChangeLo}{11}
+\newcommand{\VRebChangeHi}{14}
+\newcommand{\VRelChangeLo}{0}
+\newcommand{\VRelChangeHi}{2}
+\newcommand{\VSameScorerLo}{90}
+\newcommand{\VSameScorerHi}{93}
+\newcommand{\VDirectPairLo}{72}
+\newcommand{\VDirectPairHi}{89}
+\newcommand{\VSameWriterTwoScorers}{77}
+\newcommand{\VARateJev}{69}
+\newcommand{\VARateHaiku}{54}
+\newcommand{\VARateHaikuGraph}{51}
+\newcommand{\VARateJevGraphLo}{65}
+\newcommand{\VARateJevGraphHi}{67}
+\newcommand{\VRecallATerraJev}{85}
+\newcommand{\VRecallBTerraJev}{55}
+\newcommand{\VRecallAGlmJev}{81}
+\newcommand{\VRecallBGlmJev}{54}
+\newcommand{\VRecallAHaikuJev}{81}
+\newcommand{\VRecallBHaikuJev}{55}
+\newcommand{\VRecallAHaikuHaiku}{67}
+\newcommand{\VRecallBHaikuHaiku}{69}
+\newcommand{\VTerraGraphVsSumW}{11}
+\newcommand{\VTerraGraphVsSumL}{3}
+\newcommand{\VTerraGraphVsSumP}{0.057}
 \newcommand{\VTableDirect}{%
 Always A & -- & 85 & 56.7 & 49--64 & -- \\
 More words & rule & 100 & 66.7 & 59--74 & 44/29, 0.10 \\
@@ -192,4 +279,31 @@ GPT-6.1 Terra & Jev & 72.7 & 66.7 & 72.0 & 72.0 & 70.0 & 14/15, 1.00 & 18/22, 0.
 GLM-5.3 & Jev & 73.3 & 71.3 & 70.7 & 69.3 & 67.3 & 18/24, 0.44 & 15/24, 0.20 \\
 Claude Haiku & Jev & 68.0 & 73.3 & 70.0 & 70.0 & 73.3 & 14/11, 0.69 & 20/12, 0.22 \\
 Claude Haiku & Claude Haiku & 68.0 & 68.7 & 67.3 & 68.0 & 64.7 & 8/8, 1.00 & 9/14, 0.40 \\
+}
+\newcommand{\VTableSplit}{%
+GPT-4o-mini & 87 & 6 & 12 & 6--24 & 87 \\
+Llama-3.3-70B & 90 & 6 & 12 & 6--24 & 89 \\
+Gemma-4-26B & 90 & 6 & 12 & 6--24 & 89 \\
+Claude Haiku & 91 & 11 & 22 & 13--35 & 87 \\
+GPT-6.1 Terra & 92 & 17 & 34 & 22--48 & 83 \\
+Claude Sonnet & 91 & 23 & 46 & 33--60 & 79 \\
+GLM-5.3 & 81 & 29 & 58 & 44--71 & 68 \\
+Jev (professor) & 77 & 30 & 60 & 46--72 & 65 \\
+\midrule
+Graph: Terra args, Jev scores & 84 & 24 & 48 & 35--61 & 73 \\
+Graph: GLM-5.3 args, Jev scores & 81 & 23 & 46 & 33--60 & 72 \\
+Graph: Haiku args, Jev scores & 84 & 21 & 42 & 29--56 & 75 \\
+Graph: Haiku args, Haiku scores & 90 & 12 & 24 & 14--37 & 85 \\
+}
+\newcommand{\VTableAggCI}{%
+GPT-6.1 Terra & Jev & 72.7 & 66.7 & 72.0 & 72.0 & 70.0 & $-$0.7 [$-$7.9, +6.5] & $-$2.7 [$-$11.3, +4.9] \\
+GLM-5.3 & Jev & 73.3 & 71.3 & 70.7 & 69.3 & 67.3 & $-$4.0 [$-$10.9, +3.0] & $-$6.0 [$-$14.0, +0.7] \\
+Claude Haiku & Jev & 68.0 & 73.3 & 70.0 & 70.0 & 73.3 & +2.0 [$-$5.6, +9.6] & +5.3 [$-$3.0, +12.9] \\
+Claude Haiku & Claude Haiku & 68.0 & 68.7 & 67.3 & 68.0 & 64.7 & 0.0 [$-$4.4, +4.9] & $-$3.3 [$-$8.2, +2.1] \\
+}
+\newcommand{\VTableStructure}{%
+GPT-6.1 Terra & Jev & 66.7 & 0 & 14 & 0 & 81 & 82 & 67 \\
+GLM-5.3 & Jev & 71.3 & 0 & 11 & 2 & 72 & 83 & 66 \\
+Claude Haiku & Jev & 73.3 & 0 & 11 & 0 & 83 & 83 & 65 \\
+Claude Haiku & Claude Haiku & 68.7 & 0 & 12 & 1 & 89 & 66 & 51 \\
 }
