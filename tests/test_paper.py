@@ -84,3 +84,74 @@ class TestPaper(unittest.TestCase):
         arms = self.results["arms"]
         self.assertEqual((len(arms), sum(a["n"] for a in arms.values())), (30, 7245))
         self.assertEqual(sum(x["changes"][1] for x in self.results["graphs"].values()), 3)
+
+    def test_ties_and_position(self):
+        d = self.results["cue_diagnostics"]["Court test"]
+        self.assertEqual(d["tied"]["n"], 31)
+        self.assertEqual(
+            [d["tie_rules"][k]["score"]["hits"] for k in ("A", "B", "word", "first")],
+            [229, 250, 244, 247],
+        )
+        self.assertEqual(d["tie_rules"]["first"]["paired_glm"]["ci"], [9.623, 22.14])
+        for key, expected in [("Meetings", (11, 20)), ("Court test", (29, 31))]:
+            group = self.results["cue_diagnostics"][key]["second_fewer_words_more_questions"]
+            self.assertEqual((group["question"], group["n"]), expected)
+        self.assertEqual(len(d["by_cluster"]), 10)
+        self.assertTrue(all(z["q_first"] >= z["glm"] for z in d["by_cluster"].values()))
+        self.assertEqual(min(z["n"] for z in d["conflict_by_cluster"].values()), 6)
+
+    def test_swap_pairs(self):
+        d = self.results["cue_diagnostics"]["Court test"]["swap"]
+        self.assertEqual(
+            d["llama"],
+            dict(
+                n=263,
+                original=130,
+                swapped=130,
+                gained=54,
+                lost=54,
+                both=76,
+                changed=108,
+                neither=79,
+            ),
+        )
+        for split in self.results["cue_diagnostics"].values():
+            for row in split["swap"].values():
+                self.assertEqual(row["both"] + row["changed"] + row["neither"], row["n"])
+                self.assertEqual(row["swapped"] - row["original"], row["gained"] - row["lost"])
+                self.assertEqual(row["both"] + row["lost"], row["original"])
+
+    def test_method_coverage_and_word_strata(self):
+        self.assertEqual(
+            self.results["cue_diagnostics"]["Meetings"]["dyads"], dict(n=147, llama=94)
+        )
+        expected = {
+            "terra_jev": (17, 24, 92, 84),
+            "haiku_jev": (11, 21, 91, 84),
+            "glm_jev": (29, 23, 81, 81),
+            "haiku_haiku": (11, 12, 91, 90),
+        }
+        self.assertEqual(set(self.results["graphs"]), set(expected))
+        for name, d in self.results["graphs"].items():
+            strata = d["word_strata"]
+            a, b = strata["professor_less"], strata["professor_more"]
+            self.assertEqual((a["n"], b["n"]), (50, 100))
+            self.assertEqual(
+                (a["base_hits"], a["hits"], b["base_hits"], b["hits"]), expected[name]
+            )
+            self.assertEqual(
+                d["direct_to_full"]["gained"] - d["direct_to_full"]["lost"],
+                d["graph"]["hits"] - d["graph"]["base_hits"],
+            )
+
+    def test_single_eight_page_paper(self):
+        from pypdf import PdfReader
+
+        reader = PdfReader(ROOT / "report/paper/paper.pdf")
+        self.assertEqual(len(reader.pages), 8)
+        text = "\n".join(page.extract_text() for page in reader.pages)
+        self.assertIn("References", text)
+        self.assertIn("Limitations", text)
+        self.assertIn("Alladin", text)
+        for tag in ("TODO", "TBD", "FIXME", "??", "Anonymous submission"):
+            self.assertNotIn(tag, text)

@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Direct runs of our headline models on the post-cutoff SCOTUS OT2026 set. Standard library only.
+"""Direct evaluations on the 13-case Supreme Court dataset. Standard library only.
 
-Why: the ICSI headline (Jev 71.3%, GLM-5.3 73.3% at six turns) could partly reflect pretraining exposure,
-because the ICSI transcripts are public with role labels (QMSum). The SCOTUS OT2026 arguments (Oct 5 to
-Nov 10, 2026) postdate the training data of these models, so the same direct questions on them test
-whether the models read power from text they cannot have seen.
+The transcript dates allow a comparison with the older ICSI meetings. Training
+coverage and model access dates are not known for every deployment. The meeting
+baseline uses the rebuilt same span, whose number of turns varies by excerpt.
 
 Stages (each resumes where it stopped; a failed call stops the run and is never recorded as an answer):
   jev    TypeSafe Jev, one request per snippet and condition, four yes/no questions     (TYPESAFE_API_KEY)
@@ -245,7 +244,7 @@ def score():
             ids = [i for i in cgold if i in S]
             row["single_call"] = metrics([S[i] for i in ids], [cgold[i] for i in ids])
         if row: summary[f"nous_titlecue/{slug}"] = row
-    # ICSI reference at six turns, same questions, from the committed results
+    # ICSI reference at the original span, same questions, from the committed results
     ref = {}
     if (ROOT / "results" / "jev_arm4.jsonl").exists() and (ROOT / "data" / "icsi_rebuilt_snippets.jsonl").exists():
         ig = {r["id"]: r["professor"] for r in jsonl(ROOT / "data" / "icsi_rebuilt_snippets.jsonl")}
@@ -273,7 +272,7 @@ def score():
                 print(f"    {name.split('/')[0]:<26} {pct(m['acc']):>5} [{pct(m['ci95'][0])}, {pct(m['ci95'][1])}]  "
                       f"R(A) {pct(m['recall_A'])}  R(B) {pct(m['recall_B'])}  MCC {m['mcc']:+.3f}  dev {pct(m['acc_dev'])}  test {pct(m['acc_test'])}  (n={m['n']})")
     if ref:
-        print("\n  ICSI rebuilt, six turns (same questions):")
+        print("\n  ICSI rebuilt, original span (same questions):")
         for k, m in ref.items():
             print(f"    {k:<26} {pct(m['acc']):>5} [{pct(m['ci95'][0])}, {pct(m['ci95'][1])}]")
     for k, v in summary.items():

@@ -556,6 +556,2451 @@
     },
     "n": 101
   },
+  "cue_diagnostics": {
+    "Court": {
+      "agree": {
+        "first": 120,
+        "gemma": 111,
+        "glm": 111,
+        "jev": 90,
+        "llama": 84,
+        "mini": 72,
+        "n": 139,
+        "question": 130,
+        "role": 84,
+        "word": 130
+      },
+      "by_cluster": {
+        "25-1003": {
+          "first": 17,
+          "gemma": 14,
+          "glm": 16,
+          "jev": 11,
+          "llama": 10,
+          "mini": 8,
+          "n": 18,
+          "q_first": 18,
+          "question": 16,
+          "role": 11,
+          "word": 9
+        },
+        "25-159": {
+          "first": 16,
+          "gemma": 8,
+          "glm": 13,
+          "jev": 13,
+          "llama": 11,
+          "mini": 8,
+          "n": 18,
+          "q_first": 18,
+          "question": 18,
+          "role": 12,
+          "word": 6
+        },
+        "25-170": {
+          "first": 20,
+          "gemma": 20,
+          "glm": 24,
+          "jev": 21,
+          "llama": 15,
+          "mini": 16,
+          "n": 29,
+          "q_first": 26,
+          "question": 27,
+          "role": 17,
+          "word": 14
+        },
+        "25-352": {
+          "first": 15,
+          "gemma": 18,
+          "glm": 19,
+          "jev": 16,
+          "llama": 14,
+          "mini": 14,
+          "n": 23,
+          "q_first": 16,
+          "question": 19,
+          "role": 16,
+          "word": 15
+        },
+        "25-417": {
+          "first": 18,
+          "gemma": 20,
+          "glm": 19,
+          "jev": 18,
+          "llama": 11,
+          "mini": 14,
+          "n": 26,
+          "q_first": 25,
+          "question": 24,
+          "role": 17,
+          "word": 6
+        },
+        "25-459": {
+          "first": 25,
+          "gemma": 20,
+          "glm": 20,
+          "jev": 19,
+          "llama": 12,
+          "mini": 10,
+          "n": 29,
+          "q_first": 28,
+          "question": 25,
+          "role": 18,
+          "word": 12
+        },
+        "25-498": {
+          "first": 18,
+          "gemma": 15,
+          "glm": 17,
+          "jev": 13,
+          "llama": 7,
+          "mini": 8,
+          "n": 20,
+          "q_first": 17,
+          "question": 16,
+          "role": 13,
+          "word": 10
+        },
+        "25-5343": {
+          "first": 27,
+          "gemma": 23,
+          "glm": 26,
+          "jev": 15,
+          "llama": 20,
+          "mini": 17,
+          "n": 31,
+          "q_first": 29,
+          "question": 26,
+          "role": 15,
+          "word": 21
+        },
+        "25-579": {
+          "first": 25,
+          "gemma": 17,
+          "glm": 23,
+          "jev": 17,
+          "llama": 17,
+          "mini": 15,
+          "n": 31,
+          "q_first": 29,
+          "question": 27,
+          "role": 15,
+          "word": 18
+        },
+        "25-581": {
+          "first": 21,
+          "gemma": 17,
+          "glm": 26,
+          "jev": 20,
+          "llama": 10,
+          "mini": 13,
+          "n": 30,
+          "q_first": 27,
+          "question": 25,
+          "role": 18,
+          "word": 16
+        },
+        "25-5930": {
+          "first": 16,
+          "gemma": 14,
+          "glm": 13,
+          "jev": 13,
+          "llama": 10,
+          "mini": 6,
+          "n": 19,
+          "q_first": 19,
+          "question": 18,
+          "role": 12,
+          "word": 6
+        },
+        "25-735": {
+          "first": 23,
+          "gemma": 18,
+          "glm": 20,
+          "jev": 17,
+          "llama": 13,
+          "mini": 15,
+          "n": 28,
+          "q_first": 25,
+          "question": 23,
+          "role": 16,
+          "word": 14
+        },
+        "25-966": {
+          "first": 27,
+          "gemma": 18,
+          "glm": 21,
+          "jev": 20,
+          "llama": 17,
+          "mini": 9,
+          "n": 31,
+          "q_first": 30,
+          "question": 25,
+          "role": 20,
+          "word": 14
+        }
+      },
+      "conflict": {
+        "first": 114,
+        "gemma": 78,
+        "glm": 113,
+        "jev": 98,
+        "llama": 57,
+        "mini": 54,
+        "n": 145,
+        "question": 143,
+        "role": 88,
+        "word": 2
+      },
+      "conflict_by_cluster": {
+        "25-1003": {
+          "first": 8,
+          "gemma": 5,
+          "glm": 8,
+          "jev": 6,
+          "llama": 5,
+          "mini": 5,
+          "n": 9,
+          "question": 9,
+          "role": 6,
+          "word": 0
+        },
+        "25-159": {
+          "first": 9,
+          "gemma": 3,
+          "glm": 7,
+          "jev": 7,
+          "llama": 6,
+          "mini": 6,
+          "n": 10,
+          "question": 10,
+          "role": 6,
+          "word": 0
+        },
+        "25-170": {
+          "first": 9,
+          "gemma": 8,
+          "glm": 13,
+          "jev": 10,
+          "llama": 6,
+          "mini": 5,
+          "n": 14,
+          "question": 13,
+          "role": 7,
+          "word": 1
+        },
+        "25-352": {
+          "first": 3,
+          "gemma": 2,
+          "glm": 3,
+          "jev": 2,
+          "llama": 0,
+          "mini": 2,
+          "n": 3,
+          "question": 3,
+          "role": 2,
+          "word": 0
+        },
+        "25-417": {
+          "first": 13,
+          "gemma": 14,
+          "glm": 16,
+          "jev": 13,
+          "llama": 8,
+          "mini": 10,
+          "n": 19,
+          "question": 19,
+          "role": 12,
+          "word": 0
+        },
+        "25-459": {
+          "first": 13,
+          "gemma": 9,
+          "glm": 10,
+          "jev": 11,
+          "llama": 5,
+          "mini": 2,
+          "n": 16,
+          "question": 16,
+          "role": 10,
+          "word": 0
+        },
+        "25-498": {
+          "first": 6,
+          "gemma": 3,
+          "glm": 5,
+          "jev": 5,
+          "llama": 1,
+          "mini": 3,
+          "n": 6,
+          "question": 6,
+          "role": 5,
+          "word": 0
+        },
+        "25-5343": {
+          "first": 6,
+          "gemma": 4,
+          "glm": 6,
+          "jev": 5,
+          "llama": 4,
+          "mini": 3,
+          "n": 8,
+          "question": 8,
+          "role": 5,
+          "word": 0
+        },
+        "25-579": {
+          "first": 10,
+          "gemma": 4,
+          "glm": 9,
+          "jev": 6,
+          "llama": 5,
+          "mini": 3,
+          "n": 12,
+          "question": 12,
+          "role": 5,
+          "word": 0
+        },
+        "25-581": {
+          "first": 7,
+          "gemma": 6,
+          "glm": 11,
+          "jev": 9,
+          "llama": 4,
+          "mini": 5,
+          "n": 13,
+          "question": 12,
+          "role": 8,
+          "word": 1
+        },
+        "25-5930": {
+          "first": 11,
+          "gemma": 9,
+          "glm": 8,
+          "jev": 9,
+          "llama": 5,
+          "mini": 3,
+          "n": 12,
+          "question": 12,
+          "role": 9,
+          "word": 0
+        },
+        "25-735": {
+          "first": 8,
+          "gemma": 5,
+          "glm": 7,
+          "jev": 6,
+          "llama": 1,
+          "mini": 5,
+          "n": 9,
+          "question": 9,
+          "role": 4,
+          "word": 0
+        },
+        "25-966": {
+          "first": 11,
+          "gemma": 6,
+          "glm": 10,
+          "jev": 9,
+          "llama": 7,
+          "mini": 2,
+          "n": 14,
+          "question": 14,
+          "role": 9,
+          "word": 0
+        }
+      },
+      "conflict_ci": {
+        "base_hits": 0,
+        "ci": [
+          96.732,
+          100.0
+        ],
+        "clusters": 13,
+        "estimate": 98.621,
+        "hits": 143,
+        "n": 145
+      },
+      "neither_has_question": 38,
+      "second_fewer_words_more_questions": {
+        "first": 2,
+        "gemma": 18,
+        "glm": 29,
+        "jev": 28,
+        "llama": 13,
+        "mini": 12,
+        "n": 33,
+        "question": 31,
+        "role": 26,
+        "word": 2
+      },
+      "swap": {
+        "gemma": {
+          "both": 180,
+          "changed": 83,
+          "gained": 41,
+          "lost": 42,
+          "n": 333,
+          "neither": 70,
+          "original": 222,
+          "swapped": 221
+        },
+        "llama": {
+          "both": 99,
+          "changed": 138,
+          "gained": 70,
+          "lost": 68,
+          "n": 333,
+          "neither": 96,
+          "original": 167,
+          "swapped": 169
+        },
+        "mini": {
+          "both": 92,
+          "changed": 134,
+          "gained": 73,
+          "lost": 61,
+          "n": 333,
+          "neither": 107,
+          "original": 153,
+          "swapped": 165
+        }
+      },
+      "tie_rules": {
+        "A": {
+          "on_ties": 15,
+          "paired_first": {
+            "base_hits": 268,
+            "ci": [
+              0.585,
+              12.384
+            ],
+            "clusters": 13,
+            "estimate": 6.306,
+            "hits": 289,
+            "n": 333
+          },
+          "paired_glm": {
+            "base_hits": 257,
+            "ci": [
+              4.494,
+              14.931
+            ],
+            "clusters": 13,
+            "estimate": 9.61,
+            "hits": 289,
+            "n": 333
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              84.118,
+              89.841
+            ],
+            "clusters": 13,
+            "estimate": 86.787,
+            "hits": 289,
+            "n": 333
+          }
+        },
+        "B": {
+          "on_ties": 33,
+          "paired_first": {
+            "base_hits": 268,
+            "ci": [
+              6.25,
+              17.134
+            ],
+            "clusters": 13,
+            "estimate": 11.712,
+            "hits": 307,
+            "n": 333
+          },
+          "paired_glm": {
+            "base_hits": 257,
+            "ci": [
+              7.784,
+              21.448
+            ],
+            "clusters": 13,
+            "estimate": 15.015,
+            "hits": 307,
+            "n": 333
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              86.956,
+              96.154
+            ],
+            "clusters": 13,
+            "estimate": 92.192,
+            "hits": 307,
+            "n": 333
+          }
+        },
+        "first": {
+          "on_ties": 33,
+          "paired_first": {
+            "base_hits": 268,
+            "ci": [
+              7.595,
+              15.821
+            ],
+            "clusters": 13,
+            "estimate": 11.712,
+            "hits": 307,
+            "n": 333
+          },
+          "paired_glm": {
+            "base_hits": 257,
+            "ci": [
+              8.156,
+              21.429
+            ],
+            "clusters": 13,
+            "estimate": 15.015,
+            "hits": 307,
+            "n": 333
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              87.947,
+              95.614
+            ],
+            "clusters": 13,
+            "estimate": 92.192,
+            "hits": 307,
+            "n": 333
+          }
+        },
+        "word": {
+          "on_ties": 29,
+          "paired_first": {
+            "base_hits": 268,
+            "ci": [
+              5.66,
+              15.278
+            ],
+            "clusters": 13,
+            "estimate": 10.511,
+            "hits": 303,
+            "n": 333
+          },
+          "paired_glm": {
+            "base_hits": 257,
+            "ci": [
+              8.308,
+              19.13
+            ],
+            "clusters": 13,
+            "estimate": 13.814,
+            "hits": 303,
+            "n": 333
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              87.616,
+              94.006
+            ],
+            "clusters": 13,
+            "estimate": 90.991,
+            "hits": 303,
+            "n": 333
+          }
+        }
+      },
+      "tied": {
+        "first": 33,
+        "gemma": 32,
+        "glm": 32,
+        "jev": 25,
+        "llama": 26,
+        "mini": 26,
+        "n": 48,
+        "question": 15,
+        "role": 28,
+        "word": 29
+      }
+    },
+    "Court dev": {
+      "agree": {
+        "first": 22,
+        "gemma": 23,
+        "glm": 22,
+        "jev": 17,
+        "llama": 20,
+        "mini": 14,
+        "n": 29,
+        "question": 26,
+        "role": 15,
+        "word": 26
+      },
+      "by_cluster": {
+        "25-352": {
+          "first": 15,
+          "gemma": 18,
+          "glm": 19,
+          "jev": 16,
+          "llama": 14,
+          "mini": 14,
+          "n": 23,
+          "q_first": 16,
+          "question": 19,
+          "role": 16,
+          "word": 15
+        },
+        "25-5930": {
+          "first": 16,
+          "gemma": 14,
+          "glm": 13,
+          "jev": 13,
+          "llama": 10,
+          "mini": 6,
+          "n": 19,
+          "q_first": 19,
+          "question": 18,
+          "role": 12,
+          "word": 6
+        },
+        "25-735": {
+          "first": 23,
+          "gemma": 18,
+          "glm": 20,
+          "jev": 17,
+          "llama": 13,
+          "mini": 15,
+          "n": 28,
+          "q_first": 25,
+          "question": 23,
+          "role": 16,
+          "word": 14
+        }
+      },
+      "conflict": {
+        "first": 22,
+        "gemma": 16,
+        "glm": 18,
+        "jev": 17,
+        "llama": 6,
+        "mini": 10,
+        "n": 24,
+        "question": 24,
+        "role": 15,
+        "word": 0
+      },
+      "conflict_by_cluster": {
+        "25-352": {
+          "first": 3,
+          "gemma": 2,
+          "glm": 3,
+          "jev": 2,
+          "llama": 0,
+          "mini": 2,
+          "n": 3,
+          "question": 3,
+          "role": 2,
+          "word": 0
+        },
+        "25-5930": {
+          "first": 11,
+          "gemma": 9,
+          "glm": 8,
+          "jev": 9,
+          "llama": 5,
+          "mini": 3,
+          "n": 12,
+          "question": 12,
+          "role": 9,
+          "word": 0
+        },
+        "25-735": {
+          "first": 8,
+          "gemma": 5,
+          "glm": 7,
+          "jev": 6,
+          "llama": 1,
+          "mini": 5,
+          "n": 9,
+          "question": 9,
+          "role": 4,
+          "word": 0
+        }
+      },
+      "conflict_ci": {
+        "base_hits": 0,
+        "ci": [
+          100.0,
+          100.0
+        ],
+        "clusters": 3,
+        "estimate": 100.0,
+        "hits": 24,
+        "n": 24
+      },
+      "neither_has_question": 14,
+      "second_fewer_words_more_questions": {
+        "first": 0,
+        "gemma": 1,
+        "glm": 2,
+        "jev": 2,
+        "llama": 0,
+        "mini": 0,
+        "n": 2,
+        "question": 2,
+        "role": 1,
+        "word": 0
+      },
+      "swap": {
+        "gemma": {
+          "both": 43,
+          "changed": 16,
+          "gained": 9,
+          "lost": 7,
+          "n": 70,
+          "neither": 11,
+          "original": 50,
+          "swapped": 52
+        },
+        "llama": {
+          "both": 23,
+          "changed": 30,
+          "gained": 16,
+          "lost": 14,
+          "n": 70,
+          "neither": 17,
+          "original": 37,
+          "swapped": 39
+        },
+        "mini": {
+          "both": 19,
+          "changed": 33,
+          "gained": 17,
+          "lost": 16,
+          "n": 70,
+          "neither": 18,
+          "original": 35,
+          "swapped": 36
+        }
+      },
+      "tie_rules": {
+        "A": {
+          "on_ties": 10,
+          "paired_first": {
+            "base_hits": 54,
+            "ci": [
+              0.0,
+              17.391
+            ],
+            "clusters": 3,
+            "estimate": 8.571,
+            "hits": 60,
+            "n": 70
+          },
+          "paired_glm": {
+            "base_hits": 52,
+            "ci": [
+              0.0,
+              26.316
+            ],
+            "clusters": 3,
+            "estimate": 11.429,
+            "hits": 60,
+            "n": 70
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              82.143,
+              94.737
+            ],
+            "clusters": 3,
+            "estimate": 85.714,
+            "hits": 60,
+            "n": 70
+          }
+        },
+        "B": {
+          "on_ties": 7,
+          "paired_first": {
+            "base_hits": 54,
+            "ci": [
+              0.0,
+              10.526
+            ],
+            "clusters": 3,
+            "estimate": 4.286,
+            "hits": 57,
+            "n": 70
+          },
+          "paired_glm": {
+            "base_hits": 52,
+            "ci": [
+              -17.391,
+              26.316
+            ],
+            "clusters": 3,
+            "estimate": 7.143,
+            "hits": 57,
+            "n": 70
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              65.217,
+              94.737
+            ],
+            "clusters": 3,
+            "estimate": 81.429,
+            "hits": 57,
+            "n": 70
+          }
+        },
+        "first": {
+          "on_ties": 10,
+          "paired_first": {
+            "base_hits": 54,
+            "ci": [
+              4.348,
+              15.789
+            ],
+            "clusters": 3,
+            "estimate": 8.571,
+            "hits": 60,
+            "n": 70
+          },
+          "paired_glm": {
+            "base_hits": 52,
+            "ci": [
+              -13.043,
+              31.579
+            ],
+            "clusters": 3,
+            "estimate": 11.429,
+            "hits": 60,
+            "n": 70
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              69.565,
+              100.0
+            ],
+            "clusters": 3,
+            "estimate": 85.714,
+            "hits": 60,
+            "n": 70
+          }
+        },
+        "word": {
+          "on_ties": 9,
+          "paired_first": {
+            "base_hits": 54,
+            "ci": [
+              0.0,
+              13.043
+            ],
+            "clusters": 3,
+            "estimate": 7.143,
+            "hits": 59,
+            "n": 70
+          },
+          "paired_glm": {
+            "base_hits": 52,
+            "ci": [
+              -4.348,
+              26.316
+            ],
+            "clusters": 3,
+            "estimate": 10.0,
+            "hits": 59,
+            "n": 70
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              78.261,
+              94.737
+            ],
+            "clusters": 3,
+            "estimate": 84.286,
+            "hits": 59,
+            "n": 70
+          }
+        }
+      },
+      "tied": {
+        "first": 10,
+        "gemma": 11,
+        "glm": 12,
+        "jev": 12,
+        "llama": 11,
+        "mini": 11,
+        "n": 17,
+        "question": 10,
+        "role": 14,
+        "word": 9
+      }
+    },
+    "Court test": {
+      "agree": {
+        "first": 98,
+        "gemma": 88,
+        "glm": 89,
+        "jev": 73,
+        "llama": 64,
+        "mini": 58,
+        "n": 110,
+        "question": 104,
+        "role": 69,
+        "word": 104
+      },
+      "by_cluster": {
+        "25-1003": {
+          "first": 17,
+          "gemma": 14,
+          "glm": 16,
+          "jev": 11,
+          "llama": 10,
+          "mini": 8,
+          "n": 18,
+          "q_first": 18,
+          "question": 16,
+          "role": 11,
+          "word": 9
+        },
+        "25-159": {
+          "first": 16,
+          "gemma": 8,
+          "glm": 13,
+          "jev": 13,
+          "llama": 11,
+          "mini": 8,
+          "n": 18,
+          "q_first": 18,
+          "question": 18,
+          "role": 12,
+          "word": 6
+        },
+        "25-170": {
+          "first": 20,
+          "gemma": 20,
+          "glm": 24,
+          "jev": 21,
+          "llama": 15,
+          "mini": 16,
+          "n": 29,
+          "q_first": 26,
+          "question": 27,
+          "role": 17,
+          "word": 14
+        },
+        "25-417": {
+          "first": 18,
+          "gemma": 20,
+          "glm": 19,
+          "jev": 18,
+          "llama": 11,
+          "mini": 14,
+          "n": 26,
+          "q_first": 25,
+          "question": 24,
+          "role": 17,
+          "word": 6
+        },
+        "25-459": {
+          "first": 25,
+          "gemma": 20,
+          "glm": 20,
+          "jev": 19,
+          "llama": 12,
+          "mini": 10,
+          "n": 29,
+          "q_first": 28,
+          "question": 25,
+          "role": 18,
+          "word": 12
+        },
+        "25-498": {
+          "first": 18,
+          "gemma": 15,
+          "glm": 17,
+          "jev": 13,
+          "llama": 7,
+          "mini": 8,
+          "n": 20,
+          "q_first": 17,
+          "question": 16,
+          "role": 13,
+          "word": 10
+        },
+        "25-5343": {
+          "first": 27,
+          "gemma": 23,
+          "glm": 26,
+          "jev": 15,
+          "llama": 20,
+          "mini": 17,
+          "n": 31,
+          "q_first": 29,
+          "question": 26,
+          "role": 15,
+          "word": 21
+        },
+        "25-579": {
+          "first": 25,
+          "gemma": 17,
+          "glm": 23,
+          "jev": 17,
+          "llama": 17,
+          "mini": 15,
+          "n": 31,
+          "q_first": 29,
+          "question": 27,
+          "role": 15,
+          "word": 18
+        },
+        "25-581": {
+          "first": 21,
+          "gemma": 17,
+          "glm": 26,
+          "jev": 20,
+          "llama": 10,
+          "mini": 13,
+          "n": 30,
+          "q_first": 27,
+          "question": 25,
+          "role": 18,
+          "word": 16
+        },
+        "25-966": {
+          "first": 27,
+          "gemma": 18,
+          "glm": 21,
+          "jev": 20,
+          "llama": 17,
+          "mini": 9,
+          "n": 31,
+          "q_first": 30,
+          "question": 25,
+          "role": 20,
+          "word": 14
+        }
+      },
+      "conflict": {
+        "first": 92,
+        "gemma": 62,
+        "glm": 95,
+        "jev": 81,
+        "llama": 51,
+        "mini": 44,
+        "n": 121,
+        "question": 119,
+        "role": 73,
+        "word": 2
+      },
+      "conflict_by_cluster": {
+        "25-1003": {
+          "first": 8,
+          "gemma": 5,
+          "glm": 8,
+          "jev": 6,
+          "llama": 5,
+          "mini": 5,
+          "n": 9,
+          "question": 9,
+          "role": 6,
+          "word": 0
+        },
+        "25-159": {
+          "first": 9,
+          "gemma": 3,
+          "glm": 7,
+          "jev": 7,
+          "llama": 6,
+          "mini": 6,
+          "n": 10,
+          "question": 10,
+          "role": 6,
+          "word": 0
+        },
+        "25-170": {
+          "first": 9,
+          "gemma": 8,
+          "glm": 13,
+          "jev": 10,
+          "llama": 6,
+          "mini": 5,
+          "n": 14,
+          "question": 13,
+          "role": 7,
+          "word": 1
+        },
+        "25-417": {
+          "first": 13,
+          "gemma": 14,
+          "glm": 16,
+          "jev": 13,
+          "llama": 8,
+          "mini": 10,
+          "n": 19,
+          "question": 19,
+          "role": 12,
+          "word": 0
+        },
+        "25-459": {
+          "first": 13,
+          "gemma": 9,
+          "glm": 10,
+          "jev": 11,
+          "llama": 5,
+          "mini": 2,
+          "n": 16,
+          "question": 16,
+          "role": 10,
+          "word": 0
+        },
+        "25-498": {
+          "first": 6,
+          "gemma": 3,
+          "glm": 5,
+          "jev": 5,
+          "llama": 1,
+          "mini": 3,
+          "n": 6,
+          "question": 6,
+          "role": 5,
+          "word": 0
+        },
+        "25-5343": {
+          "first": 6,
+          "gemma": 4,
+          "glm": 6,
+          "jev": 5,
+          "llama": 4,
+          "mini": 3,
+          "n": 8,
+          "question": 8,
+          "role": 5,
+          "word": 0
+        },
+        "25-579": {
+          "first": 10,
+          "gemma": 4,
+          "glm": 9,
+          "jev": 6,
+          "llama": 5,
+          "mini": 3,
+          "n": 12,
+          "question": 12,
+          "role": 5,
+          "word": 0
+        },
+        "25-581": {
+          "first": 7,
+          "gemma": 6,
+          "glm": 11,
+          "jev": 9,
+          "llama": 4,
+          "mini": 5,
+          "n": 13,
+          "question": 12,
+          "role": 8,
+          "word": 1
+        },
+        "25-966": {
+          "first": 11,
+          "gemma": 6,
+          "glm": 10,
+          "jev": 9,
+          "llama": 7,
+          "mini": 2,
+          "n": 14,
+          "question": 14,
+          "role": 9,
+          "word": 0
+        }
+      },
+      "conflict_ci": {
+        "base_hits": 0,
+        "ci": [
+          96.154,
+          100.0
+        ],
+        "clusters": 10,
+        "estimate": 98.347,
+        "hits": 119,
+        "n": 121
+      },
+      "neither_has_question": 24,
+      "second_fewer_words_more_questions": {
+        "first": 2,
+        "gemma": 17,
+        "glm": 27,
+        "jev": 26,
+        "llama": 13,
+        "mini": 12,
+        "n": 31,
+        "question": 29,
+        "role": 25,
+        "word": 2
+      },
+      "swap": {
+        "gemma": {
+          "both": 137,
+          "changed": 67,
+          "gained": 32,
+          "lost": 35,
+          "n": 263,
+          "neither": 59,
+          "original": 172,
+          "swapped": 169
+        },
+        "llama": {
+          "both": 76,
+          "changed": 108,
+          "gained": 54,
+          "lost": 54,
+          "n": 263,
+          "neither": 79,
+          "original": 130,
+          "swapped": 130
+        },
+        "mini": {
+          "both": 73,
+          "changed": 101,
+          "gained": 56,
+          "lost": 45,
+          "n": 263,
+          "neither": 89,
+          "original": 118,
+          "swapped": 129
+        }
+      },
+      "tie_rules": {
+        "A": {
+          "on_ties": 5,
+          "paired_first": {
+            "base_hits": 214,
+            "ci": [
+              -1.23,
+              13.029
+            ],
+            "clusters": 10,
+            "estimate": 5.703,
+            "hits": 229,
+            "n": 263
+          },
+          "paired_glm": {
+            "base_hits": 205,
+            "ci": [
+              3.239,
+              14.786
+            ],
+            "clusters": 10,
+            "estimate": 9.125,
+            "hits": 229,
+            "n": 263
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              84.014,
+              90.546
+            ],
+            "clusters": 10,
+            "estimate": 87.072,
+            "hits": 229,
+            "n": 263
+          }
+        },
+        "B": {
+          "on_ties": 26,
+          "paired_first": {
+            "base_hits": 214,
+            "ci": [
+              7.328,
+              19.697
+            ],
+            "clusters": 10,
+            "estimate": 13.688,
+            "hits": 250,
+            "n": 263
+          },
+          "paired_glm": {
+            "base_hits": 205,
+            "ci": [
+              10.791,
+              23.239
+            ],
+            "clusters": 10,
+            "estimate": 17.11,
+            "hits": 250,
+            "n": 263
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              92.095,
+              97.581
+            ],
+            "clusters": 10,
+            "estimate": 95.057,
+            "hits": 250,
+            "n": 263
+          }
+        },
+        "first": {
+          "on_ties": 23,
+          "paired_first": {
+            "base_hits": 214,
+            "ci": [
+              7.456,
+              17.359
+            ],
+            "clusters": 10,
+            "estimate": 12.548,
+            "hits": 247,
+            "n": 263
+          },
+          "paired_glm": {
+            "base_hits": 205,
+            "ci": [
+              9.623,
+              22.14
+            ],
+            "clusters": 10,
+            "estimate": 15.97,
+            "hits": 247,
+            "n": 263
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              91.506,
+              96.342
+            ],
+            "clusters": 10,
+            "estimate": 93.916,
+            "hits": 247,
+            "n": 263
+          }
+        },
+        "word": {
+          "on_ties": 20,
+          "paired_first": {
+            "base_hits": 214,
+            "ci": [
+              5.622,
+              16.907
+            ],
+            "clusters": 10,
+            "estimate": 11.407,
+            "hits": 244,
+            "n": 263
+          },
+          "paired_glm": {
+            "base_hits": 205,
+            "ci": [
+              9.02,
+              20.334
+            ],
+            "clusters": 10,
+            "estimate": 14.829,
+            "hits": 244,
+            "n": 263
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              90.334,
+              95.161
+            ],
+            "clusters": 10,
+            "estimate": 92.776,
+            "hits": 244,
+            "n": 263
+          }
+        }
+      },
+      "tied": {
+        "first": 23,
+        "gemma": 21,
+        "glm": 20,
+        "jev": 13,
+        "llama": 15,
+        "mini": 15,
+        "n": 31,
+        "question": 5,
+        "role": 14,
+        "word": 20
+      }
+    },
+    "Meetings": {
+      "agree": {
+        "first": 25,
+        "gemma": 23,
+        "glm": 30,
+        "jev": 27,
+        "llama": 26,
+        "mini": 27,
+        "n": 36,
+        "question": 27,
+        "role": 27,
+        "word": 27
+      },
+      "by_cluster": {
+        "Bed002": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 1,
+          "jev": 1,
+          "llama": 0,
+          "mini": 1,
+          "n": 2,
+          "q_first": 0,
+          "question": 0,
+          "role": 1,
+          "word": 0
+        },
+        "Bed004": {
+          "first": 2,
+          "gemma": 2,
+          "glm": 4,
+          "jev": 3,
+          "llama": 2,
+          "mini": 2,
+          "n": 6,
+          "q_first": 2,
+          "question": 1,
+          "role": 3,
+          "word": 2
+        },
+        "Bed005": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 2,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bed008": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 3,
+          "jev": 3,
+          "llama": 2,
+          "mini": 2,
+          "n": 3,
+          "q_first": 1,
+          "question": 2,
+          "role": 3,
+          "word": 2
+        },
+        "Bed009": {
+          "first": 3,
+          "gemma": 3,
+          "glm": 3,
+          "jev": 3,
+          "llama": 3,
+          "mini": 3,
+          "n": 3,
+          "q_first": 3,
+          "question": 3,
+          "role": 3,
+          "word": 3
+        },
+        "Bed010": {
+          "first": 1,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 2,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "q_first": 1,
+          "question": 2,
+          "role": 2,
+          "word": 2
+        },
+        "Bed011": {
+          "first": 2,
+          "gemma": 3,
+          "glm": 2,
+          "jev": 3,
+          "llama": 3,
+          "mini": 3,
+          "n": 3,
+          "q_first": 2,
+          "question": 2,
+          "role": 3,
+          "word": 3
+        },
+        "Bed014": {
+          "first": 1,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 2,
+          "llama": 2,
+          "mini": 2,
+          "n": 2,
+          "q_first": 1,
+          "question": 1,
+          "role": 2,
+          "word": 2
+        },
+        "Bmr001": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "q_first": 0,
+          "question": 0,
+          "role": 0,
+          "word": 1
+        },
+        "Bmr005": {
+          "first": 2,
+          "gemma": 1,
+          "glm": 2,
+          "jev": 2,
+          "llama": 2,
+          "mini": 2,
+          "n": 3,
+          "q_first": 1,
+          "question": 2,
+          "role": 2,
+          "word": 1
+        },
+        "Bmr006": {
+          "first": 5,
+          "gemma": 4,
+          "glm": 4,
+          "jev": 4,
+          "llama": 5,
+          "mini": 4,
+          "n": 6,
+          "q_first": 5,
+          "question": 5,
+          "role": 5,
+          "word": 6
+        },
+        "Bmr007": {
+          "first": 2,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 2,
+          "llama": 2,
+          "mini": 1,
+          "n": 2,
+          "q_first": 2,
+          "question": 2,
+          "role": 2,
+          "word": 1
+        },
+        "Bmr008": {
+          "first": 0,
+          "gemma": 0,
+          "glm": 2,
+          "jev": 2,
+          "llama": 1,
+          "mini": 0,
+          "n": 2,
+          "q_first": 0,
+          "question": 2,
+          "role": 2,
+          "word": 0
+        },
+        "Bmr009": {
+          "first": 3,
+          "gemma": 3,
+          "glm": 3,
+          "jev": 4,
+          "llama": 3,
+          "mini": 3,
+          "n": 5,
+          "q_first": 3,
+          "question": 3,
+          "role": 4,
+          "word": 4
+        },
+        "Bmr010": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bmr013": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 0,
+          "jev": 0,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bmr014": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 1,
+          "mini": 0,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 0,
+          "word": 1
+        },
+        "Bmr015": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 0,
+          "mini": 1,
+          "n": 2,
+          "q_first": 0,
+          "question": 0,
+          "role": 1,
+          "word": 0
+        },
+        "Bmr016": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 0,
+          "jev": 1,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 0
+        },
+        "Bmr023": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bmr024": {
+          "first": 0,
+          "gemma": 2,
+          "glm": 3,
+          "jev": 1,
+          "llama": 1,
+          "mini": 2,
+          "n": 3,
+          "q_first": 0,
+          "question": 0,
+          "role": 1,
+          "word": 2
+        },
+        "Bmr025": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 0,
+          "jev": 2,
+          "llama": 0,
+          "mini": 0,
+          "n": 2,
+          "q_first": 0,
+          "question": 0,
+          "role": 2,
+          "word": 0
+        },
+        "Bmr026": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bmr029": {
+          "first": 3,
+          "gemma": 0,
+          "glm": 0,
+          "jev": 0,
+          "llama": 1,
+          "mini": 0,
+          "n": 3,
+          "q_first": 3,
+          "question": 2,
+          "role": 0,
+          "word": 1
+        },
+        "Bro003": {
+          "first": 2,
+          "gemma": 1,
+          "glm": 0,
+          "jev": 1,
+          "llama": 1,
+          "mini": 0,
+          "n": 2,
+          "q_first": 2,
+          "question": 2,
+          "role": 1,
+          "word": 1
+        },
+        "Bro004": {
+          "first": 2,
+          "gemma": 2,
+          "glm": 6,
+          "jev": 5,
+          "llama": 3,
+          "mini": 3,
+          "n": 6,
+          "q_first": 4,
+          "question": 6,
+          "role": 5,
+          "word": 3
+        },
+        "Bro005": {
+          "first": 6,
+          "gemma": 7,
+          "glm": 7,
+          "jev": 7,
+          "llama": 7,
+          "mini": 7,
+          "n": 9,
+          "q_first": 7,
+          "question": 8,
+          "role": 8,
+          "word": 7
+        },
+        "Bro007": {
+          "first": 2,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 3,
+          "llama": 1,
+          "mini": 3,
+          "n": 4,
+          "q_first": 2,
+          "question": 2,
+          "role": 2,
+          "word": 3
+        },
+        "Bro008": {
+          "first": 4,
+          "gemma": 5,
+          "glm": 4,
+          "jev": 3,
+          "llama": 5,
+          "mini": 5,
+          "n": 5,
+          "q_first": 2,
+          "question": 2,
+          "role": 3,
+          "word": 5
+        },
+        "Bro010": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 2,
+          "mini": 1,
+          "n": 3,
+          "q_first": 1,
+          "question": 1,
+          "role": 2,
+          "word": 1
+        },
+        "Bro011": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bro012": {
+          "first": 0,
+          "gemma": 3,
+          "glm": 2,
+          "jev": 1,
+          "llama": 3,
+          "mini": 2,
+          "n": 3,
+          "q_first": 0,
+          "question": 0,
+          "role": 1,
+          "word": 3
+        },
+        "Bro013": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 2
+        },
+        "Bro014": {
+          "first": 0,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 1,
+          "llama": 2,
+          "mini": 2,
+          "n": 2,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 2
+        },
+        "Bro016": {
+          "first": 2,
+          "gemma": 3,
+          "glm": 4,
+          "jev": 3,
+          "llama": 2,
+          "mini": 2,
+          "n": 4,
+          "q_first": 4,
+          "question": 4,
+          "role": 3,
+          "word": 2
+        },
+        "Bro017": {
+          "first": 11,
+          "gemma": 12,
+          "glm": 10,
+          "jev": 12,
+          "llama": 12,
+          "mini": 13,
+          "n": 15,
+          "q_first": 9,
+          "question": 6,
+          "role": 11,
+          "word": 13
+        },
+        "Bro018": {
+          "first": 3,
+          "gemma": 6,
+          "glm": 6,
+          "jev": 5,
+          "llama": 6,
+          "mini": 6,
+          "n": 6,
+          "q_first": 3,
+          "question": 2,
+          "role": 5,
+          "word": 6
+        },
+        "Bro019": {
+          "first": 1,
+          "gemma": 2,
+          "glm": 3,
+          "jev": 3,
+          "llama": 2,
+          "mini": 2,
+          "n": 3,
+          "q_first": 1,
+          "question": 2,
+          "role": 3,
+          "word": 2
+        },
+        "Bro022": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "q_first": 0,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bro023": {
+          "first": 2,
+          "gemma": 1,
+          "glm": 3,
+          "jev": 4,
+          "llama": 1,
+          "mini": 1,
+          "n": 5,
+          "q_first": 5,
+          "question": 4,
+          "role": 4,
+          "word": 1
+        },
+        "Bro024": {
+          "first": 1,
+          "gemma": 2,
+          "glm": 2,
+          "jev": 2,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "q_first": 1,
+          "question": 0,
+          "role": 2,
+          "word": 2
+        },
+        "Bro025": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "q_first": 1,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bro026": {
+          "first": 3,
+          "gemma": 5,
+          "glm": 5,
+          "jev": 4,
+          "llama": 5,
+          "mini": 5,
+          "n": 5,
+          "q_first": 2,
+          "question": 3,
+          "role": 4,
+          "word": 5
+        },
+        "Bro027": {
+          "first": 4,
+          "gemma": 3,
+          "glm": 5,
+          "jev": 5,
+          "llama": 4,
+          "mini": 3,
+          "n": 8,
+          "q_first": 6,
+          "question": 7,
+          "role": 5,
+          "word": 3
+        },
+        "Bro028": {
+          "first": 3,
+          "gemma": 3,
+          "glm": 3,
+          "jev": 3,
+          "llama": 2,
+          "mini": 2,
+          "n": 4,
+          "q_first": 3,
+          "question": 2,
+          "role": 3,
+          "word": 2
+        }
+      },
+      "conflict": {
+        "first": 14,
+        "gemma": 17,
+        "glm": 23,
+        "jev": 20,
+        "llama": 13,
+        "mini": 15,
+        "n": 31,
+        "question": 16,
+        "role": 20,
+        "word": 15
+      },
+      "conflict_by_cluster": {
+        "Bed004": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 2,
+          "question": 1,
+          "role": 1,
+          "word": 1
+        },
+        "Bed008": {
+          "first": 0,
+          "gemma": 0,
+          "glm": 1,
+          "jev": 1,
+          "llama": 0,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bed011": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bmr007": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 0,
+          "n": 1,
+          "question": 1,
+          "role": 1,
+          "word": 0
+        },
+        "Bmr024": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 0,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 0,
+          "word": 1
+        },
+        "Bmr026": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bmr029": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 0,
+          "jev": 0,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bro004": {
+          "first": 0,
+          "gemma": 0,
+          "glm": 2,
+          "jev": 2,
+          "llama": 0,
+          "mini": 0,
+          "n": 2,
+          "question": 2,
+          "role": 2,
+          "word": 0
+        },
+        "Bro005": {
+          "first": 0,
+          "gemma": 0,
+          "glm": 1,
+          "jev": 0,
+          "llama": 0,
+          "mini": 1,
+          "n": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bro008": {
+          "first": 2,
+          "gemma": 2,
+          "glm": 1,
+          "jev": 1,
+          "llama": 2,
+          "mini": 2,
+          "n": 2,
+          "question": 0,
+          "role": 1,
+          "word": 2
+        },
+        "Bro013": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bro016": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 0,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "question": 1,
+          "role": 0,
+          "word": 0
+        },
+        "Bro017": {
+          "first": 4,
+          "gemma": 4,
+          "glm": 3,
+          "jev": 4,
+          "llama": 4,
+          "mini": 4,
+          "n": 6,
+          "question": 1,
+          "role": 4,
+          "word": 5
+        },
+        "Bro018": {
+          "first": 0,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bro019": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bro023": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 2,
+          "jev": 3,
+          "llama": 0,
+          "mini": 0,
+          "n": 4,
+          "question": 4,
+          "role": 3,
+          "word": 0
+        },
+        "Bro026": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 1,
+          "mini": 1,
+          "n": 1,
+          "question": 0,
+          "role": 1,
+          "word": 1
+        },
+        "Bro027": {
+          "first": 1,
+          "gemma": 0,
+          "glm": 2,
+          "jev": 1,
+          "llama": 0,
+          "mini": 0,
+          "n": 2,
+          "question": 2,
+          "role": 1,
+          "word": 0
+        },
+        "Bro028": {
+          "first": 1,
+          "gemma": 1,
+          "glm": 1,
+          "jev": 1,
+          "llama": 0,
+          "mini": 0,
+          "n": 1,
+          "question": 1,
+          "role": 1,
+          "word": 0
+        }
+      },
+      "conflict_ci": {
+        "base_hits": 0,
+        "ci": [
+          30.0,
+          75.0
+        ],
+        "clusters": 19,
+        "estimate": 51.613,
+        "hits": 16,
+        "n": 31
+      },
+      "dyads": {
+        "llama": 94,
+        "n": 147
+      },
+      "neither_has_question": 78,
+      "second_fewer_words_more_questions": {
+        "first": 9,
+        "gemma": 10,
+        "glm": 13,
+        "jev": 11,
+        "llama": 8,
+        "mini": 9,
+        "n": 20,
+        "question": 11,
+        "role": 11,
+        "word": 9
+      },
+      "swap": {
+        "gemma": {
+          "both": 93,
+          "changed": 17,
+          "gained": 14,
+          "lost": 3,
+          "n": 150,
+          "neither": 40,
+          "original": 96,
+          "swapped": 107
+        },
+        "llama": {
+          "both": 91,
+          "changed": 14,
+          "gained": 9,
+          "lost": 5,
+          "n": 150,
+          "neither": 45,
+          "original": 96,
+          "swapped": 100
+        },
+        "mini": {
+          "both": 84,
+          "changed": 22,
+          "gained": 13,
+          "lost": 9,
+          "n": 150,
+          "neither": 44,
+          "original": 93,
+          "swapped": 97
+        }
+      },
+      "tie_rules": {
+        "A": {
+          "on_ties": 46,
+          "paired_first": {
+            "base_hits": 83,
+            "ci": [
+              -7.483,
+              16.305
+            ],
+            "clusters": 45,
+            "estimate": 4.0,
+            "hits": 89,
+            "n": 150
+          },
+          "paired_glm": {
+            "base_hits": 110,
+            "ci": [
+              -25.503,
+              -2.4
+            ],
+            "clusters": 45,
+            "estimate": -14.0,
+            "hits": 89,
+            "n": 150
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              49.375,
+              69.881
+            ],
+            "clusters": 45,
+            "estimate": 59.333,
+            "hits": 89,
+            "n": 150
+          }
+        },
+        "B": {
+          "on_ties": 37,
+          "paired_first": {
+            "base_hits": 83,
+            "ci": [
+              -14.789,
+              11.865
+            ],
+            "clusters": 45,
+            "estimate": -2.0,
+            "hits": 80,
+            "n": 150
+          },
+          "paired_glm": {
+            "base_hits": 110,
+            "ci": [
+              -31.111,
+              -8.441
+            ],
+            "clusters": 45,
+            "estimate": -20.0,
+            "hits": 80,
+            "n": 150
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              45.113,
+              61.85
+            ],
+            "clusters": 45,
+            "estimate": 53.333,
+            "hits": 80,
+            "n": 150
+          }
+        },
+        "first": {
+          "on_ties": 44,
+          "paired_first": {
+            "base_hits": 83,
+            "ci": [
+              -4.895,
+              10.76
+            ],
+            "clusters": 45,
+            "estimate": 2.667,
+            "hits": 87,
+            "n": 150
+          },
+          "paired_glm": {
+            "base_hits": 110,
+            "ci": [
+              -27.434,
+              -3.896
+            ],
+            "clusters": 45,
+            "estimate": -15.333,
+            "hits": 87,
+            "n": 150
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              49.206,
+              66.234
+            ],
+            "clusters": 45,
+            "estimate": 58.0,
+            "hits": 87,
+            "n": 150
+          }
+        },
+        "word": {
+          "on_ties": 58,
+          "paired_first": {
+            "base_hits": 83,
+            "ci": [
+              2.299,
+              22.078
+            ],
+            "clusters": 45,
+            "estimate": 12.0,
+            "hits": 101,
+            "n": 150
+          },
+          "paired_glm": {
+            "base_hits": 110,
+            "ci": [
+              -15.263,
+              2.703
+            ],
+            "clusters": 45,
+            "estimate": -6.0,
+            "hits": 101,
+            "n": 150
+          },
+          "score": {
+            "base_hits": 0,
+            "ci": [
+              59.119,
+              75.288
+            ],
+            "clusters": 45,
+            "estimate": 67.333,
+            "hits": 101,
+            "n": 150
+          }
+        }
+      },
+      "tied": {
+        "first": 44,
+        "gemma": 56,
+        "glm": 57,
+        "jev": 59,
+        "llama": 57,
+        "mini": 51,
+        "n": 83,
+        "question": 46,
+        "role": 60,
+        "word": 58
+      }
+    }
+  },
   "gradual": [
     [
       "Terra",
@@ -605,6 +3050,10 @@
         "rr": 106,
         "variant": 104
       },
+      "direct_to_full": {
+        "gained": 18,
+        "lost": 24
+      },
       "graph": {
         "base_hits": 110,
         "ci": [
@@ -626,6 +3075,34 @@
         "estimate": -6.0,
         "hits": 101,
         "n": 150
+      },
+      "rr_to_full": {
+        "gained": 0,
+        "lost": 2
+      },
+      "word_strata": {
+        "professor_less": {
+          "base_hits": 29,
+          "ci": [
+            -27.028,
+            4.255
+          ],
+          "clusters": 27,
+          "estimate": -12.0,
+          "hits": 23,
+          "n": 50
+        },
+        "professor_more": {
+          "base_hits": 81,
+          "ci": [
+            -7.767,
+            7.143
+          ],
+          "clusters": 38,
+          "estimate": 0.0,
+          "hits": 81,
+          "n": 100
+        }
       }
     },
     "haiku_haiku": {
@@ -640,6 +3117,10 @@
         "reasons": 103,
         "rr": 101,
         "variant": 102
+      },
+      "direct_to_full": {
+        "gained": 8,
+        "lost": 8
       },
       "graph": {
         "base_hits": 102,
@@ -662,6 +3143,34 @@
         "estimate": -3.333,
         "hits": 97,
         "n": 150
+      },
+      "rr_to_full": {
+        "gained": 1,
+        "lost": 0
+      },
+      "word_strata": {
+        "professor_less": {
+          "base_hits": 11,
+          "ci": [
+            -6.818,
+            11.538
+          ],
+          "clusters": 27,
+          "estimate": 2.0,
+          "hits": 12,
+          "n": 50
+        },
+        "professor_more": {
+          "base_hits": 91,
+          "ci": [
+            -6.797,
+            5.406
+          ],
+          "clusters": 38,
+          "estimate": -1.0,
+          "hits": 90,
+          "n": 100
+        }
       }
     },
     "haiku_jev": {
@@ -676,6 +3185,10 @@
         "reasons": 110,
         "rr": 105,
         "variant": 105
+      },
+      "direct_to_full": {
+        "gained": 14,
+        "lost": 11
       },
       "graph": {
         "base_hits": 102,
@@ -698,6 +3211,34 @@
         "estimate": 5.333,
         "hits": 110,
         "n": 150
+      },
+      "rr_to_full": {
+        "gained": 0,
+        "lost": 0
+      },
+      "word_strata": {
+        "professor_less": {
+          "base_hits": 11,
+          "ci": [
+            6.122,
+            34.545
+          ],
+          "clusters": 27,
+          "estimate": 20.0,
+          "hits": 21,
+          "n": 50
+        },
+        "professor_more": {
+          "base_hits": 91,
+          "ci": [
+            -16.0,
+            0.0
+          ],
+          "clusters": 38,
+          "estimate": -7.0,
+          "hits": 84,
+          "n": 100
+        }
       }
     },
     "terra_jev": {
@@ -712,6 +3253,10 @@
         "reasons": 100,
         "rr": 108,
         "variant": 108
+      },
+      "direct_to_full": {
+        "gained": 14,
+        "lost": 15
       },
       "graph": {
         "base_hits": 109,
@@ -734,6 +3279,34 @@
         "estimate": -2.667,
         "hits": 105,
         "n": 150
+      },
+      "rr_to_full": {
+        "gained": 0,
+        "lost": 0
+      },
+      "word_strata": {
+        "professor_less": {
+          "base_hits": 17,
+          "ci": [
+            -2.041,
+            28.577
+          ],
+          "clusters": 27,
+          "estimate": 14.0,
+          "hits": 24,
+          "n": 50
+        },
+        "professor_more": {
+          "base_hits": 92,
+          "ci": [
+            -15.789,
+            -1.053
+          ],
+          "clusters": 38,
+          "estimate": -8.0,
+          "hits": 84,
+          "n": 100
+        }
       }
     }
   },

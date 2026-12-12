@@ -523,6 +523,123 @@ def cross(I, S, si, ss, pi, ps):
     return test
 
 
+def cue_diagnostics(I, S, si, ss, pi, ps):
+    """All tie conventions and paired swap outcomes, including the development split."""
+    from perturb_and_metrics import perturb_snippet
+
+    subsets = [
+        ("Meetings", I, si, pi),
+        ("Court dev", [d for d in S if d["split"] == "dev"], ss, ps),
+        ("Court test", [d for d in S if d["split"] == "test"], ss, ps),
+        ("Court", S, ss, ps),
+    ]
+    results = {}
+    for title, group, sig, pred in subsets:
+        tied = [r for r in group if sig[r["id"]]["q_gap"] == 0]
+        conflict = [r for r in group if sig[r["id"]]["q_gap"] * sig[r["id"]]["word_gap"] < 0]
+        agree = [r for r in group if sig[r["id"]]["q_gap"] * sig[r["id"]]["word_gap"] > 0]
+        position = [r for r in conflict if pred["question"][r["id"]] != pred["first"][r["id"]]]
+
+        def by_rule(rows):
+            return dict(
+                n=len(rows),
+                **{k: hits(rows, pred[k]) for k in ["word", "question", "first", *DIRECT]},
+            )
+
+        def per_cluster(rows):
+            groups = {}
+            for r in rows:
+                groups.setdefault(r["meeting"], []).append(r)
+            return {key: by_rule(ds) for key, ds in groups.items()}
+
+        results[title] = dict(
+            tied=by_rule(tied),
+            neither_has_question=sum(
+                not any("?" in t["text"] for t in d["turns_same_span"] if t["speaker"] in "AB")
+                for d in group
+            ),
+            conflict=by_rule(conflict),
+            agree=by_rule(agree),
+            second_fewer_words_more_questions=by_rule(position),
+            conflict_by_cluster=per_cluster(conflict),
+            conflict_ci=compare(conflict, pred["question"]),
+            tie_rules={},
+            swap={},
+        )
+        for policy in ("A", "B", "word", "first"):
+            col = "q_then_" + policy
+            z = pred.setdefault(col, {})
+            for r in group:
+                i = r["id"]
+                answer = (
+                    pred["question"][i]
+                    if sig[i]["q_gap"]
+                    else (policy if policy in ("A", "B") else sig[i][policy])
+                )
+                z[i] = answer
+                if policy == "first":
+                    other = signals(perturb_snippet(r, "letter_swap"))
+                    swapped = other["question"] if other["q_gap"] else other["first"]
+                    require(answer == swap_ab(swapped), "Non-equivariant first fallback " + i)
+            results[title]["tie_rules"][policy] = dict(
+                score=compare(group, z),
+                paired_glm=compare(group, z, pred["glm"]),
+                paired_first=compare(group, z, pred["first"]),
+                on_ties=hits(tied, z),
+            )
+        results[title]["by_cluster"] = {
+            k: dict(
+                **v, q_first=hits([r for r in group if r["meeting"] == k], pred["q_then_first"])
+            )
+            for k, v in per_cluster(group).items()
+        }
+        for model in NOUS:
+            orig, swapped = pred[model], pred[model + "_swap"]
+            original_correct = hits(group, orig)
+            swapped_correct = hits(group, swapped)
+            both = sum(orig[r["id"]] == swapped[r["id"]] == r["professor"] for r in group)
+            gain, loss = swapped_correct - both, original_correct - both
+            results[title]["swap"][model] = dict(
+                n=len(group),
+                original=original_correct,
+                swapped=swapped_correct,
+                both=both,
+                gained=gain,
+                lost=loss,
+                changed=gain + loss,
+                neither=len(group) - both - gain - loss,
+            )
+    dyads = [r for r in I if len(r["speakers"]) == 2]
+    results["Meetings"]["dyads"] = dict(n=len(dyads), llama=hits(dyads, pi["llama"]))
+    OUT["cue_diagnostics"] = results
+    labels = {"A": "A", "B": "B", "word": "More words", "first": "First speaker"}
+    tab(
+        "TieRows",
+        [
+            [label]
+            + [
+                results[g]["tie_rules"][k]["score"]["hits"]
+                for g in ("Meetings", "Court dev", "Court test")
+            ]
+            for k, label in labels.items()
+        ],
+    )
+    tab(
+        "SwapRows",
+        [
+            [NAMES[k]]
+            + [
+                results["Court test"]["swap"][k][x]
+                for x in ("original", "swapped", "gained", "lost", "both")
+            ]
+            for k in ("mini", "llama", "gemma")
+        ],
+    )
+    macro("FirstTieCI", interval(results["Court test"]["tie_rules"]["first"]["paired_glm"]))
+    macro("ConflictCourtCI", interval(results["Court test"]["conflict_ci"]))
+    macro("ConflictMeetingCI", interval(results["Meetings"]["conflict_ci"]))
+
+
 def perturb(I, S, pi, ps):
     summary = json.loads(read(RES / "nous_eval/summary.json"))
     require(summary["batch_size"] == 15, "Batch setting changed")
@@ -562,6 +679,8 @@ def perturb(I, S, pi, ps):
             for arm in [base] + arms:
                 rec = lookup(rows(RES / "nous_eval/predictions" / model / (arm + ".jsonl")), group)
                 swap = arm.endswith("letter_swap")
+                if swap:
+                    p[k + "_swap"] = {}
                 correct = changes = 0
                 for i, r in rec.items():
                     require(
@@ -577,6 +696,8 @@ def perturb(I, S, pi, ps):
                         (swap_ab(r["gold"]) if swap else r["gold"]) == gold,
                         arm + ": bad label " + i,
                     )
+                    if swap:
+                        p[k + "_swap"][i] = pred
                     changes += pred != p[k][i]
                     correct += pred == gold
                 n += len(rec)
@@ -633,7 +754,29 @@ def aggregate(I, p, verify=None):
             ]
             graph = compare(I, pred["all"], p[w])
             ground = compare(I, pred["grounded"], p[w])
-            all_results[name] = dict(correct=scores, changes=changes, graph=graph, grounded=ground)
+
+            def shift(old, new):
+                return dict(
+                    gained=sum(new[r["id"]] == r["professor"] != old[r["id"]] for r in I),
+                    lost=sum(old[r["id"]] == r["professor"] != new[r["id"]] for r in I),
+                )
+
+            all_results[name] = dict(
+                correct=scores,
+                changes=changes,
+                graph=graph,
+                grounded=ground,
+                word_strata={
+                    label: compare(
+                        [r for r in I if (p["word"][r["id"]] == r["professor"]) == more],
+                        pred["all"],
+                        p[w],
+                    )
+                    for label, more in (("professor_more", True), ("professor_less", False))
+                },
+                direct_to_full=shift(p[w], pred["all"]),
+                rr_to_full=shift(pred["rr"], pred["all"]),
+            )
             table.append(
                 [
                     NAMES[w],
@@ -744,7 +887,20 @@ def compute(solver=False):
     one, old_words = audit(I, pi)
     test = cross(I, S, si, ss, pi, ps)
     perturb(I, S, pi, ps)
+    cue_diagnostics(I, S, si, ss, pi, ps)
     graphs = aggregate(I, pi, solver_check() if solver else None)
+    # Verify both examples quoted in the manuscript.
+    opening = S[0]
+    require(
+        opening["id"] == "scotus-25-170-0006"
+        and opening["professor"] == "A"
+        and [
+            sum(len(t["text"].split()) for t in opening["turns_same_span"] if t["speaker"] == side)
+            for side in "AB"
+        ]
+        == [43, 63],
+        "Opening example changed",
+    )
     OUT["strict_glm"] = {}
     for cond in ["masked", "strict"]:
         raw = lookup(rows(RES / "scotus_direct" / ("glm_" + cond + ".jsonl")))

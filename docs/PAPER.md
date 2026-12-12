@@ -1,6 +1,6 @@
 # Reproducing the working paper
 
-[Named PDF](../report/paper/paper.pdf) · [Anonymous PDF](../report/paper/review.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
+[Eight-page paper](../report/paper/paper.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
 
 This revision starts from commit `f062e64`. The older [course report](../report/report.pdf) and [v1 draft](../report/v1/) remain unchanged for comparison. Their text, submission notes, and numerical summaries are historical. The Zenodo v1.0.0 DOI identifies an earlier snapshot. This branch carries no new archival DOI.
 
@@ -17,7 +17,7 @@ python scripts/run_scotus_and_perturbations.py --score-only
 python -m unittest discover -s tests -q
 ```
 
-The first command after installation reads 204 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. There are 20 tests. A failing check should be investigated before any regeneration.
+The first command after installation reads 204 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. There are 24 tests, including checks on the compiled eight-page PDF, the paired swaps, tie policies and graph results by speaking volume. A failing check should be investigated before any regeneration.
 
 | Output | What it records |
 | --- | --- |
@@ -25,7 +25,7 @@ The first command after installation reads 204 inputs, reruns the analysis and c
 | [court.csv](../results/paper/court.csv) | Case, split, key, signed cue gaps, predictions and both masking conditions. |
 | [estimates.json](../results/paper/estimates.json) | Paired results, intervals, confusion metrics, leave-one-speaker-out counts, subgroup checks, perturbations and graph comparisons. |
 | [inputs.sha256](../results/paper/inputs.sha256) | SHA-256 digests of analysis inputs. Use `shasum -a 256 -c results/paper/inputs.sha256` as a quick integrity check. |
-| [numbers.tex](../report/paper/numbers.tex) | Every main and appendix results table, the cue figure coordinates and audit macros. The worked example and prose are manually typeset. |
+| [numbers.tex](../report/paper/numbers.tex) | All seven results tables, the cue figure coordinates and audit macros. The worked example and prose are manually typeset. |
 
 The original letter in `released_gold` can have a different interpretation on reassigned rows. Restrict comparisons to `letters == kept` in [released_vs_rebuilt.csv](../data/released_vs_rebuilt.csv) and join by string ID. Row 52 has no rebuilt counterpart. The historical field `professor` denotes the higher-role letter in both corpora. In Court that is the Justice.
 
@@ -77,17 +77,42 @@ This compares the two JSONL files and manifest against a reconstruction from the
 
 The offline analysis checks the stored raw and masked data digests even without those PDFs. It rerenders the strict variant from the saved script and checks equality of the GLM prompts. This tests the reconstructed input text. It cannot establish identical server state, model deployments or hidden instructions.
 
-## 3. Rebuild the manuscripts
+## 3. Rebuild the paper
 
-Use Tectonic 0.16.9 from the paper directory with access to its TeX bundle on first use. Both builds share one source. To intentionally refresh generated results after a reviewed change, first run `python scripts/paper_results.py --write` at the root. Inspect the Git diff and run the default check again. The optional `python scripts/paper_graph.py --write` refreshes the source projection only after Step 2.
+Use Tectonic 0.16.9 from the paper directory with access to its TeX bundle on first use. To intentionally refresh generated results after a reviewed change, first run `python scripts/paper_results.py --write` at the root. Inspect the Git diff and run the default check again. The optional `python scripts/paper_graph.py --write` refreshes the source projection only after Step 2.
 
 ```bash
 cd report/paper
 tectonic paper.tex
-tectonic review.tex
 ```
 
-The second wrapper enables review style and omits the authors, acknowledgments and project links. Only the review PDF is anonymized. The project repository, source files and commit history identify authors. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs, not compiled PDFs.
+The single manuscript is eight pages including references. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
+
+## Where to check each finding
+
+All keys below refer to [estimates.json](../results/paper/estimates.json). The analysis is exploratory. The ten cases labeled test have been inspected. The original direct prompts and predictions are unchanged.
+
+| Paper result | Audit path |
+| --- | --- |
+| Figure 1 and Table 1 | `audit`, `original_window` and `paired`. The turn-ending mapping is inferred from the text before checking the answer. The Jev comparison has 42 gains and 15 losses. |
+| Figure 2 | `contrasts` → `conflict` counts **choices** for the person with more question marks. `cue_diagnostics` → `conflict` counts **correct answers**. The distinction matters for both exceptions on Court test. |
+| Table 2 | `scores` includes per-class precision and recall, macro F1, balanced accuracy, MCC, and the dev partition. `word_split` gives direct results for professors who speak more or less. |
+| Table 3 | `cue_diagnostics` → `tie_rules` reports all four fallbacks and paired contrasts. `by_cluster` and `conflict_by_cluster` give the individual docket and meeting counts. |
+| Tables 4 and 5 | `arms` covers all 30 conditions. `cue_diagnostics` → `swap` splits each comparison into correct twice, gained, lost and wrong twice. Each CSV column ending in `_swap` already maps the answer back to the original speaker. |
+| Table 6 | `repeat` separates identical from changed reconstructed inputs. `strict_glm` restricts to literal A or B outputs. |
+| Table 7 | `graphs` includes all four writer and scorer pairs. `word_strata` contains graph and direct accuracy differences by professor speaking volume. `direct_to_full` and `rr_to_full` report gains and losses. |
+
+For question ties the row-level fields `q_then_A`, `q_then_B`, `q_then_word` and `q_then_first` use the indicated fallback. The word fallback chooses A for an additional tie. The analysis renders the swapped version of every input and verifies that the first-speaker fallback selects the same person under either assignment. On Court test, 26 of 31 question ties have B as the key. Selecting the higher-scoring letter after seeing results would exploit that imbalance.
+
+### Additional aggregation results
+
+The `gradual` array records a writer name followed by eight correct counts per writer. The first four use DF-QuAD, the next four use quadratic energy. Within each block the order is flat with prior 0.5, flat with Jev prior, grouped by aspect with prior 0.5, grouped with Jev prior. See [the formulas](../scripts/qbaf.py) and [all 24 runs](../results/qbaf_results.json). The direct Jev prior is the A score divided by the sum of the two professor scores.
+
+### What a matched model comparison would require
+
+The saved Llama-3.3-70B answers cover direct prediction and edits. There is no corresponding Llama graph run in this revision. Restricting to 147 meeting dyads does not establish that two reconstructions contain the same inputs. Compare ordered transcript hashes and ID-level labels before comparing scores.
+
+For a future experiment, record the full checkpoint list, data hashes, text rendering, exact prompts, decoding settings, rules, seed, repeat count, budget and failure policy before looking at scores. Use each checkpoint for both direct and graph conditions on the same IDs. Hold the scoring protocol constant within a comparison or label changes explicitly. Preserve errors and retries and publish a row for every planned condition, including incomplete runs. Report direct and graph scores, paired gains and losses, uncertainty by meeting, and the difference between graph gains for different checkpoints. A size effect cannot be inferred from one positive result and one inconclusive result.
 
 ## Recorded model runs
 

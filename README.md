@@ -4,9 +4,9 @@
 
 Muttaqi Ahmad Alladin, Krish Patel and Jiwon Kim · Purdue University · Equal contribution
 
-[Working paper](report/paper/paper.pdf) · [Anonymous PDF](report/paper/review.pdf) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
+[Eight-page paper](report/paper/paper.pdf) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
 
-This branch is a working draft for coauthor review. It revisits [Wu et al. (NAACL 2025)](https://github.com/kandicew/social-reasoning) and examines when simple cues recover a speaker's institutional role. The gold answer is the professor or the Justice. It need not be the person steering the exchange.
+This branch is a working draft for coauthor review. It revisits [Wu et al. (NAACL 2025)](https://aclanthology.org/2025.naacl-short.72/) and examines when simple cues recover a speaker's institutional role. The gold answer is the professor or the Justice. It need not be the person steering the exchange.
 
 | Comparison | Result |
 | --- | --- |
@@ -14,8 +14,12 @@ This branch is a working draft for coauthor review. It revisits [Wu et al. (NAAC
 | Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution moves Jev from 63 to 90 correct and word count from 59 to 83. |
 | Word count and question marks favor different speakers | The person with more question marks holds the higher role in 16/31 meetings and 119/121 Court test excerpts. |
 | Ten Court test cases | Question marks get 229/263, first speaker 214/263 and GLM 205/263. |
+| When question counts tie | On Court test, choosing A yields 229/263 overall, B yields 250, more words yields 244 and the first speaker yields 247. The latter rule gets only 87/150 in meetings. These are exploratory comparisons. |
+| Swapping A and B | Llama-3.3-70B gets 130/263 on Court test under both assignments. The two runs have 54 gains and 54 losses. Only 76 excerpts are correct twice. |
 | Repeated Court inputs | GLM switches on 53/188 inputs with identical reconstructed text. Differences between runs cannot all be assigned to masking. |
 | Four argument pipelines on 150 rebuilt meeting excerpts | Adding relation factors changes 3 of 600 paired decisions. The pipelines reuse the same excerpts. |
+
+The saved Llama results cover direct prompts and edits. Claims about Llama graph gains or model size require matched experiments. [The guide](docs/PAPER.md#what-a-matched-model-comparison-would-require) describes the missing comparison.
 
 ## Verify the revision
 
