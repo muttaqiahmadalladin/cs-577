@@ -17,7 +17,7 @@ python scripts/run_scotus_and_perturbations.py --score-only
 python -m unittest discover -s tests -q
 ```
 
-The first command after installation reads 205 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. The 32 tests include checks on the compiled PDF, paired swaps, tie policies, graph ablations, speaker attribution and the separate follow-up scorer. A failing check should be investigated before any regeneration.
+The first command after installation reads 209 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. The 35 tests include checks on the compiled PDF, paired swaps, tie policies, graph ablations, speaker attribution and the separate follow-up scorer. A failing check should be investigated before any regeneration.
 
 | Output | What it records |
 | --- | --- |
@@ -60,6 +60,7 @@ python scripts/build_dataset.py
 python scripts/convert_released_cache.py
 python scripts/paper_graph.py
 python scripts/icsi_transfer.py
+python scripts/independent_icsi.py
 python scripts/paper_results.py --solver
 python scripts/analyze.py --check
 ```
@@ -68,7 +69,11 @@ The [source list](../scripts/get_sources.py) pins the original study to `fed11b6
 
 The solver check compares the enumerator against PuLP/CBC separately for 151 original decisions and 150 rebuilt excerpts × 4 pipelines × 4 combinations of rebuttals and relations. All 2,551 must agree. The solver check excludes the extra penalty scales and reassignment tests. The published AD3 method uses a relaxation, so the binary comparison verifies our implementation only. The repeated-edge variant is a sensitivity analysis. The final command checks 60 legacy results. [Meeting data notes](DATA.md) describe the original corpus, transformations and attribution.
 
+The second [ICSI source check](../scripts/independent_icsi.py) reads XML with ElementTree and locates each excerpt via its rarest line. It compares speaker assignments and locations only after the independent search. The [151-row log](../data/icsi_xml_check.jsonl) records every row, including the dropped monologue. Use `--write` only to regenerate it intentionally. This checks software agreement, without another human annotator.
+
 ### Court
+
+The first 13 cases and the later eight are distinct samples. Follow [the later-session instructions](COURT_FOLLOWUP.md) for the 241 additional excerpts and the optional PDF-parser comparison. The command below covers only the first 13.
 
 ```bash
 python scripts/build_scotus_dataset.py --download --check
@@ -87,7 +92,7 @@ cd report/paper
 tectonic paper.tex
 ```
 
-The manuscript has eight pages of content, a references page, and five pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. Remove names, identifying links and acknowledgments and use ACL review mode before double-blind submission. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
+The manuscript has eight pages of content, a references page, and six pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. Remove names, identifying links and acknowledgments and use ACL review mode before double-blind submission. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
 
 ## Where to check each finding
 
@@ -107,9 +112,11 @@ All keys below refer to [estimates.json](../results/paper/estimates.json). The a
 | Tables 17–20 | `ablations` contains the factorial comparison, penalty scales, all per-ID certificates and exact extrema for reassigned rebuttal weights. The three decisions at scale 1 are tested by ID and margin. |
 | Table 21 | `gradual` gives all 24 alternate updates in column order. |
 
+The [later-session cue counts](../data/court_followup/cues.jsonl) reproduce Table 22 under `followup`. The offline script recomputes results from individual turns and verifies every answer and score against the locked text scorer. The raw extraction comparison, role audit and details of the second alignment are in Appendix F. The key `xml_check` records aggregate agreement with the separate XML implementation.
+
 ### New sensitivity analyses
 
-[The plan](SENSITIVITY.md) records which checks followed inspection of the main results. Commit `bcfb0d9` recorded the initial analyses. Commit `6a4e8ca` added the score reassignment analysis after the scale sweep. Both are exploratory. The [implementation](../scripts/paper_checks.py) evaluates every condition. The separate [later Court session](NEXT_EXPERIMENTS.md) does not contribute to the manuscript.
+[The plan](SENSITIVITY.md) records which checks followed inspection of the main results. Commit `bcfb0d9` recorded the initial analyses. Commit `6a4e8ca` added the score reassignment analysis after the scale sweep. Both are exploratory. The [implementation](../scripts/paper_checks.py) evaluates every condition. The [later Court session](COURT_FOLLOWUP.md) uses a policy chosen after inspection of the earlier sample. The protocol and cases were recorded before computing the later scores.
 
 For each pipeline, `_reasons`, `_reasons_rel`, `_rr` and the bare pipeline name in the [meeting file](../results/paper/meetings.csv) encode the four binary graph cells. The `_scale2` through `_scale20` columns change only contradiction weights. The zero and unit baselines are `_rr` and the bare name. Under `ablations` → pipeline → `details` → ID, `cost` is the old winning solution's penalty, `gap` is always absolute, and `matching` stores signed A-minus-B extrema. All ties use a tolerance of 1e-9. A tie in the main binary cells would require review. Only the fivefold sweep encounters a tie. The guaranteed stability count at the original scale is 588 of 600. All 600 include the same 150 excerpts four times.
 

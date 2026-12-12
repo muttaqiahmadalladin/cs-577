@@ -34,6 +34,10 @@ Run `python scripts/paper_results.py` for the [bounds and individual counts](../
 
 The [extra ICSI windows](../data/icsi_transfer.csv) use buffer sizes of 0, 15 and 60 nonempty corpus segments around every original span. The [source script](../scripts/icsi_transfer.py) greedily scans eligible six-turn exchanges at each buffer independently. Differences are professor minus other participant. Within each buffer accepted windows never overlap. The 60-segment sample is the main sensitivity check. It has 1,166 windows in 61 meetings with just five professors. Of these, 220 windows come from 16 meetings outside the released set.
 
+### Independent reconstruction
+
+A second search using an XML tree and a rare-line index finds all 151 locations uniquely. The two methods agree on all 1,881 distinct segment assignments and recover 326 mixed displayed turns. Run `python scripts/independent_icsi.py` after downloading the source archives to verify [the record of all comparisons](../data/icsi_xml_check.jsonl). The search uses neither the answer key nor the previous alignment. This check depends on the same corpus annotations.
+
 ### Per-snippet differences
 
 `data/released_vs_rebuilt.csv` (written by `scripts/data_differences.py`, and printed as the report's appendix) has one row per released snippet:

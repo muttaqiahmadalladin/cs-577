@@ -1,0 +1,2537 @@
+{
+  "by_docket": {
+    "25-1017": {
+      "conflicts": 18,
+      "first": 33,
+      "gained": 4,
+      "lost": 1,
+      "n": 38,
+      "q_on_conflicts": 18,
+      "q_then_first": 36,
+      "q_ties": 7,
+      "words": 16
+    },
+    "25-183": {
+      "conflicts": 12,
+      "first": 22,
+      "gained": 5,
+      "lost": 0,
+      "n": 27,
+      "q_on_conflicts": 12,
+      "q_then_first": 27,
+      "q_ties": 6,
+      "words": 12
+    },
+    "25-238": {
+      "conflicts": 20,
+      "first": 30,
+      "gained": 6,
+      "lost": 0,
+      "n": 37,
+      "q_on_conflicts": 20,
+      "q_then_first": 36,
+      "q_ties": 3,
+      "words": 15
+    },
+    "25-246": {
+      "conflicts": 15,
+      "first": 29,
+      "gained": 4,
+      "lost": 0,
+      "n": 36,
+      "q_on_conflicts": 15,
+      "q_then_first": 33,
+      "q_ties": 5,
+      "words": 17
+    },
+    "25-840": {
+      "conflicts": 15,
+      "first": 28,
+      "gained": 6,
+      "lost": 1,
+      "n": 35,
+      "q_on_conflicts": 14,
+      "q_then_first": 33,
+      "q_ties": 5,
+      "words": 19
+    },
+    "25-842": {
+      "conflicts": 9,
+      "first": 13,
+      "gained": 2,
+      "lost": 0,
+      "n": 17,
+      "q_on_conflicts": 9,
+      "q_then_first": 15,
+      "q_ties": 3,
+      "words": 5
+    },
+    "25-965": {
+      "conflicts": 12,
+      "first": 21,
+      "gained": 3,
+      "lost": 1,
+      "n": 25,
+      "q_on_conflicts": 12,
+      "q_then_first": 23,
+      "q_ties": 4,
+      "words": 9
+    },
+    "26-426": {
+      "conflicts": 10,
+      "first": 24,
+      "gained": 1,
+      "lost": 0,
+      "n": 26,
+      "q_on_conflicts": 10,
+      "q_then_first": 25,
+      "q_ties": 3,
+      "words": 14
+    }
+  },
+  "by_id": {
+    "scotus-25-1017-0007": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -18
+    },
+    "scotus-25-1017-0035": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 5,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 85
+    },
+    "scotus-25-1017-0046": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 36
+    },
+    "scotus-25-1017-0052": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 106
+    },
+    "scotus-25-1017-0067": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 25
+    },
+    "scotus-25-1017-0130": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 82
+    },
+    "scotus-25-1017-0136": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 168
+    },
+    "scotus-25-1017-0160": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 66
+    },
+    "scotus-25-1017-0180": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 9
+    },
+    "scotus-25-1017-0238": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -85
+    },
+    "scotus-25-1017-0249": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -59
+    },
+    "scotus-25-1017-0254": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -6
+    },
+    "scotus-25-1017-0260": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -43
+    },
+    "scotus-25-1017-0284": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -130
+    },
+    "scotus-25-1017-0288": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 58
+    },
+    "scotus-25-1017-0294": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -52
+    },
+    "scotus-25-1017-0298": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -32
+    },
+    "scotus-25-1017-0306": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 37
+    },
+    "scotus-25-1017-0324": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -16
+    },
+    "scotus-25-1017-0358": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -54
+    },
+    "scotus-25-1017-0392": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -46
+    },
+    "scotus-25-1017-0398": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -57
+    },
+    "scotus-25-1017-0419": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 34
+    },
+    "scotus-25-1017-0424": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 8
+    },
+    "scotus-25-1017-0455": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -98
+    },
+    "scotus-25-1017-0465": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 117
+    },
+    "scotus-25-1017-0475": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -13
+    },
+    "scotus-25-1017-0491": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 0
+    },
+    "scotus-25-1017-0498": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "A",
+      "word_gap": 167
+    },
+    "scotus-25-1017-0510": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -45
+    },
+    "scotus-25-1017-0525": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 214
+    },
+    "scotus-25-1017-0529": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -69
+    },
+    "scotus-25-1017-0538": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -20
+    },
+    "scotus-25-1017-0542": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 36
+    },
+    "scotus-25-1017-0546": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -23
+    },
+    "scotus-25-1017-0561": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 34
+    },
+    "scotus-25-1017-0576": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 94
+    },
+    "scotus-25-1017-0586": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -37
+    },
+    "scotus-25-183-0002": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "A",
+      "word_gap": 89
+    },
+    "scotus-25-183-0008": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -207
+    },
+    "scotus-25-183-0013": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -114
+    },
+    "scotus-25-183-0019": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 147
+    },
+    "scotus-25-183-0027": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -100
+    },
+    "scotus-25-183-0036": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 109
+    },
+    "scotus-25-183-0050": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -86
+    },
+    "scotus-25-183-0057": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 12
+    },
+    "scotus-25-183-0080": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 8
+    },
+    "scotus-25-183-0085": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 11
+    },
+    "scotus-25-183-0111": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 34
+    },
+    "scotus-25-183-0124": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 256
+    },
+    "scotus-25-183-0133": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 65
+    },
+    "scotus-25-183-0147": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 18
+    },
+    "scotus-25-183-0158": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -16
+    },
+    "scotus-25-183-0170": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 359
+    },
+    "scotus-25-183-0175": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 49
+    },
+    "scotus-25-183-0184": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -3
+    },
+    "scotus-25-183-0200": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 122
+    },
+    "scotus-25-183-0211": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 101
+    },
+    "scotus-25-183-0224": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 18
+    },
+    "scotus-25-183-0234": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 5,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -45
+    },
+    "scotus-25-183-0241": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 72
+    },
+    "scotus-25-183-0266": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "A",
+      "word_gap": 259
+    },
+    "scotus-25-183-0274": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 24
+    },
+    "scotus-25-183-0284": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -127
+    },
+    "scotus-25-183-0288": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 7
+    },
+    "scotus-25-238-0002": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -162
+    },
+    "scotus-25-238-0008": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -18
+    },
+    "scotus-25-238-0022": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -53
+    },
+    "scotus-25-238-0049": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -8
+    },
+    "scotus-25-238-0063": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -6
+    },
+    "scotus-25-238-0068": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 6,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 172
+    },
+    "scotus-25-238-0084": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -21
+    },
+    "scotus-25-238-0101": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 20
+    },
+    "scotus-25-238-0118": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 16
+    },
+    "scotus-25-238-0155": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -53
+    },
+    "scotus-25-238-0201": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -171
+    },
+    "scotus-25-238-0217": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 154
+    },
+    "scotus-25-238-0233": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -77
+    },
+    "scotus-25-238-0266": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -84
+    },
+    "scotus-25-238-0305": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -35
+    },
+    "scotus-25-238-0327": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -76
+    },
+    "scotus-25-238-0337": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -98
+    },
+    "scotus-25-238-0342": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -329
+    },
+    "scotus-25-238-0354": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -57
+    },
+    "scotus-25-238-0378": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -199
+    },
+    "scotus-25-238-0401": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -195
+    },
+    "scotus-25-238-0421": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -58
+    },
+    "scotus-25-238-0443": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -247
+    },
+    "scotus-25-238-0456": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 12
+    },
+    "scotus-25-238-0474": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 548
+    },
+    "scotus-25-238-0479": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -61
+    },
+    "scotus-25-238-0503": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 14
+    },
+    "scotus-25-238-0534": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -203
+    },
+    "scotus-25-238-0543": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 114
+    },
+    "scotus-25-238-0563": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 27
+    },
+    "scotus-25-238-0589": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -81
+    },
+    "scotus-25-238-0593": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 244
+    },
+    "scotus-25-238-0600": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 16
+    },
+    "scotus-25-238-0605": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 53
+    },
+    "scotus-25-238-0617": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -178
+    },
+    "scotus-25-238-0626": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -218
+    },
+    "scotus-25-238-0646": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 233
+    },
+    "scotus-25-246-0002": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 257
+    },
+    "scotus-25-246-0006": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -83
+    },
+    "scotus-25-246-0016": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -51
+    },
+    "scotus-25-246-0023": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -90
+    },
+    "scotus-25-246-0028": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 200
+    },
+    "scotus-25-246-0048": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 227
+    },
+    "scotus-25-246-0054": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -138
+    },
+    "scotus-25-246-0079": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 24
+    },
+    "scotus-25-246-0092": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 175
+    },
+    "scotus-25-246-0099": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -46
+    },
+    "scotus-25-246-0128": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -162
+    },
+    "scotus-25-246-0151": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 120
+    },
+    "scotus-25-246-0173": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -38
+    },
+    "scotus-25-246-0185": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -156
+    },
+    "scotus-25-246-0207": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -5,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -43
+    },
+    "scotus-25-246-0221": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -282
+    },
+    "scotus-25-246-0255": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -124
+    },
+    "scotus-25-246-0283": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -4
+    },
+    "scotus-25-246-0302": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -63
+    },
+    "scotus-25-246-0330": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 5,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 15
+    },
+    "scotus-25-246-0336": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -196
+    },
+    "scotus-25-246-0359": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -135
+    },
+    "scotus-25-246-0374": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -36
+    },
+    "scotus-25-246-0381": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 34
+    },
+    "scotus-25-246-0388": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 219
+    },
+    "scotus-25-246-0395": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 32
+    },
+    "scotus-25-246-0415": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 38
+    },
+    "scotus-25-246-0423": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 242
+    },
+    "scotus-25-246-0430": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 88
+    },
+    "scotus-25-246-0440": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -10
+    },
+    "scotus-25-246-0450": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 28
+    },
+    "scotus-25-246-0462": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -18
+    },
+    "scotus-25-246-0470": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 38
+    },
+    "scotus-25-246-0477": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 71
+    },
+    "scotus-25-246-0483": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 48
+    },
+    "scotus-25-246-0491": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 45
+    },
+    "scotus-25-840-0008": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 40
+    },
+    "scotus-25-840-0017": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 60
+    },
+    "scotus-25-840-0024": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -32
+    },
+    "scotus-25-840-0091": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -31
+    },
+    "scotus-25-840-0122": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 48
+    },
+    "scotus-25-840-0135": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 58
+    },
+    "scotus-25-840-0165": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 98
+    },
+    "scotus-25-840-0185": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 188
+    },
+    "scotus-25-840-0225": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -110
+    },
+    "scotus-25-840-0270": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 48
+    },
+    "scotus-25-840-0277": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 78
+    },
+    "scotus-25-840-0285": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 5
+    },
+    "scotus-25-840-0296": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -59
+    },
+    "scotus-25-840-0302": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -144
+    },
+    "scotus-25-840-0310": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -65
+    },
+    "scotus-25-840-0323": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -37
+    },
+    "scotus-25-840-0338": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -34
+    },
+    "scotus-25-840-0344": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 57
+    },
+    "scotus-25-840-0363": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -118
+    },
+    "scotus-25-840-0380": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -28
+    },
+    "scotus-25-840-0409": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 108
+    },
+    "scotus-25-840-0438": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -28
+    },
+    "scotus-25-840-0496": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 168
+    },
+    "scotus-25-840-0513": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 190
+    },
+    "scotus-25-840-0517": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 49
+    },
+    "scotus-25-840-0529": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -124
+    },
+    "scotus-25-840-0551": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -73
+    },
+    "scotus-25-840-0561": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -80
+    },
+    "scotus-25-840-0571": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -211
+    },
+    "scotus-25-840-0576": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -2
+    },
+    "scotus-25-840-0602": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 26
+    },
+    "scotus-25-840-0625": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 18
+    },
+    "scotus-25-840-0690": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 50
+    },
+    "scotus-25-840-0720": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -86
+    },
+    "scotus-25-840-0729": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -147
+    },
+    "scotus-25-842-0004": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -6
+    },
+    "scotus-25-842-0016": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 50
+    },
+    "scotus-25-842-0026": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -10
+    },
+    "scotus-25-842-0044": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -228
+    },
+    "scotus-25-842-0052": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -1
+    },
+    "scotus-25-842-0059": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -43
+    },
+    "scotus-25-842-0074": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -69
+    },
+    "scotus-25-842-0088": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 175
+    },
+    "scotus-25-842-0096": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -48
+    },
+    "scotus-25-842-0113": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -324
+    },
+    "scotus-25-842-0120": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 21
+    },
+    "scotus-25-842-0133": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -59
+    },
+    "scotus-25-842-0172": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 29
+    },
+    "scotus-25-842-0181": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -44
+    },
+    "scotus-25-842-0186": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "A",
+      "word_gap": 465
+    },
+    "scotus-25-842-0190": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 15
+    },
+    "scotus-25-842-0210": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -160
+    },
+    "scotus-25-965-0002": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 106
+    },
+    "scotus-25-965-0008": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -42
+    },
+    "scotus-25-965-0026": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 106
+    },
+    "scotus-25-965-0039": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -39
+    },
+    "scotus-25-965-0051": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 21
+    },
+    "scotus-25-965-0059": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -124
+    },
+    "scotus-25-965-0066": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 58
+    },
+    "scotus-25-965-0083": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 14
+    },
+    "scotus-25-965-0098": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -18
+    },
+    "scotus-25-965-0112": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 5
+    },
+    "scotus-25-965-0122": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -85
+    },
+    "scotus-25-965-0137": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 190
+    },
+    "scotus-25-965-0146": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -92
+    },
+    "scotus-25-965-0162": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -295
+    },
+    "scotus-25-965-0168": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -50
+    },
+    "scotus-25-965-0182": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 100
+    },
+    "scotus-25-965-0188": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 2
+    },
+    "scotus-25-965-0192": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -158
+    },
+    "scotus-25-965-0196": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -20
+    },
+    "scotus-25-965-0210": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -3
+    },
+    "scotus-25-965-0217": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 34
+    },
+    "scotus-25-965-0228": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 17
+    },
+    "scotus-25-965-0253": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -19
+    },
+    "scotus-25-965-0267": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -392
+    },
+    "scotus-25-965-0283": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 1,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 27
+    },
+    "scotus-26-426-0005": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -317
+    },
+    "scotus-26-426-0013": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 18
+    },
+    "scotus-26-426-0019": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 6,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 42
+    },
+    "scotus-26-426-0037": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 40
+    },
+    "scotus-26-426-0055": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 117
+    },
+    "scotus-26-426-0068": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 52
+    },
+    "scotus-26-426-0072": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 2,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -106
+    },
+    "scotus-26-426-0083": {
+      "always": "A",
+      "first": "B",
+      "gold": "A",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -120
+    },
+    "scotus-26-426-0089": {
+      "always": "A",
+      "first": "A",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 72
+    },
+    "scotus-26-426-0102": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 5,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 251
+    },
+    "scotus-26-426-0114": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 45
+    },
+    "scotus-26-426-0135": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -61
+    },
+    "scotus-26-426-0149": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 127
+    },
+    "scotus-26-426-0167": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -2,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -86
+    },
+    "scotus-26-426-0204": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 35
+    },
+    "scotus-26-426-0216": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -64
+    },
+    "scotus-26-426-0267": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 25
+    },
+    "scotus-26-426-0283": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -1,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -39
+    },
+    "scotus-26-426-0291": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "B",
+      "word_gap": -41
+    },
+    "scotus-26-426-0315": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": 0,
+      "q_then_first": "B",
+      "question": "A",
+      "word": "A",
+      "word_gap": 65
+    },
+    "scotus-26-426-0319": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "B",
+      "word_gap": -64
+    },
+    "scotus-26-426-0343": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 83
+    },
+    "scotus-26-426-0361": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -4,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "A",
+      "word_gap": 1
+    },
+    "scotus-26-426-0396": {
+      "always": "A",
+      "first": "B",
+      "gold": "B",
+      "q_gap": -3,
+      "q_then_first": "B",
+      "question": "B",
+      "word": "B",
+      "word_gap": -75
+    },
+    "scotus-26-426-0413": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 3,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 144
+    },
+    "scotus-26-426-0427": {
+      "always": "A",
+      "first": "A",
+      "gold": "A",
+      "q_gap": 4,
+      "q_then_first": "A",
+      "question": "A",
+      "word": "A",
+      "word_gap": 93
+    }
+  },
+  "policy": {
+    "base_hits": 0,
+    "ci": [
+      92.537,
+      96.581
+    ],
+    "clusters": 8,
+    "estimate": 94.606,
+    "hits": 228,
+    "n": 241
+  },
+  "primary": {
+    "base_hits": 200,
+    "ci": [
+      8.475,
+      14.672
+    ],
+    "clusters": 8,
+    "estimate": 11.618,
+    "hits": 228,
+    "n": 241
+  },
+  "totals": {
+    "conflicts": 111,
+    "first": 200,
+    "gained": 31,
+    "lost": 3,
+    "n": 241,
+    "q_on_conflicts": 110,
+    "q_then_first": 228,
+    "q_ties": 36,
+    "words": 107
+  }
+}

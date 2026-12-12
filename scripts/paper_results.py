@@ -868,6 +868,156 @@ def aggregate(I, p, verify=None):
     return allpred
 
 
+def followup():
+    """Recompute from per-turn counts independently of the locked text scorer."""
+    base = DATA / "court_followup"
+    docs = rows(base / "cues.jsonl")
+    prior = json.loads(read(base / "locked_scores.json"))
+    manifest = json.loads(read(base / "manifest.json"))
+    lookup(docs, prior["by_id"])
+    dockets = manifest["session"]["files"]
+    require(
+        len(dockets) == 8 and set(dockets).isdisjoint(manifest["earlier"]["files"]),
+        "session overlap",
+    )
+    require({d["meeting"] for d in docs} == set(dockets), "incomplete session")
+    require(not any(manifest["session"]["leaks"]["same_span"].values()), "mask check")
+    first, policy, words, q, conflict = {}, {}, {}, {}, {}
+    last = {}
+    for r in docs:
+        i, case, y = r["id"], r["meeting"], r["professor"]
+        a, b = r["turn_index"]
+        require(
+            last.get(case, 0) <= a and b - a == len(r["turns"]) and 4 <= b - a <= 6, i + " extent"
+        )
+        require(i == f"scotus-{case}-{a:04d}" and y in "AB", i + " identity")
+        last[case] = b
+        speakers = Counter(c for c, _, _ in r["turns"])
+        require(set(speakers) == set("AB") and min(speakers.values()) >= 2, "dyad")
+        wgap, qgap = [sum(t[k] * (1 if t[0] == "A" else -1) for t in r["turns"]) for k in (1, 2)]
+        first[i] = r["turns"][0][0]
+        policy[i] = first[i] if not qgap else ("A" if qgap > 0 else "B")
+        words[i] = "A" if wgap >= 0 else "B"
+        q[i] = qgap
+        conflict[i] = wgap * qgap < 0
+        require(
+            prior["by_id"][i]
+            == dict(
+                first=first[i],
+                gold=y,
+                q_gap=qgap,
+                word_gap=wgap,
+                question="A" if qgap >= 0 else "B",
+                word=words[i],
+                q_then_first=policy[i],
+                always="A",
+            ),
+            "text/cue disagreement at " + i,
+        )
+
+    def describe(group):
+        win = [x for x in group if conflict[x["id"]]]
+        return dict(
+            n=len(group),
+            first=hits(group, first),
+            words=hits(group, words),
+            q_then_first=hits(group, policy),
+            q_ties=sum(q[r["id"]] == 0 for r in group),
+            conflicts=len(win),
+            q_on_conflicts=hits(win, policy),
+            gained=sum(policy[x["id"]] == x["professor"] != first[x["id"]] for x in group),
+            lost=sum(first[x["id"]] == x["professor"] != policy[x["id"]] for x in group),
+        )
+
+    out = dict(
+        primary=compare(docs, policy, first),
+        policy=compare(docs, policy),
+        totals=describe(docs),
+        by_docket={d: describe([x for x in docs if x["meeting"] == d]) for d in dockets},
+    )
+    require(all(prior[k] == v for k, v in out.items()), "locked summary")
+    require(manifest["raw_primary"] == out["primary"], "raw/standard comparison")
+    out["leave_one_out"] = {
+        d: compare([r for r in docs if r["meeting"] != d], policy, first) for d in dockets
+    }
+    out["untied"] = describe([r for r in docs if q[r["id"]]])
+    out["ties"] = describe([r for r in docs if not q[r["id"]]])
+    out["calibration"] = manifest["calibration"]
+    # Exploratory diagnostics added after the time-separated primary comparison.
+    eligible = [r for r in docs if conflict[r["id"]] and first[r["id"]] != policy[r["id"]]]
+    out["second_and_shorter"] = describe(eligible)
+
+    def count_window(r):
+        turns = r["turns_same_span"]
+
+        def diff(key):
+            return sum(t[key] * (1 if t["speaker"] == "A" else -1) for t in turns)
+
+        return dict(
+            q_gap=diff("q"),
+            word_gap=diff("w"),
+            first=turns[0]["speaker"],
+            question="A" if diff("q") >= 0 else "B",
+        )
+
+    numeric = [
+        dict(r, turns_same_span=[dict(speaker=c, w=w, q=k) for c, w, k in r["turns"]])
+        for r in docs
+    ]
+    out["positions"] = checks.positions(numeric, count_window)
+    OUT["followup"] = out
+    tab(
+        "LaterRows",
+        [
+            [
+                k,
+                d["n"],
+                d["first"],
+                d["words"],
+                d["q_then_first"],
+                d["gained"],
+                d["lost"],
+                d["q_ties"],
+                f"{d['q_on_conflicts']}/{d['conflicts']}",
+            ]
+            for k, d in [
+                *sorted(out["by_docket"].items(), key=lambda x: (dockets[x[0]]["date"], x[0])),
+                ("Total", out["totals"]),
+            ]
+        ],
+    )
+    macro("LaterCI", interval(out["primary"]))
+    macro("LaterAccuracy", pct(out["policy"]["hits"], len(docs)))
+
+    independent = lookup(rows(DATA / "icsi_xml_check.jsonl"), OUT["attribution"]["details"])
+    total = 0
+    for i, x in independent.items():
+        r = OUT["attribution"]["details"][i]
+        require(
+            not x["discrepancies"]
+            and x["displayed"] == 6
+            and x["words"] == r["words"]
+            and x["mixed"] == r["mixed"]
+            and x["best"] == r.get("best"),
+            "XML audit " + i,
+        )
+        total += x["lines"]
+    OUT["xml_check"] = dict(
+        excerpts=len(independent),
+        segment_occurrences=total,
+        unique_segments=len(
+            {
+                (r["meeting"], j)
+                for r in independent.values()
+                for j in range(r["start"], r["start"] + r["lines"])
+            }
+        ),
+        mixed=sum(x["mixed"] for x in independent.values()),
+        discrepancies=0,
+    )
+    macro("VerifiedLines", f"{total:,}")
+
+
 def check_samples(I, test):
     attr = OUT["attribution"] = checks.attribution(rows(DATA / "icsi_audit_inputs.jsonl"))
     macro("MixedExcerpts", attr["all"]["any_mixed"])
@@ -995,6 +1145,7 @@ def compute(solver=False):
     cue_diagnostics(I, S, si, ss, pi, ps)
     graphs = aggregate(I, pi, solver_check() if solver else None)
     check_samples(I, test)
+    followup()
     # Verify both examples quoted in the manuscript.
     opening = S[0]
     require(
@@ -1065,5 +1216,5 @@ if __name__ == "__main__":
     print(
         "Paper results verified. Inputs:",
         len(INPUTS),
-        "files. 151 released, 150 rebuilt, 333 Court, 30 batch conditions.",
+        "files. 151 released, 150 rebuilt, 333 historical and 241 later Court, 30 batch conditions.",
     )

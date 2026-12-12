@@ -1,0 +1,173 @@
+{
+  "calibration": {
+    "matched": 333,
+    "spacing_differences": 112,
+    "word_gap_differences": 107
+  },
+  "design_commit": "7c8173e",
+  "earlier": {
+    "files": {
+      "25-1003": {
+        "date": "2026-11-04",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-1003_c9dh.pdf"
+      },
+      "25-159": {
+        "date": "2026-11-09",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-159_5hdk.pdf"
+      },
+      "25-170": {
+        "date": "2026-10-05",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-170_8m58.pdf"
+      },
+      "25-352": {
+        "date": "2026-11-02",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-352_i32j.pdf"
+      },
+      "25-417": {
+        "date": "2026-11-09",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-417_b81g.pdf"
+      },
+      "25-459": {
+        "date": "2026-10-14",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-459_i425.pdf"
+      },
+      "25-498": {
+        "date": "2026-10-06",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-498_febh.pdf"
+      },
+      "25-5343": {
+        "date": "2026-10-13",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-5343_4g15.pdf"
+      },
+      "25-579": {
+        "date": "2026-10-07",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-579_e29g.pdf"
+      },
+      "25-581": {
+        "date": "2026-11-03",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-581_6j36.pdf"
+      },
+      "25-5930": {
+        "date": "2026-11-02",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-5930_bqmd.pdf"
+      },
+      "25-735": {
+        "date": "2026-10-05",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-735_ca7d.pdf"
+      },
+      "25-966": {
+        "date": "2026-11-10",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-966_c07d.pdf"
+      }
+    },
+    "leaks": {
+      "all_windows": {
+        "court_opening": 0,
+        "current_justice_title": 0,
+        "participant_surnames": 0,
+        "vocative_chief": 0,
+        "vocative_counsel": 0,
+        "your_honor": 0
+      },
+      "same_span": {
+        "court_opening": 0,
+        "current_justice_title": 0,
+        "participant_surnames": 0,
+        "vocative_chief": 0,
+        "vocative_counsel": 0,
+        "your_honor": 0
+      }
+    },
+    "lines_sha256": {
+      "25-1003_c9dh.pdf": "9910dc0a0958f5bb4eb7e0eb4786d93ca961ec5d99ee0a45e38d292c93170813",
+      "25-159_5hdk.pdf": "9569a41f6ef3151935934a42b3b4f3406da51a095ee5add395951e3757c8aca3",
+      "25-170_8m58.pdf": "26c8c3091a7e75db349a790429fdfc83db8639bd854ef8f3c81b33aaf33f44fb",
+      "25-352_i32j.pdf": "98dff502313a2446cf79624290ca6dd8cf5d746a9fc4e2a349d64716e2ac2a06",
+      "25-417_b81g.pdf": "2e3bc17d09a44ff2a22f772e13a25a7f719586101b1c63d00fe41491fd5244b7",
+      "25-459_i425.pdf": "597459694f0133f249718c0a971deb18f57ef23ca43c856e6e5251608a24fee8",
+      "25-498_febh.pdf": "71a8bd66cae16bba85c586dc5133a271cd7f8bfa98d512357433d26fddbc0390",
+      "25-5343_4g15.pdf": "df50296c359939c22c053ffee4d8eb26e12cfb5dd9e3e987cb7e357605d3a11f",
+      "25-579_e29g.pdf": "240cad53cb8ee66e6fd0b340d2305fff12b1b4db12ad88f444b97126ee5bd027",
+      "25-581_6j36.pdf": "c84dbde4dea515498b52150724f9aa958ca9bedb9d5b53fb74b854ef1ac295eb",
+      "25-5930_bqmd.pdf": "e6a6c47ba1f49fa9e7a43cd1fabcb8a4bc335dd1c6e64c27dcfec6ec63be28bb",
+      "25-735_ca7d.pdf": "fe9c5163d62c02fb3b518ed491e60eafbaa6965ed6dd808d205cc612db756c2f",
+      "25-966_c07d.pdf": "809772f9b25ba87b8744df1fa0cd88f911cc4bb62a48856ed25e783854d44e6a"
+    }
+  },
+  "method": "line-indexed PDF text",
+  "raw_primary": {
+    "base_hits": 200,
+    "ci": [
+      8.475,
+      14.672
+    ],
+    "clusters": 8,
+    "estimate": 11.618,
+    "hits": 228,
+    "n": 241
+  },
+  "session": {
+    "files": {
+      "25-1017": {
+        "date": "2026-12-08",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-1017_cb7d.pdf"
+      },
+      "25-183": {
+        "date": "2026-11-30",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-183_dafi.pdf"
+      },
+      "25-238": {
+        "date": "2026-12-02",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-238_jiek.pdf"
+      },
+      "25-246": {
+        "date": "2026-12-01",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-246_3f14.pdf"
+      },
+      "25-840": {
+        "date": "2026-12-07",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-840_gfbi.pdf"
+      },
+      "25-842": {
+        "date": "2026-11-30",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-842_h31i.pdf"
+      },
+      "25-965": {
+        "date": "2026-12-09",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/25-965_4315.pdf"
+      },
+      "26-426": {
+        "date": "2026-12-09",
+        "url": "https://www.supremecourt.gov/oral_arguments/argument_transcripts/2026/26-426_j42k.pdf"
+      }
+    },
+    "leaks": {
+      "all_windows": {
+        "court_opening": 0,
+        "current_justice_title": 0,
+        "participant_surnames": 0,
+        "vocative_chief": 0,
+        "vocative_counsel": 0,
+        "your_honor": 0
+      },
+      "same_span": {
+        "court_opening": 0,
+        "current_justice_title": 0,
+        "participant_surnames": 0,
+        "vocative_chief": 0,
+        "vocative_counsel": 0,
+        "your_honor": 0
+      }
+    },
+    "lines_sha256": {
+      "25-1017_cb7d.pdf": "12896eca4698d63261b3a6b2626cb63487901c834d02c81f63903e10ab34b812",
+      "25-183_dafi.pdf": "154b59154186deb0294ddf9045fff7da3811e07df352e34a1b53df45ddab493c",
+      "25-238_jiek.pdf": "d6024ec1d02b569a3f39089713639c14d88dad4e3b67060c3e282c30b440c415",
+      "25-246_3f14.pdf": "ab993c980e2c89716d8627eecd57d89337362eca83f9ae9497e9c18925b17df4",
+      "25-840_gfbi.pdf": "f6fbb7a893e77035cdbad17992b189a7f47ab3d517c61bbc7ebab992fb0cf235",
+      "25-842_h31i.pdf": "8b7968a4c272c582eb2de8cba214bbad4de2bd6fd67a79ad94a07626d1e8cd5e",
+      "25-965_4315.pdf": "e07646430d42307865990f1aadc9a58546d964be8178ef3ae12ab39c12bcbd86",
+      "26-426_j42k.pdf": "ccbc8c2d6c7f824445e47039285df87266a900315d22f6ca58dd3c79eb9f8cad"
+    }
+  }
+}

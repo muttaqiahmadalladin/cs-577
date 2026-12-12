@@ -37,3 +37,7 @@ jobs:
       - run: python -m pip install -r requirements-paper.txt
       - name: Verify official transcripts and rebuild both Court datasets
         run: python scripts/build_scotus_dataset.py --download --check
+      - name: Cross-check later indexed results using the pinned PDF extractor
+        run: |
+          python scripts/court_holdout.py --download
+          python scripts/court_indexed.py --compare-pdf

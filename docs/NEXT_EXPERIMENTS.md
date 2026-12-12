@@ -1,25 +1,14 @@
 # Experiments worth running next
 
-These are proposals. The [paper](../report/paper/paper.pdf) contains no scores from the eight later cases or from a Llama graph. The existing data have already been inspected. Label analyses on them as exploratory.
+The model-free follow-up on the later Court session and the independent XML reconstruction are complete. The remaining model runs are proposals. No new model outputs have been collected. On previously examined data, label further analyses exploratory.
 
-## 1. Check the question rule in an entire later Court session
+## 1. Completed model-free experiments
 
-This is the first run to do. It costs no model tokens. The headline 247/263 used a fallback chosen after inspecting ten test dockets. The strongest check is to predict without another choice of fallback.
+The question rule fixed in commit `7c8173e` got 228/241 in eight later Court cases, with a paired advantage of 11.6 percentage points over first speaker. The [follow-up record](COURT_FOLLOWUP.md) explains the indexed extraction, the unrun direct PDF parser check, and how to repeat both. The original plan is preserved at `git show 7c8173e:docs/NEXT_EXPERIMENTS.md`.
 
-The [official transcript list](https://www.supremecourt.gov/oral_arguments/argument_transcript/2026) lists eight cases from November 30 through December 9, 2026. The [runner](../scripts/court_holdout.py) fixes all eight filenames. They have no docket overlap with the original 13. It uses the existing extraction, masking and eligibility functions, assigns every later case to evaluation and makes no calls to model services.
+A second implementation reconstructed every original meeting excerpt. All 1,881 assignments matched the first parser. The [per-excerpt record](../data/icsi_xml_check.jsonl) includes failures of the turn-ending mapping as well as its successes.
 
-From the repository root, in the Python 3.12 environment described in [PAPER.md](PAPER.md), run
-
-```bash
-python scripts/court_holdout.py --download
-python scripts/court_holdout.py
-```
-
-The first run downloads official PDFs to `sources/court_holdout/` and records their hashes, code hashes and parser version in `work/court_holdout/lock.json` before scoring. The second compares with the first using the local files. The output includes raw and masked excerpts, leakage counts, per-ID predictions, per-docket counts and paired estimates. Preserve the entire directory including the first lock. If a source changes, keep the first version and report the revision separately. Any missing case, flagged name in the evaluated text, or extraction failure needs to be documented before interpreting the result. Do not silently drop an inconvenient docket.
-
-**Primary contrast.** Predict the speaker with more literal question marks, using the first speaker on ties. Subtract first-speaker accuracy on the same excerpts. Report both counts, the paired difference, corrections and new errors, and a 10,000-draw case bootstrap interval (seed 2026). Show all eight dockets. Secondary outcomes are word count with A ties, question ties and the fraction of word/question conflicts in which the question rule picks the Justice. Retain ambiguous and nonalternating exchanges under the existing eligibility rules. Case diversity is limited and Justices recur.
-
-**Quality check.** Before relying on any new scores, have a second reader independently mark the role and turn boundaries in the first, middle and last eligible excerpt of each docket from the original PDF. Keep their labels, disagreements, exclusion reasons and adjudications. Record any protocol changes separately.
+A second human reader could independently inspect the first, middle and last eligible exchange in each later case, with predictions hidden. The available checks are computational. Keep any adjudication and disagreements separate from the fixed result.
 
 ## 2. Separate the graph from the cost of generating arguments
 
@@ -36,7 +25,7 @@ The [historical generator](../scripts/wu_pipeline.py) illustrates the multi-requ
 
 Use the same model snapshot for every condition. For each of 263 Court test items collect three unchanged and three label-swapped single-item judgments in randomized order, for 1,578 judgments before retries. Preserve the person represented by each letter and map swapped predictions back. Compare the mean of the nine cross-condition disagreement indicators per item with the mean of its six distinct within-condition pair indicators. Aggregate those differences by resampling cases, keeping all repetitions of each item together. Report missing pairs and first-attempt parse failures. This distinguishes instability under an edit from baseline variability. It does not imply why individual predictions changed.
 
-## 4. Validate the attribution audit independently
+## 4. Obtain an independent human reading
 
 Have someone who did not write the extraction code recover public participant IDs independently from the XML. Include all 23 failed mapping cases, plus a seeded sample of 30 matched cases. Blind the checker to the answer key and the reported error totals until the alignment is complete. Compare location, turn boundaries, mixed-turn status and the best-bijection word cost. Publish the full discrepancy log, including zero discrepancies. No language model is needed.
 

@@ -39937,6 +39937,5313 @@
       }
     }
   },
+  "followup": {
+    "by_docket": {
+      "25-1017": {
+        "conflicts": 18,
+        "first": 33,
+        "gained": 4,
+        "lost": 1,
+        "n": 38,
+        "q_on_conflicts": 18,
+        "q_then_first": 36,
+        "q_ties": 7,
+        "words": 16
+      },
+      "25-183": {
+        "conflicts": 12,
+        "first": 22,
+        "gained": 5,
+        "lost": 0,
+        "n": 27,
+        "q_on_conflicts": 12,
+        "q_then_first": 27,
+        "q_ties": 6,
+        "words": 12
+      },
+      "25-238": {
+        "conflicts": 20,
+        "first": 30,
+        "gained": 6,
+        "lost": 0,
+        "n": 37,
+        "q_on_conflicts": 20,
+        "q_then_first": 36,
+        "q_ties": 3,
+        "words": 15
+      },
+      "25-246": {
+        "conflicts": 15,
+        "first": 29,
+        "gained": 4,
+        "lost": 0,
+        "n": 36,
+        "q_on_conflicts": 15,
+        "q_then_first": 33,
+        "q_ties": 5,
+        "words": 17
+      },
+      "25-840": {
+        "conflicts": 15,
+        "first": 28,
+        "gained": 6,
+        "lost": 1,
+        "n": 35,
+        "q_on_conflicts": 14,
+        "q_then_first": 33,
+        "q_ties": 5,
+        "words": 19
+      },
+      "25-842": {
+        "conflicts": 9,
+        "first": 13,
+        "gained": 2,
+        "lost": 0,
+        "n": 17,
+        "q_on_conflicts": 9,
+        "q_then_first": 15,
+        "q_ties": 3,
+        "words": 5
+      },
+      "25-965": {
+        "conflicts": 12,
+        "first": 21,
+        "gained": 3,
+        "lost": 1,
+        "n": 25,
+        "q_on_conflicts": 12,
+        "q_then_first": 23,
+        "q_ties": 4,
+        "words": 9
+      },
+      "26-426": {
+        "conflicts": 10,
+        "first": 24,
+        "gained": 1,
+        "lost": 0,
+        "n": 26,
+        "q_on_conflicts": 10,
+        "q_then_first": 25,
+        "q_ties": 3,
+        "words": 14
+      }
+    },
+    "calibration": {
+      "matched": 333,
+      "spacing_differences": 112,
+      "word_gap_differences": 107
+    },
+    "leave_one_out": {
+      "25-1017": {
+        "base_hits": 167,
+        "ci": [
+          8.743,
+          15.385
+        ],
+        "clusters": 7,
+        "estimate": 12.315,
+        "hits": 192,
+        "n": 203
+      },
+      "25-183": {
+        "base_hits": 178,
+        "ci": [
+          7.514,
+          13.514
+        ],
+        "clusters": 7,
+        "estimate": 10.748,
+        "hits": 201,
+        "n": 214
+      },
+      "25-238": {
+        "base_hits": 170,
+        "ci": [
+          7.514,
+          14.01
+        ],
+        "clusters": 7,
+        "estimate": 10.784,
+        "hits": 192,
+        "n": 204
+      },
+      "25-246": {
+        "base_hits": 171,
+        "ci": [
+          7.882,
+          15.122
+        ],
+        "clusters": 7,
+        "estimate": 11.707,
+        "hits": 195,
+        "n": 205
+      },
+      "25-840": {
+        "base_hits": 172,
+        "ci": [
+          7.729,
+          14.607
+        ],
+        "clusters": 7,
+        "estimate": 11.165,
+        "hits": 195,
+        "n": 206
+      },
+      "25-842": {
+        "base_hits": 187,
+        "ci": [
+          8.04,
+          14.831
+        ],
+        "clusters": 7,
+        "estimate": 11.607,
+        "hits": 213,
+        "n": 224
+      },
+      "25-965": {
+        "base_hits": 179,
+        "ci": [
+          8.571,
+          15.247
+        ],
+        "clusters": 7,
+        "estimate": 12.037,
+        "hits": 205,
+        "n": 216
+      },
+      "26-426": {
+        "base_hits": 176,
+        "ci": [
+          9.756,
+          15.385
+        ],
+        "clusters": 7,
+        "estimate": 12.558,
+        "hits": 203,
+        "n": 215
+      }
+    },
+    "policy": {
+      "base_hits": 0,
+      "ci": [
+        92.537,
+        96.581
+      ],
+      "clusters": 8,
+      "estimate": 94.606,
+      "hits": 228,
+      "n": 241
+    },
+    "positions": {
+      "all_correct": 126,
+      "common": 130,
+      "details": {
+        "scotus-25-1017-0007": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0035": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0046": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0052": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0067": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0136": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0160": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0180": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0238": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0254": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0260": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0288": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0298": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0306": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0324": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0358": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0398": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0424": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0455": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0465": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0475": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-1017-0491": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0498": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0510": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0546": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0561": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0576": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-1017-0586": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0013": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0019": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0036": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0050": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0057": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0085": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0111": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0124": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0133": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-183-0147": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0158": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0175": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0184": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0200": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-183-0211": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0224": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0234": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-183-0241": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-183-0274": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-183-0288": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0002": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0008": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0022": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0049": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0068": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0084": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0101": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0118": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0155": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0201": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-238-0217": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0233": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0266": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-238-0305": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0327": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0342": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0354": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0378": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-238-0401": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0421": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0443": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0456": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-238-0479": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0503": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0534": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0543": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0563": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0593": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0605": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-238-0626": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-238-0646": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0006": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0028": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0048": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0054": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0079": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0092": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0099": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0128": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0151": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0173": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0185": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0207": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0221": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0255": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0283": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0302": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0330": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0336": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0359": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0381": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0395": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0430": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-246-0440": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0450": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0462": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0470": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-246-0483": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0017": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0024": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0091": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0122": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0135": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0165": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0185": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0225": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0270": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0277": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0285": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0296": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0302": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0310": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0323": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0363": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0380": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0409": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0438": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0496": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0517": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0529": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0551": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0561": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0576": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-840-0602": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0625": [
+          {
+            "conflict": true,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0690": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-840-0729": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0004": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0016": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0026": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0044": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0052": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0059": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0088": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0096": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0113": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0120": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0133": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0172": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0190": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-842-0210": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0002": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0008": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0026": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0039": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": false,
+            "question": false,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0051": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0066": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0083": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0098": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0112": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0122": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0137": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0146": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0162": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0168": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0182": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0196": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0217": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0228": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-25-965-0253": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0267": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-25-965-0283": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0005": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0013": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0019": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0037": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0055": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0072": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0089": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-26-426-0102": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0114": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0135": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0149": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0167": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0204": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0216": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0267": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0283": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-26-426-0291": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": false,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          }
+        ],
+        "scotus-26-426-0319": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": false,
+            "untied": false
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0343": [
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0361": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": true,
+            "conflict_hit": true,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0396": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0413": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ],
+        "scotus-26-426-0427": [
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": false,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          },
+          {
+            "conflict": false,
+            "conflict_hit": false,
+            "first": true,
+            "q_first": true,
+            "question": true,
+            "untied": true
+          }
+        ]
+      },
+      "n": 193,
+      "shifts": [
+        {
+          "common_hits": 127,
+          "conflict": 68,
+          "conflict_hit": 67,
+          "first": 166,
+          "q_first": 184,
+          "question": 155,
+          "untied": 159
+        },
+        {
+          "common_hits": 127,
+          "conflict": 77,
+          "conflict_hit": 76,
+          "first": 27,
+          "q_first": 155,
+          "question": 151,
+          "untied": 155
+        },
+        {
+          "common_hits": 127,
+          "conflict": 85,
+          "conflict_hit": 84,
+          "first": 166,
+          "q_first": 180,
+          "question": 146,
+          "untied": 150
+        }
+      ]
+    },
+    "primary": {
+      "base_hits": 200,
+      "ci": [
+        8.475,
+        14.672
+      ],
+      "clusters": 8,
+      "estimate": 11.618,
+      "hits": 228,
+      "n": 241
+    },
+    "second_and_shorter": {
+      "conflicts": 24,
+      "first": 1,
+      "gained": 23,
+      "lost": 1,
+      "n": 24,
+      "q_on_conflicts": 23,
+      "q_then_first": 23,
+      "q_ties": 0,
+      "words": 1
+    },
+    "ties": {
+      "conflicts": 0,
+      "first": 26,
+      "gained": 0,
+      "lost": 0,
+      "n": 36,
+      "q_on_conflicts": 0,
+      "q_then_first": 26,
+      "q_ties": 36,
+      "words": 14
+    },
+    "totals": {
+      "conflicts": 111,
+      "first": 200,
+      "gained": 31,
+      "lost": 3,
+      "n": 241,
+      "q_on_conflicts": 110,
+      "q_then_first": 228,
+      "q_ties": 36,
+      "words": 107
+    },
+    "untied": {
+      "conflicts": 111,
+      "first": 174,
+      "gained": 31,
+      "lost": 3,
+      "n": 205,
+      "q_on_conflicts": 110,
+      "q_then_first": 202,
+      "q_ties": 0,
+      "words": 93
+    }
+  },
   "gradual": [
     [
       "Terra",
@@ -50205,5 +55512,12 @@
       23,
       118
     ]
-  ]
+  ],
+  "xml_check": {
+    "discrepancies": 0,
+    "excerpts": 151,
+    "mixed": 326,
+    "segment_occurrences": 1881,
+    "unique_segments": 1881
+  }
 }

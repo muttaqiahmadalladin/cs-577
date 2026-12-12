@@ -216,7 +216,56 @@ class TestPaper(unittest.TestCase):
                 expected,
             )
 
-    def test_future_court_protocol_on_historical_test_data(self):
+    def test_xml_source_alignment(self):
+        d = self.results["xml_check"]
+        self.assertEqual(
+            d,
+            dict(
+                excerpts=151,
+                segment_occurrences=1881,
+                unique_segments=1881,
+                mixed=326,
+                discrepancies=0,
+            ),
+        )
+
+    def test_later_court_results(self):
+        d = self.results["followup"]
+        self.assertEqual(
+            d["totals"],
+            dict(
+                n=241,
+                first=200,
+                words=107,
+                q_then_first=228,
+                gained=31,
+                lost=3,
+                q_ties=36,
+                conflicts=111,
+                q_on_conflicts=110,
+            ),
+        )
+        self.assertEqual(d["primary"]["ci"], [8.475, 14.672])
+        self.assertEqual(len(d["by_docket"]), 8)
+        self.assertTrue(all(row["gained"] > row["lost"] for row in d["by_docket"].values()))
+        self.assertEqual(d["untied"]["q_then_first"], 202)
+        self.assertEqual(d["ties"]["q_then_first"], 26)
+        self.assertEqual(
+            d["calibration"], dict(matched=333, spacing_differences=112, word_gap_differences=107)
+        )
+        estimates = [r["estimate"] for r in d["leave_one_out"].values()]
+        self.assertEqual((min(estimates), max(estimates)), (10.748, 12.558))
+
+    def test_later_positions_and_conflicting_cues(self):
+        d = self.results["followup"]
+        p = d["positions"]
+        self.assertEqual((p["n"], p["common"], p["all_correct"]), (193, 130, 126))
+        self.assertEqual([x["first"] for x in p["shifts"]], [166, 27, 166])
+        self.assertEqual([x["q_first"] for x in p["shifts"]], [184, 155, 180])
+        z = d["second_and_shorter"]
+        self.assertEqual((z["q_on_conflicts"], z["conflicts"]), (23, 24))
+
+    def test_later_court_protocol_on_historical_test_data(self):
         from court_holdout import SESSION, score, court
 
         cases = {x[0].split("_")[0] for x in SESSION}
@@ -297,12 +346,15 @@ class TestPaper(unittest.TestCase):
 
         reader = PdfReader(ROOT / "report/paper/paper.pdf")
         pages = [page.extract_text().strip() for page in reader.pages]
-        self.assertEqual(len(pages), 14)
+        self.assertEqual(len(pages), 15)
         self.assertTrue(pages[8].startswith("References"))
         self.assertNotIn("References", "\n".join(pages[:8]))
         self.assertIn("Limitations", pages[7])
         self.assertIn("What survives", pages[9])
-        self.assertIn("Reassigning rebuttals", pages[-1])
+        self.assertIn("Reassigning rebuttals", pages[-2])
+        self.assertIn("Later Court cases", pages[-1])
+        self.assertIn("228/241", "".join(pages[:8]))
+        self.assertIn("110/111", "".join(pages[:8]))
         self.assertGreater(min(map(len, pages)), 1850)
         text = "\n".join(pages)
         self.assertIn("References", text)

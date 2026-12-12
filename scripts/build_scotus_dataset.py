@@ -311,12 +311,12 @@ def choose_dev_cases(cases, rng, k=DEV_CASES):
     return set(dockets[:k])
 
 
-def build(src, *, sources=None):
+def build(src, *, sources=None, read_lines=transcript_lines):
     """Use the historical split by default. A separate source list is all evaluation."""
     cases, names_for_leak, all_snips = {}, {}, []
     for docket, (fname, case_name, date, _) in (SOURCES if sources is None else sources).items():
         assert date >= EARLIEST_ALLOWED, docket
-        lines = transcript_lines(src / fname)
+        lines = read_lines(src / fname)
         advocates = appearances(lines); turns = parse_turns(lines, advocates)
         cases[docket] = {"turns": turns, "advocates": advocates, "case": case_name, "date": date}
         names_for_leak[docket] = sorted({t["surname"] for t in turns} | {surname_of(n) for n in advocates} | set(JUSTICE_SURNAMES))

@@ -231,9 +231,44 @@ Writer & Flat .5 & Flat J & Group .5 & Group J & Flat .5 & Flat J & Group .5 & G
 \caption{Correct predictions out of 150 for all 24 gradual variants. J uses the normalized professor scores from Jev as the prior. Group combines reasons within aspect first.}
 \label{tab:gradual}
 \end{table}
+\paragraph{Grounded acceptance.}
+Starting with undecided nodes, accept any whose attackers are all rejected and reject any with an accepted attacker. Iterate until stable. Each rebuttal can attack only its own reason. The final tie-break uses A after comparing the sums of reason strengths.
+
 \paragraph{Gradual acceptance.}
 We implement two ways of revising the base strength $b$ of a claim with supports $S$ and attacks $T$ \citep{rago2016discontinuity,potyka2018continuous,freedman2025argllm}. Write $x_+=\max(x,0)$. For DF-QuAD take $d=\prod_{t\in T}(1-t)-\prod_{s\in S}(1-s)$ and $h(x)=x_+$. For quadratic energy take $d=\sum S-\sum T$ and $h(x)=x_+^2/(1+x_+^2)$. Both return
 \[
  b+(1-b)h(d)-b h(-d).
 \]
 Apply this first to each reason with its own rebuttal as attacker. A's reasons support the final claim and B's attack it. The grouped variant first evaluates each aspect from $0.5$ and passes the signed score $2u-1$ for aspect result $u$ to the final claim. Its magnitude supplies support when positive or attack when negative. A final score of at least $0.5$ predicts A. Table~\ref{tab:gradual} reports every combination.
+
+\clearpage
+\section{Later Court cases and independent source checks}
+\label{sec:later}
+\paragraph{A fixed comparison.}
+The first-speaker fallback emerged from the earlier data. We recorded the eight dockets, extraction settings, tie policy and paired comparison in commit \texttt{7c8173e} before computing results on those dockets. This is a time-separated follow-up, with no formal preregistration. Every case in the November 30--December 9 argument session enters the evaluation. None occurred in the earlier sample. The same Justices can appear in multiple sessions.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Docket & $n$ & First & Words & Q then first & Gains & Losses & Q ties & Q in conflicts\\
+\midrule\LaterRows
+\bottomrule
+\end{tabular}
+\caption{Later Court session. First, Words and Q then first count correct decisions. Gains and losses use First as the baseline. The last column gives correct Q choices among excerpts with opposite, untied question and word counts. The total counts excerpts, weighting each equally.}
+\label{tab:later}
+\end{table}
+
+\paragraph{What drives the improvement?}
+The two policies coincide on all 36 ties. Of 205 untied exchanges, first speaker gets 174 correct and question marks get 202. Choosing the speaker with more words gets 107 of all 241 correct. Removing each docket in turn leaves an advantage over first speaker of 10.7 to 12.6 percentage points. This deletion check was exploratory. The 95\% case bootstrap interval for accuracy is [92.5, 96.6]\%. With only eight cases this interval describes limited case variation.
+
+\paragraph{Position check.}
+We repeated the exploratory window shift on 193 strictly alternating later excerpts. First speaker gets 166, 27 and 166 right, while Q then first gets 184, 155 and 180. Among 130 parents with unequal question counts throughout, Q identifies the Justice at all three positions in 126.
+
+\paragraph{Court extraction and calibration.}
+We could not run the original PDF parser on the later cases. We used the line-indexed text of the same official Court PDFs. We removed line numbers, rejoined text split across lines and checked displaced fragments against the page images. We kept the existing code for extracting turns, filtering exchanges, assigning letters and masking. All six automated masking checks passed. Repeating the primary comparison on the unmasked text gave the same aggregate result.
+
+We first calibrated this extraction on all 13 earlier cases. All 333 IDs, turn boundaries, speaker identities, roles and question-count differences agreed. Text within each turn agreed after removing whitespace. Spacing differed in 112 excerpts and changed 107 numerical word gaps, without changing any word-count direction or tie. An exact comparison with the original PDF parser on the later cases remains open. The archive includes the source URLs, normalized line digests, per-turn numeric counts and all decisions. Recomputing the rule from counts independently reproduces the text-based scores.
+
+\paragraph{Independent meeting alignment.}
+The first implementation recognizes segments by pattern matching and scans for contiguous sequences. A second implementation reads XML elements and indexes all nonempty segment texts. It anchors each excerpt on its least frequent line and checks every possible complete match in order. It reads neither the key nor the original alignment during this search. Only after locating all excerpts does it compare with the first reconstruction. On 151 excerpts, the two procedures agree on all \VerifiedLines{} segment assignments, six displayed turn endings per excerpt, professor identities and the 326 mixed turns. Both read the same source transcripts. The check cannot detect a speaker error already present in the corpus or substitute for independent human review.
