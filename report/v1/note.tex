@@ -50,8 +50,8 @@ We locate all \VNumReleased{} released test snippets in the corpus and find that
 The published factor-graph accuracy is reproduced exactly from the released cache, so it was computed on this text.
 We rebuild \VNumRebuilt{} snippets with speakers taken from the corpus.
 On the \VKeptN{} snippets whose letters and labels are unchanged, the same decision model rises from \VKeptJevRelPct\% on the released text to \VKeptJevRebPct\% on the rebuilt text.
-The rebuilt task largely rewards identifying who talks more: on the \VSplitFewerN{} snippets where the professor says fewer words, three of eight models are correct in \VSplitSmallFewerHi{} of \VSplitFewerN{} and only two exceed half.
-For the writers and scorers we tested, aggregating generated arguments with the original factor graph, a grounded extension, or gradual argumentation differs from asking a model directly by \VDiffLo{} to \VDiffHi{} points, with every interval including zero; the graph's relation factors change at most \VRelChangeHi{} of \VNumRebuilt{} predictions.
+Accuracy on the rebuilt task is concentrated where the professor talks more: on the \VSplitFewerN{} snippets where the professor says fewer words, three of eight models are correct in \VSplitSmallFewerHi{} of \VSplitFewerN{} and only two exceed half.
+For the writers and scorers we tested, aggregating generated arguments with the original factor graph or a grounded extension differs from asking a model directly by \VDiffLo{} to \VDiffHi{} points, with every interval including zero; the graph's relation factors change at most \VRelChangeHi{} of \VNumRebuilt{} predictions.
 We release the rebuilt set, a deterministic build, and all model outputs.
 \end{abstract}
 
@@ -70,7 +70,7 @@ Our contributions are:
 \setlength\itemsep{1pt}
 \item \textbf{An audit of the released test file} (Section~\ref{sec:audit}). Every snippet is located in the corpus. Under the reading of the letters for which the labels name the professor, \VAuditPct\% of words appear under the other speaker's letter. Solving the factor graph on the released cache reproduces the published 54.3\% exactly.
 \item \textbf{A rebuilt test set} of \VNumRebuilt{} snippets with corpus speakers and a deterministic, checkable build (Section~\ref{sec:rebuild}).
-\item \textbf{A re-evaluation} (Sections~\ref{sec:direct} and~\ref{sec:split}). The stronger models we asked directly reach \VAccJevPower\%--\VAccSonnet\% against a \VPctProfA\% majority baseline. An exploratory split shows that most of this accuracy comes from snippets where the professor talks more.
+\item \textbf{A re-evaluation} (Sections~\ref{sec:direct} and~\ref{sec:split}). The stronger models we asked directly reach \VAccJevPower\%--\VAccSonnet\% against a \VPctProfA\% majority baseline. In an exploratory split, \VSplitNumBelowHalf{} of \VSplitNumModels{} models are below chance on the snippets where the professor says fewer words.
 \item \textbf{A comparison of argument aggregation with direct answers} (Sections~\ref{sec:agg} and~\ref{sec:structure}). We find no significant difference in either direction, report the intervals, and show which parts of the graph change any prediction.
 \end{enumerate}
 We do not know how the mismatch arose, and we do not claim that the conclusions of \citet{wu2025power} are wrong; the Limitations section states what we did not test.
@@ -167,8 +167,9 @@ We keep snippets with exactly one professor and at least two speakers, which dro
 In the \VNumKept{} snippets where Reading~1 gives a one-to-one mapping we keep that mapping, and there the rebuilt label equals the released label; in the other \VNumReassigned{} the first of the two speakers to talk is A.
 The professor is A in \VNumProfA{} snippets (\VPctProfA\%), and the label differs from the released label in \VNumLabelDiffers.
 A third participant, shown as C, speaks a few lines in \VThirdSame{} snippets.
+\VNumProfessors{} professors appear, and one of them is the professor in \VTopProfessorSnippets{} snippets.
 
-The build is a deterministic function of the released file and two public corpus archives, each pinned by SHA-256, and a check option confirms that it regenerates the released set byte for byte.
+The build is a deterministic function of the released file and two public corpus archives, each pinned by SHA-256, and a check option confirms that it regenerates our rebuilt set byte for byte.
 We also provide each snippet with 15 and with 60 further corpus segments on each side.
 All results below use the original span unless stated.
 
@@ -212,8 +213,9 @@ Only Jev and the more-words rule were run on both texts, so the comparison rests
 On the \VKeptN{} snippets where the rebuilt set keeps the released letters, the labels are identical and the only change is which words sit under which letter.
 There, Jev's professor question is correct in \VKeptJevRel{} snippets on the released text (\VKeptJevRelPct\%) and in \VKeptJevReb{} on the rebuilt text (\VKeptJevRebPct\%; \VKeptJevW{} gained, \VKeptJevL{} lost, $p\VKeptJevP$), against \VKeptAlwaysAPct\% for always answering A.
 The more-words rule goes from \VKeptWordsRel{} to \VKeptWordsReb{} correct ($p=\VKeptWordsP$).
+The rule is the cleaner of the two comparisons: Jev's two runs also sent different companion questions in the same request, which can shift its answers slightly.
 On all \VNumRebuilt{} snippets Jev goes from \VCorRelJevSame{} to \VCorJev{} correct ($p\VJevRebuiltVsRelP$) and the rule from \VCorRelWordsSame{} to \VCorWords{} ($p=\VWordsRebuiltVsRelP$).
-On the released text both are below the majority class (\VAccRelJevSame\% and \VAccRelWordsSame\% against \VRelAlwaysASamePct\%), though not significantly.
+On the released text both are below the majority class (\VAccRelJevSame\% and \VAccRelWordsSame\% against \VRelAlwaysASamePct\%).
 
 \subsection{Direct Answers on the Rebuilt Set}
 \label{sec:direct}
@@ -238,6 +240,7 @@ Table~\ref{tab:direct} gives the results.
 Jev and three of the language models (Terra, GLM-5.3, Sonnet) score \VAccJevPower\%--\VAccSonnet\% and are above the \VPctProfA\% majority baseline at $p<0.01$, uncorrected.
 Haiku (\VAccHaiku\%) and the two word-count rules (\VAccWords\% and \VAccTurns\%) are above it but not significantly, and the three smaller models (\VAccFourOMini\%--\VAccGemma\%) are not distinguishable from it.
 A 95\% interval on any single accuracy here is about $\pm\VWilsonHalfWidth$ points, so the ordering among the models is not established.
+On the \VOtherProfessorSnippets{} snippets that do not involve the most frequent professor, Jev scores \VJevOtherProfessors\%.
 
 With 15 or 60 further segments on each side Jev reaches \VAccJevCtxFifteen\% and \VAccJevCtxSixty\%.
 Those excerpts contain other speakers in \VThirdCtxFifteen{} and \VThirdCtxSixty{} of the \VNumRebuilt{} snippets, so they are a different task from the two-speaker one, and we do not analyze them further.
@@ -265,9 +268,10 @@ Method & ($n=\VSplitMoreN$) & Corr. & \% & 95\% CI & (\%) \\
 
 The more-words rule scores \VAccWords\%, about the same as Haiku, so accuracy alone does not show that a model reads anything beyond verbosity.
 As an exploratory check, made after seeing the main results, we split the snippets by whether the professor says more words than the other speaker (\VSplitMoreN{} snippets) or fewer (\VSplitFewerN; there are no ties).
-A method that ignored verbosity would be expected to score about the same on both parts.
+The professor is A in \VSplitMoreProfA{} of the first group and \VSplitFewerProfA{} of the second, so a preference for one letter does not separate them.
+If verbosity played no part in a method's answers, we would not expect its accuracy to differ much between the two groups.
 
-Table~\ref{tab:split} shows that none does.
+Table~\ref{tab:split} shows that it differs for every method.
 Where the professor says more, every model is correct in \VSplitStrongMoreLo{} to \VSplitStrongMoreHi{} of \VSplitMoreN{} snippets.
 Where the professor says fewer words, GPT-4o-mini, Llama-3.3-70B, and Gemma-4-26B are each correct in \VSplitSmallFewerHi{} of \VSplitFewerN, far below chance, and Haiku in \VSplitHaikuFewer.
 These four give the same answer as the more-words rule on \VAgreeSmallLo\%--\VAgreeSmallHi\% of all snippets.
@@ -275,7 +279,7 @@ Terra and Sonnet are correct in \VSplitTerraFewer{} and \VSplitSonnetFewer{} of 
 The factor graphs show the same pattern (\VSplitHaikuGraphFewer{} to \VSplitJevGraphFewerHi{} of \VSplitFewerN).
 
 This is an association, not a demonstration of what the models compute: verbosity is correlated with other cues, such as who explains and who acknowledges.
-It does mean that on this set most correct answers come from the two thirds of snippets where the professor talks more, and that the remaining third is where methods differ.
+What the split does show is that \VSplitNumBelowHalf{} of the \VSplitNumModels{} models have intervals wholly below one half on the \VSplitFewerN{} snippets where the professor says fewer words, and that this third of the set is where the methods differ.
 
 \subsection{Aggregating Arguments Against Asking Directly}
 \label{sec:agg}
@@ -377,7 +381,7 @@ A test of the original claim needs the original setting, one model writing and s
 \emph{Pipeline.} Our scores come from Jev or from stated probabilities, not token probabilities, the Haiku arguments were written in one pass, and we solve the graph exactly; our factor-graph numbers are for these variants of the pipeline.
 \emph{Released-text comparison.} Only Jev and the more-words rule were run on both texts.
 \emph{Post hoc analysis.} The split by word count was chosen after seeing the results.
-\emph{Speakers.} Only \VNumProfessors{} professors appear, and one is the professor in \VTopProfessorSnippets{} snippets; on the other \VOtherProfessorSnippets{} Jev scores \VJevOtherProfessors\%.
+\emph{Speakers.} Few professors appear, and one accounts for most of the snippets (Section~\ref{sec:rebuild}).
 \emph{Exposure.} The ICSI corpus \citep{janin2003icsi} has been public for about two decades, so the models may have seen these meetings in training, and we cannot rule out that this contributes to their accuracy.
 \emph{Label.} The label is an education field in the corpus metadata, a proxy for institutional role and not an annotation of perceived power.
 \emph{Questions.} Jev was told that one speaker is a professor and the language models were not, so its rows are not like-for-like with theirs.
@@ -386,7 +390,7 @@ A test of the original claim needs the original setting, one model writing and s
 
 \section*{Ethical Considerations}
 The paper reports a problem in the released artifact of a published study.
-We reported these observations to the authors of the released file by email on 17 November 2026 and again on 4 December 2026, before making this paper public; this paper does not speak for them.
+We reported these observations by email to one of the authors of the released file on 17 November 2026 and to two of the authors on 4 December 2026, before making this paper public; this paper does not speak for them.
 We describe what the file contains and attribute no cause.
 The ICSI Meeting Corpus is distributed under CC~BY~4.0, and participants are identified only by corpus IDs.
 The released \texttt{meeting.csv} belongs to its authors and is downloaded at build time, not redistributed.

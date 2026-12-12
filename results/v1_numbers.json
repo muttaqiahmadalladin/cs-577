@@ -561,6 +561,16 @@
  "SplitMoreN": 100,
  "SplitFewerN": 50,
  "split": {
+  "always_a": {
+   "professor_more_correct": 56,
+   "professor_fewer_correct": 29,
+   "fewer_wilson_95": [
+    44.2,
+    70.6
+   ],
+   "agrees_with_more_words": 51.3,
+   "predicts_A": 100.0
+  },
   "fouromini": {
    "professor_more_correct": 87,
    "professor_fewer_correct": 6,
@@ -700,6 +710,9 @@
  "SplitGlmMore": 81,
  "SplitJevFewer": 30,
  "SplitJevMore": 77,
+ "SplitNumBelowHalf": 5,
+ "SplitFewerProfA": 29,
+ "SplitMoreProfA": 56,
  "SplitAnyAboveHalf": 2,
  "SplitNumModels": 8,
  "SplitJevGraphFewerLo": 21,

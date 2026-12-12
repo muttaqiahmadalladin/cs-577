@@ -7,7 +7,7 @@ One LaTeX source, two builds. It is separate from the course report in `report/r
 | `note.tex` | The source. Builds the named preprint for arXiv (`note.pdf`). |
 | `note_anonymous.tex` | Two-line wrapper that builds the anonymous review copy (`note_anonymous.pdf`): no names, no repository link, line numbers. |
 | `numbers.tex` | Every result, written by `scripts/v1_numbers.py`. Do not edit. |
-| `references.bib` | Only entries checked against the ACL Anthology, a DOI record, or the audited paper's own reference list. |
+| `references.bib` | Entries checked against the ACL Anthology, a DOI record, an arXiv record, or the audited paper's own reference list. Still to check by hand: the venue name of Martins et al. (2011), whose authors, title and pages were confirmed. |
 
 The earlier four-page note is kept at the git tag `v1-short-note`.
 
@@ -62,4 +62,4 @@ Also needed for the workshop submission:
 - Proof of student status for the first author, uploaded separately from the paper.
 - A decision on archival or non-archival; it cannot be changed after acceptance.
 
-The paper states that the authors of the released file were informed by email on 17 November and 4 December 2026. It says nothing about their response.
+The paper states that one author of the released file was told by email on 17 November 2026 and two authors on 4 December 2026. It says nothing about their response.

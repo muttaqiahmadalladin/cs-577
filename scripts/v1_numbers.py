@@ -219,7 +219,7 @@ def main():
 
     # ---- (b) exploratory: split by whether the professor says more words than the other speaker
     more = ok["words"]; num("SplitMoreN", int(more.sum())); num("SplitFewerN", int((~more).sum()))
-    split_rows = [("fouromini", "GPT-4o-mini"), ("llama", "Llama-3.3-70B"), ("gemma", "Gemma-4-26B"), ("haiku", "Claude Haiku"), ("terra", "GPT-6.1 Terra"), ("sonnet", "Claude Sonnet"),
+    split_rows = [("always_a", "Always A"), None, ("fouromini", "GPT-4o-mini"), ("llama", "Llama-3.3-70B"), ("gemma", "Gemma-4-26B"), ("haiku", "Claude Haiku"), ("terra", "GPT-6.1 Terra"), ("sonnet", "Claude Sonnet"),
                   ("glm", "GLM-5.3"), ("jev", "Jev (professor)"), None, ("terra_jev_all", "Graph: Terra args, Jev scores"), ("glm_jev_all", "Graph: GLM-5.3 args, Jev scores"),
                   ("haiku_jev_all", "Graph: Haiku args, Jev scores"), ("haiku_haiku_all", "Graph: Haiku args, Haiku scores")]
     lines = []; N["split"] = {}
@@ -237,6 +237,8 @@ def main():
     num("SplitStrongMoreLo", min(int(ok[k][more].sum()) for k in strong)); num("SplitStrongMoreHi", max(int(ok[k][more].sum()) for k in strong))
     for k, tag in (("terra", "Terra"), ("sonnet", "Sonnet"), ("glm", "Glm"), ("jev", "Jev")): num(f"Split{tag}Fewer", int(ok[k][~more].sum())); num(f"Split{tag}More", int(ok[k][more].sum()))
     allm = [k for k in ("fouromini", "llama", "gemma", "haiku", "terra", "sonnet", "glm", "jev")]
+    num("SplitNumBelowHalf", sum(wilson(int(ok[k][~more].sum()), int((~more).sum()))[1] < 50 for k in allm))
+    num("SplitFewerProfA", int(gold[~more].sum())); num("SplitMoreProfA", int(gold[more].sum()))
     num("SplitAnyAboveHalf", sum(int(ok[k][~more].sum()) > (~more).sum() / 2 for k in allm)); num("SplitNumModels", len(allm))
     M["AgreeSmallLo"] = pct(min((P[k] == P["words"]).mean() for k in small + ("haiku",))); M["AgreeSmallHi"] = pct(max((P[k] == P["words"]).mean() for k in small + ("haiku",)))
     jg = [f"{w}_jev_all" for w in RUNS]
