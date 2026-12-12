@@ -49,11 +49,11 @@
 
 \begin{abstract}
 \citet{wu2025power} ask which of two speakers in a short excerpt from the ICSI Meeting Corpus is the professor, and report accuracies near 50\% for PhD-student judges, GPT-3.5, and a factor graph over LLM-written arguments.
-We locate all \VNumReleased{} released test snippets in the corpus and find that the speaker letters and the labels disagree: under the reading of the letters that makes the labels correct, \VAuditPct\% of the words are displayed under the other speaker's letter.
+We locate all \VNumReleased{} released test snippets in the corpus and find that every displayed turn ends with the first line of the next speaker. Matching each turn's letter to whoever spoke its last line pairs the two letters with the two speakers in \VAuditOneToOne{} snippets and agrees with every released label there, yet \VAuditPct\% of the words are displayed under the other speaker's letter.
 The published factor-graph accuracy is reproduced exactly from the released cache, so it was computed on this text.
 We rebuild \VNumRebuilt{} snippets with speakers taken from the corpus.
 On the \VKeptN{} snippets whose letters and labels are unchanged, the same decision model rises from \VKeptJevRelPct\% on the released text to \VKeptJevRebPct\% on the rebuilt text.
-Accuracy on the rebuilt task is concentrated where the professor talks more: on the \VSplitFewerN{} snippets where the professor says fewer words, three of eight models are correct in \VSplitSmallFewerHi{} of \VSplitFewerN{} and only two exceed half.
+Accuracy on the rebuilt task is concentrated where the professor talks more: on the \VSplitFewerN{} snippets where the professor says fewer words, three of eight models are correct in at most \VSplitSmallFewerHi{} of \VSplitFewerN{}, and no model does meaningfully better than always answering A, which is correct in \VSplitFewerProfA{} of them.
 For the writers and scorers we tested, aggregating generated arguments with the original factor graph or a grounded extension differs from asking a model directly by \VDiffLo{} to \VDiffHi{} points, with every interval including zero; the graph's relation factors change at most \VRelChangeHi{} of \VNumRebuilt{} predictions.
 We release the rebuilt set, a deterministic build, and all model outputs.
 \end{abstract}
@@ -71,9 +71,9 @@ This paper reports that audit and what follows from it.
 Our contributions are:
 \begin{enumerate}
 \setlength\itemsep{1pt}
-\item \textbf{An audit of the released test file} (Section~\ref{sec:audit}). Every snippet is located in the corpus. Under the reading of the letters for which the labels name the professor, \VAuditPct\% of words appear under the other speaker's letter. Solving the factor graph on the released cache reproduces the published 54.3\% exactly.
+\item \textbf{An audit of the released test file} (Section~\ref{sec:audit}). Every snippet is located in the corpus. Each displayed turn ends with the first line of the next speaker, so although matching each letter to the speaker of its turns' last lines agrees with the labels, \VAuditPct\% of words appear under the other speaker's letter. Solving the factor graph on the released cache reproduces the published 54.3\% exactly.
 \item \textbf{A rebuilt test set} of \VNumRebuilt{} snippets with corpus speakers and a deterministic, checkable build (Section~\ref{sec:rebuild}).
-\item \textbf{A re-evaluation} (Sections~\ref{sec:direct} and~\ref{sec:split}). The stronger models we asked directly reach \VAccJevPower\%--\VAccSonnet\% against a \VPctProfA\% majority baseline. In an exploratory split, \VSplitNumBelowHalf{} of \VSplitNumModels{} models are below chance on the snippets where the professor says fewer words.
+\item \textbf{A re-evaluation} (Sections~\ref{sec:direct} and~\ref{sec:split}). The stronger models we asked directly reach \VAccJevPower\%--\VAccSonnet\% against a \VPctProfA\% majority baseline. In an exploratory split, \VSplitNumBelowHalf{} of \VSplitNumModels{} models are below chance on the snippets where the professor says fewer words, and none clearly beats always answering A there.
 \item \textbf{A comparison of argument aggregation with direct answers} (Sections~\ref{sec:agg} and~\ref{sec:structure}). We find no significant difference in either direction, report the intervals, and give a closed form for the graph that shows which of its parts can change a prediction.
 \end{enumerate}
 We do not know how the mismatch arose, and we do not claim that the conclusions of \citet{wu2025power} are wrong; the Limitations section states what we did not test.
@@ -152,20 +152,14 @@ B & Yeah. \\
 \end{figure*}
 
 \paragraph{What the letters show.}
-In the released text, we noticed that every displayed turn of one speaker (a turn is the dialogue under one \textbf{A:} or \textbf{B:}) ends with the first segment of the \emph{next} corpus speaker (Figure~\ref{fig:example}).
+In the released text from Wu's repository, we noticed that every displayed turn of one speaker (a turn is the dialogue under one \textbf{A:} or \textbf{B:}) ends with the first segment of the \emph{next} corpus speaker (Figure~\ref{fig:example}).
 In the figure, the other participant's ``Mm-hmm.'' closes the professor's opening turn, and the professor's ``Yeah.'' closes the other participant's last one.
-A letter therefore does not stand for one participant throughout a snippet, and there are two ways to read it.
+A letter therefore does not stand for one participant throughout a snippet.
 
-\emph{Reading 1: a letter is the speaker of the last line of its turns.}
 We matched each turn's letter to whoever spoke its last line in the original ICSI segments.
-The two letters then map one-to-one onto two participants, exactly one of them a professor, in \VAuditOneToOne{} snippets, and the released label names the professor in all \VAuditLabelOk.
-Under this reading \VAuditWrongWords{} of \VAuditWords{} words (\VAuditPct\%) are displayed under the other participant's letter.
+In the \VAuditOneToOne{} snippets with two participants, exactly one of them a professor, this gives a consistent match between the two letters and the two speakers, and the released label names the professor in all \VAuditLabelOk.
+Even so, \VAuditWrongWords{} of \VAuditWords{} words (\VAuditPct\%) are displayed under the other participant's letter.
 In \VAuditHeavy{} of the \VAuditOneToOne{} snippets more than half of the words are displayed under the other letter, in \VNumAnyMisplaced{} at least one word is, and the median share is \VMedianMisplacedPct\%.
-
-\emph{Reading 2: a letter is whoever says most of the words shown under it.}
-The released label then names the letter carrying most of the professor's words in \VAuditMajorityOk{} of the \VAuditOneToOne{} snippets.
-
-Under either reading, the displayed speech and the labels disagree for about half of the material.
 In the remaining snippets a letter covers both participants (\VNumReassigned) or only one participant speaks (\VNumDropped).
 Appendix~\ref{sec:appendix} lists every snippet.
 
@@ -188,7 +182,7 @@ We rebuild each snippet from the corpus segments it was located at.
 Consecutive segments by the same participant form one turn.
 The professor is the participant whose education field in the corpus metadata is \texttt{Professor}.
 We keep snippets with exactly one professor and at least two speakers, which drops the one single-speaker snippet and leaves \VNumRebuilt.
-In the \VNumKept{} snippets where Reading~1 gives a one-to-one mapping we keep that mapping, and there the rebuilt label equals the released label; in the other \VNumReassigned{} the first of the two speakers to talk is A.
+In the \VNumKept{} snippets where the last-line match is one-to-one we keep that mapping, and there the rebuilt label equals the released label; in the other \VNumReassigned{} the first of the two speakers to talk is A.
 The professor is A in \VNumProfA{} snippets (\VPctProfA\%), and the label differs from the released label in \VNumLabelDiffers.
 A third participant, shown as C, speaks a few lines in \VThirdSame{} snippets.
 \VNumProfessors{} professors appear, and one of them is the professor in \VTopProfessorSnippets{} snippets.
@@ -287,7 +281,7 @@ Both formulas, both graph structures, and both priors, for each of the three set
 \label{sec:beforeafter}
 
 Only Jev and the more-words rule were run on both texts, so the comparison rests on those two.
-On the \VKeptN{} snippets where the rebuilt set keeps the released letters, the labels are identical and the only change is which words sit under which letter.
+On the \VKeptN{} snippets where the rebuilt set keeps the released letters, the labels and the words are identical and in the same order; what changes is which letter each stretch of speech sits under, with consecutive lines by one participant merged into one turn.
 There, Jev's professor question is correct in \VKeptJevRel{} snippets on the released text (\VKeptJevRelPct\%) and in \VKeptJevReb{} on the rebuilt text (\VKeptJevRebPct\%; \VKeptJevW{} gained, \VKeptJevL{} lost, $p\VKeptJevP$), against \VKeptAlwaysAPct\% for always answering A.
 The more-words rule goes from \VKeptWordsRel{} to \VKeptWordsReb{} correct ($p=\VKeptWordsP$).
 The rule is the cleaner of the two comparisons: Jev's two runs also sent different companion questions in the same request, which can shift its answers slightly.
@@ -347,13 +341,13 @@ The more-words rule scores \VAccWords\%, about the same as Haiku, so accuracy al
 In the rebuilt set the professor says a median of \VShareMedianPct\% of the words the two speakers say; the professor says more than three quarters of them in \VShareOverThreeQuarters{} snippets and less than one quarter in \VShareUnderQuarter.
 As an exploratory check, made after seeing the main results, we split the snippets by whether the professor says more words than the other speaker (\VSplitMoreN{} snippets) or fewer (\VSplitFewerN; there are no ties).
 The professor is A in \VSplitMoreProfA{} of the first group and \VSplitFewerProfA{} of the second, so a preference for one letter does not separate them.
-If verbosity played no part in a method's answers, we would not expect its accuracy to differ much between the two groups.
+The two groups may also differ in how much the text reveals about role, so a gap between them does not by itself show reliance on word count; we therefore also report how often each method gives the same answer as the more-words rule.
 
-Table~\ref{tab:split} and Figure~\ref{fig:split} show that it differs for every method.
+Table~\ref{tab:split} and Figure~\ref{fig:split} show a gap for every method.
 Where the professor says more, every model is correct in \VSplitStrongMoreLo{} to \VSplitStrongMoreHi{} of \VSplitMoreN{} snippets.
 Where the professor says fewer words, GPT-4o-mini, Llama-3.3-70B, and Gemma-4-26B are each correct in \VSplitSmallFewerHi{} of \VSplitFewerN, far below chance, and Haiku in \VSplitHaikuFewer.
 These four give the same answer as the more-words rule on \VAgreeSmallLo\%--\VAgreeSmallHi\% of all snippets.
-Terra and Sonnet are correct in \VSplitTerraFewer{} and \VSplitSonnetFewer{} of the \VSplitFewerN, and only GLM-5.3 (\VSplitGlmFewer) and Jev (\VSplitJevFewer) exceed half, with intervals that include it.
+Terra and Sonnet are correct in \VSplitTerraFewer{} and \VSplitSonnetFewer{} of the \VSplitFewerN, and GLM-5.3 (\VSplitGlmFewer) and Jev (\VSplitJevFewer) are level with always answering A, which is correct in \VSplitFewerProfA{} of the \VSplitFewerN.
 The factor graphs show the same pattern (\VSplitHaikuGraphFewer{} to \VSplitJevGraphFewerHi{} of \VSplitFewerN).
 
 This is an association, not a demonstration of what the models compute: verbosity is correlated with other cues, such as who explains and who acknowledges.
@@ -362,7 +356,7 @@ What the split does show is that \VSplitNumBelowHalf{} of the \VSplitNumModels{}
 \begin{figure}[t]
 \centering
 \VFigSplit
-\caption{Accuracy on the two groups of Table~\ref{tab:split}. The dashed line is one half.}
+\caption{Accuracy on the two groups of Table~\ref{tab:split}. The dashed line is one half; always answering A is correct in \VSplitFewerProfA{} of the \VSplitFewerN{} `Fewer' snippets.}
 \label{fig:split}
 \end{figure}
 
@@ -572,7 +566,7 @@ The rebuilt snippets, the build, every model output, and the scripts are at \url
 Every result in this paper is written by one script from the stored outputs; no step calls a model.
 
 \section*{Acknowledgments}
-In this project we used Claude (Anthropic) to help us find the speaker misalignment in the ICSI dialogue data.
+In this project we used Claude Fable (Anthropic) to help us find the off-by-one speaker misalignment in the ICSI dialogue data.
 We also used it to help set up the experiments for the methods compared here, which include Dung's grounded labelling with unweighted and weighted attacks, the decision model Jev, gradual argumentation with QBAF variants, and the factor graph of Wu et al.\ on the correctly aligned data, and to help draft this paper.
 We reviewed all of the AI-assisted work and we take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
 
@@ -588,7 +582,7 @@ Table~\ref{tab:appendix} has one row for each of the \VNumReleased{} released sn
 \textbf{ID} is the row index in the released \texttt{meeting.csv}.
 \textbf{Meeting} and \textbf{Start} give the ICSI meeting and the start time in seconds of the snippet's first corpus segment.
 \textbf{Seg.}\ and \textbf{Words} are the numbers of corpus segments and words in the snippet.
-\textbf{Misplaced} is the number of words displayed under the other participant's letter under Reading~1, and \textbf{\%} is that number as a share of the snippet's words; both are blank when the letters do not map one-to-one onto two participants.
+\textbf{Misplaced} is the number of words displayed under the other participant's letter under the last-line match, and \textbf{\%} is that number as a share of the snippet's words; both are blank when the letters do not map one-to-one onto two participants.
 \textbf{Rel.}\ is the released label and \textbf{Reb.}\ is the professor's letter in the rebuilt set, marked $\dagger$ where the two differ.
 \textbf{Letters} says whether the rebuilt letters follow the released ones (kept) or the first of the two speakers to talk was made A (reassigned).
 

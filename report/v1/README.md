@@ -21,9 +21,8 @@ The description of the audit step, the direct question, the grounded-labelling a
 
 - "Quantitative Bipolar Augmentation Framework" corrected to "argumentation framework".
 - The prediction rule is "at least 0.5", as in the code, where his text had "> 0.5" in one place.
-- "Off by one" removed from the disclosure, because the paper attributes no cause; it says "speaker misalignment".
-- "Claude Fable" written as "Claude (Anthropic)", and help with drafting added to the disclosure.
-- The word-majority reading of the letters (Reading 2), which his revision cut, is kept.
+- Help with drafting added to the disclosure. His "Claude Fable" and "off-by-one" wording is kept; "off-by-one" describes the pattern, not a cause.
+- The word-majority reading of the letters (Reading 2) is cut, as in his revision, and the audit uses his last-line matching wording.
 - The self-debate judge, the 288-policy search and the Supreme Court material in his revision are outside this paper's scope.
 - Grammar and sentence order edited throughout.
  The body is fitted to end on page 8 of the anonymous build; recheck that after any edit.
