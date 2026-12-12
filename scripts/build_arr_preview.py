@@ -9,6 +9,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 from pathlib import Path
 from pypdf import PdfReader
 
@@ -32,7 +33,8 @@ def prepare(dest):
     s = replace_once(
         s, r"\\author\{.*?(?=\\begin\{document\})", "\\author{Anonymous submission}\n"
     )
-    s = replace_once(s, r"\\section\*\{Acknowledgments\}.*?(?=\\clearpage)", "")
+    s = replace_once(s, r"\\ifdefined\\reviewcopy", "")
+    s = replace_once(s, r"\\else\s*\\section\*\{Acknowledgments\}.*?(?=\\clearpage)", "")
     (dest / "paper.tex").write_text(s)
     shutil.copyfile(SRC / "appendix.tex", dest / "appendix.tex")
 
@@ -67,6 +69,9 @@ def check(pdf):
         len(pages) == 6
         and "Conclusion" in pages[3]
         and "Limitations" in pages[3]
+        and "Offline replay" in unicodedata.normalize("NFKC", pages[3])
+        and "10.7" in pages[3]
+        and "12.6" in pages[3]
         and "References" not in "".join(pages[:4])
         and "References" in pages[4]
         and "Which arguments" in pages[5]

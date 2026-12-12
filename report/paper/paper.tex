@@ -144,7 +144,7 @@ Docket & $n$ & First & Words & Q then first & Gained & Lost & Q ties & Q on conf
 \end{table*}
 
 \paragraph{When the cues disagree.}
-The question rule gets 16/31 meeting conflicts right (51.6\%, 95\% CI [30.0, 75.0]) and 119/121 Court test conflicts right (98.3\%, [96.2, 100]). The contrast persists when that participant also speaks second (Table~\ref{tab:conflict}). Counting question marks therefore identifies many Justices even when speaking order and verbosity both point to the advocate.
+The question rule gets 16/31 meeting conflicts right (51.6\%, 95\% CI [30.0, 75.0]) and 119/121 Court test conflicts right (98.3\%, [96.2, 100]). The contrast persists when the person asking more questions speaks second (Table~\ref{tab:conflict}). Counting question marks therefore identifies many Justices even when speaking order and verbosity both point to the advocate.
 
 We check selection effects in two ways. First, we extract 1,166 additional six-turn ICSI exchanges between two participants, exactly one a professor. We require at least 40 words and exclude benchmark spans plus 60 segments on each side. The question rule gets 138/240 conflicts right, including 24/43 in entirely new meetings. Only five professors occur in the additional sample.
 
@@ -156,19 +156,30 @@ In 31 of the 263 Court test excerpts question counts tie. Defaulting to A yields
 \section{A test on eight later cases}
 Before scoring the next full argument session, we fixed the eight dockets, extraction settings, question rule, first-speaker fallback and comparison against first speaker alone. This was a time-separated check without formal preregistration. The November 30--December 9 session contains no earlier docket. We use indexed text from the official PDFs. On the 333 earlier excerpts this route recovers all speaker identities, question-count differences and word-count directions. We could not repeat direct PDF parsing on the later cases.
 
-The fixed rule identifies the Justice in 228/241 exchanges (\LaterAccuracy\%), versus 200 for first speaker. The paired gain is 11.6 percentage points (95\% CI [8.5, 14.7]). It corrects 31 errors, creates three and improves in every case (Table~\ref{tab:later}). With unequal counts it gets 202/205 right. The fallback resolves 26/36 ties correctly, so ten of the thirteen errors occur on ties. No models were run on the later session.
+The fixed rule identifies the Justice in 228/241 exchanges (\LaterAccuracy\%) versus 200 for first speaker. The paired gain is 11.6 percentage points (95\% CI [8.5, 14.7]). It corrects 31 errors, creates three and improves in every case (Table~\ref{tab:later}). With unequal counts it gets 202/205 right. The fallback resolves 26/36 ties correctly, so ten of the thirteen errors occur on ties. No models were run on the later session.
+
+\paragraph{Where does the gain come from?}
+Leaving out each case in turn gives gains of 10.7 to 12.6 points. The gain is concentrated in one type of exchange. In 24 excerpts the person with more question marks speaks second and says fewer words. That person is the Justice in 23. Switching from first speaker to question count on these items alone accounts for 22 of the 28 net corrections. We identified this subset after scoring.
+
+\paragraph{Moving the boundary.}
+In 193 alternating six-turn exchanges, the fixed rule gets 184, 155 and 180 windows right on turns 1--4, 2--5 and 3--6, respectively. In 130 exchanges no window has a tie. Question counts identify the Justice in all three windows in 126 of these 130 exchanges.
 
 \section{Conclusion}
-Keeping 128 answer keys fixed still allowed 90 word-count decisions to reverse. After repair, a cue that almost always identifies a Justice when it conflicts with verbosity is close to chance in the corresponding meeting sample. We recommend releasing segment-to-speaker alignments alongside keys and reporting which predictions change under repair. Across four argument pipelines, adding rebuttals fixes 24 errors and introduces 24 others. Aggregate accuracy hides all 48 reversals (Appendix~\ref{sec:graph}).
+Restoring the speakers reversed 90 of 128 word-count predictions without changing a single answer key. When the two cues disagreed, question marks identified the Justice in 119/121 initial and 110/111 later exchanges, but the professor in just 16/31 meeting excerpts. We recommend releasing segment-to-speaker alignments alongside keys and reporting which predictions change under repair. Across four argument pipelines, rebuttals fix 24 errors and introduce 24 others. Aggregate accuracy hides all 48 changes (Appendix~\ref{sec:graph}).
 
 \section*{Limitations}
-The corpus metadata describes institutional roles. We have no independent labels for who controls an exchange. We cannot establish which inputs historical human judges saw. Our comparisons depend on punctuation, masking and the choice of excerpt boundaries. Recurring professors and Justices limit generalization beyond the sampled clusters. The paired and subgroup analyses are exploratory. The two settings differ in many ways, so the contrast cannot isolate an effect of institutional role.
+Our labels capture institutional roles. We lack independent judgments of who controls an exchange and cannot verify which inputs earlier judges saw. Punctuation, masking and excerpt boundaries affect our comparisons. We chose the subgroup and window checks after inspecting data. One professor appears in 930 of the 1,166 additional exchanges. Resampling meetings or cases cannot account for speakers who recur across clusters. Differences between the settings preclude a causal interpretation.
 
 \section*{Ethics and reproducibility}
-We use public transcripts and pseudonymous meeting IDs. These findings do not justify ranking individuals. The supplement includes numeric inputs, saved predictions and offline checks. The original hosted responses cannot all be regenerated. Claude and OpenAI Codex assisted with analysis, code, verification and drafting.
+We use public transcripts and pseudonymous meeting IDs. These findings do not justify ranking individuals. We release numeric inputs and predictions. Some hosted responses cannot be regenerated. Claude and OpenAI Codex assisted with analysis, code, verification and drafting.
 
+\ifdefined\reviewcopy
+\paragraph{Offline replay.}
+Run \path{scripts/paper_results.py} in the supplement with Python 3.12 and NumPy 1.26.4. It checks both prediction files, estimates and table entries byte for byte.
+\else
 \section*{Acknowledgments}
 We thank Dan Goldwasser for suggesting a second setting.
+\fi
 
 \clearpage
 \raggedbottom

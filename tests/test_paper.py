@@ -264,6 +264,10 @@ class TestPaper(unittest.TestCase):
         self.assertEqual([x["q_first"] for x in p["shifts"]], [184, 155, 180])
         z = d["second_and_shorter"]
         self.assertEqual((z["q_on_conflicts"], z["conflicts"]), (23, 24))
+        self.assertEqual(z["gained"] - z["lost"], 22)
+        self.assertEqual(d["totals"]["gained"] - d["totals"]["lost"], 28)
+        gains = [v["estimate"] for v in d["leave_one_out"].values()]
+        self.assertEqual((round(min(gains), 1), round(max(gains), 1)), (10.7, 12.6))
 
     def test_later_court_protocol_on_historical_test_data(self):
         from court_holdout import SESSION, score, court
@@ -362,7 +366,10 @@ class TestPaper(unittest.TestCase):
         self.assertTrue(pages[4].startswith("References"))
         body = "\n".join(pages[:4])
         self.assertNotIn("References", body)
-        for tag in ("Conclusion", "Limitations", "Ethics and reproducibility"):
+        for tag in (
+            "Conclusion", "Limitations", "Ethics and reproducibility",
+            "Acknowledgments", "10.7", "12.6", "930",
+        ):
             self.assertIn(tag, pages[3])
         self.assertIn("Which arguments", pages[5])
         self.assertIn("588", pages[5])
