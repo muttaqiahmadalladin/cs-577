@@ -92,7 +92,7 @@ cd report/paper
 tectonic paper.tex
 ```
 
-The manuscript has eight pages of content, a references page, and six pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. Remove names, identifying links and acknowledgments and use ACL review mode before double-blind submission. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
+The manuscript has eight pages of content, a references page, and six pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. For a local preview of the same paper in review mode run `python scripts/build_arr_preview.py` from the repository root. Inspect the result and any supplement for anonymity before submission. See [submission tasks](NEXT_EXPERIMENTS.md#pending-before-main-conference-review). PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
 
 ## Where to check each finding
 

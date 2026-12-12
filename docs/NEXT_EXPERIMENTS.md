@@ -2,6 +2,40 @@
 
 The model-free follow-up on the later Court session and the independent XML reconstruction are complete. The remaining model runs are proposals. No new model outputs have been collected. On previously examined data, label further analyses exploratory.
 
+## Pending before main-conference review
+
+The [NAACL 2027 call](https://2027.naacl.org/calls/main_conference_papers/) requires ARR reviews and a meta-review from October 2026 or earlier for the December 23 commitment. For a fresh submission the next target is [ACL 2027](https://2027.aclweb.org/calls/main/). ACL considers papers for Findings automatically. Check [ARR dates](https://aclrollingreview.org/dates) and [policies](https://aclrollingreview.org/cfp) before acting. Dates below are Anywhere on Earth.
+
+- [ ] **Settle review coverage first.** Confirm a qualified service contributor, their consent, the two-submission limit and registration. A nonauthor familiar with the work can serve if they endorse it and agree to the duties. Papers without qualifying service coverage enter a capacity lottery. Have every author check their OpenReview profile and ORCID now.
+- [ ] **Get coauthor approval** for the submission, venue, author order, disclosures and artifacts. Avoid simultaneous submission to an archival workshop during ARR review. The [NAACL Student Research Workshop](https://naacl27-srw.github.io/) is an alternative with a January 11, 2027 deadline and a student-status requirement.
+- [ ] **Compare the original AD3 relaxation with exact binary optimization** on identical cached inputs. Record fractional solutions, solver settings, ties and per-ID disagreements. If the original solver cannot be reproduced, retain the binary scope of the proof. Matching 82/151 alone cannot establish agreement on individual decisions.
+- [ ] **Repeat the later-session source check** with the pinned PDF extractor using [the instructions](COURT_FOLLOWUP.md). Preserve any discrepancy. The indexed-text analysis and historical calibration are complete.
+- [ ] **Prepare an anonymous supplement.** Inspect paths, logs, metadata, citations and redistribution rights. The public repository ZIP and Git history identify the authors.
+- [x] **Check manuscript layout.** Run `python scripts/build_arr_preview.py` from the root with Tectonic and the paper dependencies. The same manuscript builds to `work/acl-review.pdf` with line numbers, two-column appendix prose and full-width tables. The conclusion and limitations fit on page 8, with references on page 9. Recheck after revisions. The named paper stays unchanged.
+- [ ] **If approved, submit to January ARR by January 4, 2027.** Finish the Responsible NLP checklist and applicable registration forms by January 6. After feedback, decide whether to commit to ACL by March 15 or revise for another cycle. The build commands submit nothing.
+
+### Statistical claims for review
+
+Lead with the speaker audit. On 128 matched excerpts, the Jev role prompt gains 21.1 points [9.7, 32.6]. The prompts differ and the six-turn subset is less precise. Across the four full-graph versus direct comparisons, estimates range from −4.0 to +2.0 points and all 95% paired intervals include zero. Practical equivalence requires a justified margin and adequate precision.
+
+The [published human study](https://aclanthology.org/2025.naacl-short.72/) distinguishes adjudicated accuracy from inter-judge agreement. For a new comparison obtain permission, then match IDs, rendered transcript hashes, speaker letters, keys, question wording and response options. Record pseudonymous annotator IDs, votes and adjudication. Distinguish individual from panel accuracy. Compare model and panel answers on common items by resampling whole meetings in pairs. Account for repeated judges when generalizing over annotators. Without those data, omit the human comparison. It is optional for the audit.
+
+One check on a broader claim of no differences is the saved Sonnet versus Llama contrast of 12.0 points [3.1, 21.3] on 150 rebuilt excerpts. This selected comparison is exploratory, unadjusted for multiplicity and confounded by prompt format. It cannot establish a model-family ranking. Recompute from the project root with
+
+```bash
+PYTHONPATH=scripts python - <<'PY'
+import csv, json
+from paper_results import compare
+with open("data/icsi_rebuilt_snippets.jsonl") as f:
+    docs = list(map(json.loads, f))
+with open("results/paper/meetings.csv") as f:
+    records = list(csv.DictReader(f))
+def predictions(key):
+    return {r["id"]: r[key] for r in records}
+print(compare(docs, predictions("sonnet"), predictions("llama")))
+PY
+```
+
 ## 1. Completed model-free experiments
 
 The question rule fixed in commit `7c8173e` got 228/241 in eight later Court cases, with a paired advantage of 11.6 percentage points over first speaker. The [follow-up record](COURT_FOLLOWUP.md) explains the indexed extraction, the unrun direct PDF parser check, and how to repeat both. The original plan is preserved at `git show 7c8173e:docs/NEXT_EXPERIMENTS.md`.
