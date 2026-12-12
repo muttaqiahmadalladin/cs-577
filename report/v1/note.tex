@@ -213,6 +213,7 @@ This differs from the original, which used GPT-3.5-Turbo for both steps, token p
 Paired comparisons use the exact two-sided McNemar test, reported without correction for multiple comparisons.
 Intervals for a single accuracy are Wilson intervals.
 Intervals for a difference between two methods come from a bootstrap that resamples whole meetings (10,000 resamples), since snippets from one meeting share speakers.
+One professor appears in \VTopProfessorSnippets{} of the \VNumRebuilt{} snippets, and resampling meetings does not capture dependence through that speaker, so these intervals are likely somewhat too narrow.
 
 \section{Aggregation Methods}
 \label{sec:methods}
@@ -238,7 +239,7 @@ We evaluate a quantitative bipolar argumentation framework (QBAF) in the manner 
 The claim is ``A has more power than B'', with starting score $b$.
 Reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason.
 
-\emph{DF-QuAD} pools a list of strengths using
+\emph{DF-QuAD} \citep{rago2016discontinuity} pools a list of strengths using
 \[
 F(x_1,\ldots,x_n)=1-\prod_{i=1}^{n}(1-x_i).
 \]
@@ -253,7 +254,7 @@ b+b\,d & \text{if } d<0.
 \end{cases}
 \]
 
-\emph{Quadratic Energy} uses $h(x)=x^2/(1+x^2)$ for $x\geq 0$.
+\emph{Quadratic Energy} \citep{potyka2018continuous} uses $h(x)=x^2/(1+x^2)$ for $x\geq 0$.
 Applying a rebuttal to its target reason gives $r_{X,i}=s_{X,i}(1-h(a_{X,i}))$, and the energy is the difference between the sums of adjusted strengths, $E=\sum_{i}r_{A,i}-\sum_{i}r_{B,i}$.
 The final strength of the claim is
 \[
