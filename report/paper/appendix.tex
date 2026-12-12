@@ -1,0 +1,239 @@
+\onecolumn
+\appendix
+\section{What survives a different mapping or window?}
+\label{sec:bounds}
+
+\paragraph{Bounds on attribution error.}
+Let $n_{cp}$ count words displayed under letter $c$ and spoken by participant $p$. For participants $u,v$, assigning A to $u$ and B to $v$ costs $m=n_{Av}+n_{Bu}$ words. Reversing it costs $N-m$ for $N$ total words. We sum $\min(m,N-m)$ over excerpts before dividing by total words. This deliberately lets us use the true identities to minimize error on each excerpt.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Allowed mapping & Excerpts & Words & In conflict & Share & Excerpts affected\\
+\midrule
+Independent choice per displayed turn & 151 & 15,655 & 903 & 5.8\% & 139\\
+Best bijection per dyad & 147 & 15,043 & 4,191 & \BestShare\% & 140\\
+Best bijection per matched dyad & 125 & 12,679 & 3,613 & 28.5\% & 118\\
+Consistent turn endings & 128 & \Words & \Misplaced & \BadShare\% & \AnyBad\\
+\bottomrule
+\end{tabular}
+\caption{Different questions about attribution. Rows overlap. The first assignment can even change the person denoted by A between turns. The final row includes three excerpts with a third participant.}
+\label{tab:bounds}
+\end{table}
+
+The first row charges each turn's word count less its largest single-speaker contribution. Across 147 dyads, preserving the professor's letter in the key costs 8,758 words. This assignment is more costly than its reverse in 85 cases and tied in none.
+
+\paragraph{Moving the window.}
+Requiring ABABAB or BABABA excludes seven of 199 six-turn Court test excerpts with consecutive turns by one speaker. Each four-turn window now has two turns per speaker. We keep roles and masking fixed.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Set & Parents & Turns & First & Q untied & Q then first & Conflict & Common & All three\\
+\midrule\ShiftRows
+\bottomrule
+\end{tabular}
+\caption{First and Q then first use all parents. Q counts question marks. Conflict requires opposing cues. Common restricts Q to parents untied at every position. All three counts parents correct throughout.}
+\end{table}
+
+\paragraph{Additional meeting exchanges.}
+Merge adjacent segments from the same speaker, take the earliest eligible six turns and resume after the last. Require two participants with education fields, exactly one professor and at least 40 words. Exclude the original spans plus a buffer on both sides. Rerun independently at each buffer size. Samples overlap across rows.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Buffer & $n$ & Mtgs & Profs & First & W untied & Q untied & W half & Q half & Conflict\\
+\midrule\ExtraRows
+\bottomrule
+\end{tabular}
+\caption{Additional ICSI exchanges by buffer in segments. W counts words. Half columns give accuracy (\%) with half credit for ties. Conflict counts correct Q choices on disagreements. The final row restricts the 60-segment sample to meetings with no benchmark excerpt. Speakers can recur across meetings.}
+\end{table}
+
+\clearpage
+\section{Competing cues and results by case}
+\label{sec:diagnostics}
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrlll@{}}
+\toprule
+Data & Ties & Q untied & Half & Q $-$ words & Q $-$ first & Q $-$ GLM\\
+\midrule\CueRows
+\bottomrule
+\end{tabular}
+\caption{Ties in question marks, correct answers excluding ties, and overall accuracy giving ties half credit. Differences use A for ties and show paired percentage points with 95\% cluster intervals.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Data & $n$ & Gold & GPT-4o-mini & Llama & Gemma & GLM & Jev power & Jev role\\
+\midrule\ConflictRows
+\bottomrule
+\end{tabular}
+\caption{Counts underlying Figure~\ref{fig:conflict}. Gold counts higher-role speakers with more question marks but fewer words. System columns count predictions for the speaker with more question marks, irrespective of correctness.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrrrrrr@{}}
+\toprule
+Docket & Split & $n$ & Words & Q & First & GPT-4o-mini & Llama & Gemma & GLM & Jev power & Jev role\\
+\midrule\CaseRows
+\bottomrule
+\end{tabular}
+\caption{Correct answers by docket on masked Court excerpts. Q chooses the person with more question marks. Case totals give the units for the Court bootstrap.}
+\label{tab:docket}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & More / 100 & Less / 50 & Agree / 150\\
+\midrule\WordRows
+\bottomrule
+\end{tabular}
+\caption{Correct meeting answers when the professor speaks more or less, followed by total agreement with the word rule. No word-count ties occur in this set.}
+\end{table}
+
+
+\paragraph{How to read the counts.}
+Consider docket 25-170. The question rule gets 27 of 29 right and first speaker gets 20. In 25-498 the order reverses, with 16 and 18, respectively. Table~\ref{tab:docket} also shows how small some cases are. Each bootstrap draw keeps all excerpts from a selected case together. For a paired contrast, we subtract the two systems' counts within the same draw and divide by its total number of excerpts. This gives longer cases more weight within the draw. It does not require a model of independent turns within a case.
+
+\clearpage
+\section{Class balance, masking and run records}
+\label{sec:classes}
+The meeting key is A in 85/150 excerpts. In Court test it is A in 130/263. A high rate of predictions for A can therefore affect accuracy differently in the two settings. For example, the question rule predicts A on 81.3\% of meetings and retrieves only 24.6\% of the B examples. Its balanced accuracy falls to 55.2\%. We include both labels' precision and recall, macro-averaged F1 and Matthews correlation coefficient (MCC). Balanced accuracy is the mean recall across the two labels.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+Set & Prediction & A rate & Prec. A & Rec. A & Prec. B & Rec. B & Balanced & Macro F1 & MCC\\
+\midrule\MetricsRows
+\bottomrule
+\end{tabular}
+\caption{Class-level diagnostic measures. The test rows refer to the ten Court test cases. All values except MCC are percentages.}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All 333} & \multicolumn{2}{c}{Test 263}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Model & Base & Strict & Flips & Base & Strict\\
+\midrule\StrictRows
+\bottomrule
+\end{tabular}
+\caption{Correct predictions with the standard and strict masks. Flips count all changes, including those on identical inputs.}
+\end{table}
+
+On identical rendered inputs, a changed prediction is possible even without a changed cue. On the other inputs, the observed change can reflect both the edit and ordinary variation between calls. Strict masking was applied to every eligible transcript. Reporting both strata avoids selecting only the examples where an edit coincides with a switch.
+
+\paragraph{What can be replayed?}
+The numeric projection records each segment's participant, displayed letter and word count, and each graph group's three margins and three penalties. The source check reconstructs these values from the original cache, rule file, transcripts and metadata. A separate offline computation checks the five derived files, including the table entries and paired predictions. The new meeting sample stores only counts, pseudonymous identifiers and segment indices. A second extraction checks each index against the excluded spans.
+
+\paragraph{What requires a new run?}
+The batch archive gives final predictions for 7,245 judgments across 30 conditions. A judgment can share a request with other judgments. Full batch responses and the identities of retried items are missing. We can audit the outcomes and reconstruct prompts from the code, but cannot infer the proportion of defaults or recover a vendor's serving configuration. Exact Claude deployments and request times are also unresolved. A commit date records when an output entered version control.
+\clearpage
+\section{Which parts of argument aggregation can affect a decision?}
+\label{sec:graphchecks}
+
+\paragraph{A crossed comparison.}
+For each set of saved arguments, we independently include or omit rebuttals (B) and relation weights (L). R denotes reasons alone. With rebuttals absent, each reason contributes its own weight when active. With relations absent, the corresponding variables can turn off at no cost. Neither intervention generates new arguments. For Haiku, changing the scorer while retaining the writer also changes how validity and counterargument strength are elicited.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Writer & Scorer & RL hits & R to RL & R to RB & RL to full & RB to full & Certified\\
+\midrule\FactorRows
+\bottomrule
+\end{tabular}
+\caption{Each transition shows corrections / new errors on the same 150 excerpts. RL combines reasons and relations. RB is RR in Table~\ref{tab:graph}. Certified counts choices guaranteed to survive adding L after B by the margin bound. No original or crossed condition has an objective tie.}
+\end{table}
+
+\paragraph{Rescaling contradiction penalties.}
+Each side's best solution before penalties activates every strictly positive reason margin. If all are nonpositive, a single maximum suffices. To compute $C$, sum the weights of co-active pairs on the winning side, counting the repeated pair twice with its respective weights. A singleton incurs no cost. The winner's new score is at least its old score minus $\lambda C$ after dropping the same constant on both sides. An uncertified answer can remain unchanged even if several reasons deactivate.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\lambda$ & Terra / Jev & GLM / Jev & Haiku / Jev & Haiku / Haiku & Certified & Ties\\
+\midrule\ScaleRows
+\bottomrule
+\end{tabular}
+\caption{Hits (corrections / new errors) relative to zero penalty. Multiplier 1 recovers the released scale. The last columns count decisions across the four pipelines. We retain the unpenalized winner for an exact tie. All multipliers are sensitivity checks on fixed scores.}
+\end{table}
+
+\paragraph{All three decisions that change.}
+The two GLM errors involve nearly tied objectives before adding relations. For excerpt 40, the original margin of 0.04 is smaller than the 2.37 penalty for retaining the winning reasons. Reoptimizing both sides gives A a lead of 0.97. In contrast, on excerpt 28 the penalties shift the Haiku decision toward the professor. These examples exhaust the changes at the released scale. Neither a close score nor an inconclusive margin bound implies that a switch will occur.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}rllcrrrrrr@{}}
+\toprule
+ID & Writer & Scorer & Key & RB & $D$ & $C$ & Full & New lead & Outcome \\
+\midrule
+40 & GLM & Jev & B & B & 0.04 & 2.37 & A & 0.97 & New error\\
+109 & GLM & Jev & B & B & 0.08 & 2.13 & A & 1.24 & New error\\
+28 & Haiku & Haiku & B & A & 0.40 & 2.40 & B & 1.20 & Correction\\
+\bottomrule
+\end{tabular}
+\caption{Absolute leads before and after adding relations. $C$ is the cost of keeping the original winning solution. A new lead reflects optimization on both sides, so it need not equal $C-D$.}
+\label{tab:exception}
+\end{table}
+
+\clearpage
+\section{Reassigning rebuttals and changing the aggregation rule}
+\label{sec:reassign}
+\paragraph{Exact effect of reassignment.}
+For each group of three reasons we evaluate the best nonempty subset under each of six permutations of the rebuttal weights. Write $l_k$ and $u_k$ for the lowest and highest of these optima for aspect $k$ on a given side. The score of a speaker with four nonempty optima $v$ is
+\[
+H(v)=\begin{cases}
+\sum_k\max(0,v_k) & \text{if any }v_k>0,\\
+\max_k v_k & \text{otherwise.}
+\end{cases}
+\]
+This function is nondecreasing in each coordinate. Independent permutations let each side attain all its minima or maxima together. The smallest A-minus-B gap is $H(l_A)-H(u_B)$ and the largest is $H(u_A)-H(l_B)$. We can thus check all 1,679,616 assignments with 48 local optimizations per graph. A range entirely on one side of zero guarantees stability. A range spanning both signs admits a reversal. No range ends at zero.
+
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Rebuttals without relations} & \multicolumn{4}{c}{Full graph}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Writer & Scorer & Stable & Boundary & Flip & Correct & Stable & Boundary & Flip & Correct\\
+\midrule\MatchRows
+\bottomrule
+\end{tabular}
+\caption{Sensitivity to reassigning scores. Boundary denotes a possible tie at an extreme. Flip means at least one permutation selects the opposite speaker. Correct counts initially correct decisions within Flip. These are possibilities under fixed scores, not error rates for randomly sampled permutations.}
+\end{table}
+
+\paragraph{A concrete contrast.}
+For excerpt 40 in Table~\ref{tab:exception}, reassignment can move the full A-minus-B margin from $-9.54$ to $5.37$. For excerpt 28 it remains between $-3.36$ and $-1.20$. The latter correction survives every reassignment. All weights stay with their original speaker and aspect, so the analysis preserves both the total rebuttal weight and the distribution within each group. Regenerating or rescoring the arguments could change both.
+\begin{table}[!htbp]
+\centering\smalltable
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{DF-QuAD}&\multicolumn{4}{c}{Quadratic energy}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Writer & Flat .5 & Flat J & Group .5 & Group J & Flat .5 & Flat J & Group .5 & Group J\\
+\midrule\GradualRows
+\bottomrule
+\end{tabular}
+\caption{Correct predictions out of 150 for all 24 gradual variants. J uses the normalized professor scores from Jev as the prior. Group combines reasons within aspect first.}
+\label{tab:gradual}
+\end{table}
+\paragraph{Gradual acceptance.}
+We implement two ways of revising the base strength $b$ of a claim with supports $S$ and attacks $T$ \citep{rago2016discontinuity,potyka2018continuous,freedman2025argllm}. Write $x_+=\max(x,0)$. For DF-QuAD take $d=\prod_{t\in T}(1-t)-\prod_{s\in S}(1-s)$ and $h(x)=x_+$. For quadratic energy take $d=\sum S-\sum T$ and $h(x)=x_+^2/(1+x_+^2)$. Both return
+\[
+ b+(1-b)h(d)-b h(-d).
+\]
+Apply this first to each reason with its own rebuttal as attacker. A's reasons support the final claim and B's attack it. The grouped variant first evaluates each aspect from $0.5$ and passes the signed score $2u-1$ for aspect result $u$ to the final claim. Its magnitude supplies support when positive or attack when negative. A final score of at least $0.5$ predicts A. Table~\ref{tab:gradual} reports every combination.

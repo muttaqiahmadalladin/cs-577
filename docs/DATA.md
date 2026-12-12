@@ -24,23 +24,15 @@
 
 Step 2 gives, for every line of every released snippet, the ICSI participant who said it. Comparing that with the letters the lines are displayed under:
 
-- In the released text each displayed turn ends with the first segment of the next corpus speaker. A letter therefore does not stand for one participant throughout a snippet.
-- **Reading 1: a letter is the speaker of the last line of its turns.** The letters then map one-to-one onto the two participants in 128 snippets with exactly one professor, and the released label names the professor in 128 of 128. Under this reading 7,596 of 13,185 words (57.6%) are displayed under the other participant's letter, and in 73 of the 128 snippets more than half of the words are.
-- **Reading 2: a letter is whoever says most of the words shown under it.** The text is then mostly attributed correctly, and the released label names the letter carrying most of the professor's words in 69 of the 128 snippets.
-- Under either reading the displayed text and the labels disagree in about half of the snippets.
-- In the other 23 snippets a letter covers two participants (22) or only one participant speaks (1).
+- **No assignment needed.** In 139 of the 151 released excerpts, at least one displayed turn contains lines from multiple corpus participant IDs. Overall 326/906 displayed turns are mixed. Even allowing the participant to change every turn leaves 903 of 15,655 words in conflict.
+- **Best possible letter assignment.** For 147 two-person excerpts, sum the smaller word cost of the two bijections in each excerpt. At least 4,191/15,043 words (27.9%) conflict. This mapping is allowed to invalidate the key.
+- **Turn endings.** For 128 excerpts the people speaking at the ends of A and B turns identify two consistent, different participants. The key selects the professor in 128/128. Under that assignment 7,596 of 13,185 words (57.6%) conflict, with at least one conflict in 121/128. This set includes three excerpts with a third speaker. Of the 23 remaining excerpts, one is a monologue and 22 require reassignment.
 
-What this does and does not establish:
+The released cache contains the same conversation and key as each of the 151 CSV rows. Exact binary optimization on that cache recovers 82 correct (54.3%). This cannot establish what human judges saw or verify individual historical outputs under the original relaxed solver. We cannot identify the process that produced the mismatches.
 
-- The cached GPT-3.5 arguments in the release were generated from this text: the conversation stored with each cached snippet equals the corresponding row of `meeting.csv` for all 151 (`convert_released_cache.py` asserts this).
-- The code that built the snippets is not in the public repository, so the step that produced the mismatch is unknown.
-- Our solver, run on those cached arguments, reproduces the paper's published factor-graph accuracy of 54.3% exactly (82 of 151), so that number was computed on this text.
-- We do not know what text the paper's human judges saw.
-- These observations have not yet been confirmed with the authors of the released file.
+Run `python scripts/paper_results.py` for the [bounds and individual counts](../results/paper/estimates.json) and `python scripts/check_against_released.py --show 0` after obtaining the pinned sources to inspect the Bro025 example. The rebuilt set uses turn endings where possible. Overall 142/150 labels retain the released letter.
 
-Every number above is recomputed by `python3 scripts/analyze.py --check` (the "Data section" block) and can be inspected row by row with `python3 scripts/check_against_released.py --show <row>`. Example, row 0 (meeting Bro025, line 1858 of `Bro025.mrt`): the professor's question "do you have any way of assessing how well or how poorly the noise estimation is currently doing?" is displayed under A, and the released label is B.
-
-The rebuilt set uses reading 1 for its letters (step 4), which is why 142 of its 150 labels equal the released labels.
+The [extra ICSI windows](../data/icsi_transfer.csv) use buffer sizes of 0, 15 and 60 nonempty corpus segments around every original span. The [source script](../scripts/icsi_transfer.py) greedily scans eligible six-turn exchanges at each buffer independently. Differences are professor minus other participant. Within each buffer accepted windows never overlap. The 60-segment sample is the main sensitivity check. It has 1,166 windows in 61 meetings with just five professors. Of these, 220 windows come from 16 meetings outside the released set.
 
 ### Per-snippet differences
 

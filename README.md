@@ -4,20 +4,24 @@
 
 Muttaqi Ahmad Alladin, Krish Patel and Jiwon Kim · Purdue University · Equal contribution
 
-[Eight-page paper](report/paper/paper.pdf) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
+[Paper and appendices](report/paper/paper.pdf) · [Next experiments](docs/NEXT_EXPERIMENTS.md) · [Reproduction guide](docs/PAPER.md) · [Meeting decisions](results/paper/meetings.csv) · [Court decisions](results/paper/court.csv)
 
 This branch is a working draft for coauthor review. It revisits [Wu et al. (NAACL 2025)](https://aclanthology.org/2025.naacl-short.72/) and examines when simple cues recover a speaker's institutional role. The gold answer is the professor or the Justice. It need not be the person steering the exchange.
 
 | Comparison | Result |
 | --- | --- |
 | Released graph and cache | 82/151 correct, matching the reported 54.3%. Always A gets 83. |
+| Attribution without a letter convention | 326 of 906 displayed turns contain multiple speaker IDs. Even the best A/B assignment per two-person excerpt leaves 4,191 of 15,043 words in conflict (27.9%). |
 | Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution moves Jev from 63 to 90 correct and word count from 59 to 83. |
 | Word count and question marks favor different speakers | The person with more question marks holds the higher role in 16/31 meetings and 119/121 Court test excerpts. |
 | Ten Court test cases | Question marks get 229/263, first speaker 214/263 and GLM 205/263. |
 | When question counts tie | On Court test, choosing A yields 229/263 overall, B yields 250, more words yields 244 and the first speaker yields 247. The latter rule gets only 87/150 in meetings. These are exploratory comparisons. |
 | Swapping A and B | Llama-3.3-70B gets 130/263 on Court test under both assignments. The two runs have 54 gains and 54 losses. Only 76 excerpts are correct twice. |
 | Repeated Court inputs | GLM switches on 53/188 inputs with identical reconstructed text. Differences between runs cannot all be assigned to masking. |
-| Four argument pipelines on 150 rebuilt meeting excerpts | Adding relation factors changes 3 of 600 paired decisions. The pipelines reuse the same excerpts. |
+| New meeting windows | Question marks pick the professor on 138/240 cue conflicts in 1,166 additional exchanges from 61 meetings. Five professors recur. |
+| Moving the window | In 124/127 strictly alternating Court test exchanges with no question ties across three positions, question counts pick the Justice every time. |
+| Four argument pipelines on 150 rebuilt excerpts | Adding rebuttals produces 24 gains and 24 losses. Adding relations changes 3/600 choices. At the released weights the binary objective guarantees 588 remain unchanged. |
+| Reassigning rebuttal weights | Across all 1,679,616 assignments within speaker and aspect, 538/600 full choices cannot change. These are fixed-score interventions. |
 
 The saved Llama results cover direct prompts and edits. Claims about Llama graph gains or model size require matched experiments. [The guide](docs/PAPER.md#what-a-matched-model-comparison-would-require) describes the missing comparison.
 
@@ -39,7 +43,7 @@ The [course report](report/report.pdf), [earlier manuscript](report/v1/) and [Ze
 
 Released snippets (151, always answering A scores 55.0%): the XOR factor graph reproduces the published 54.3%, and no method we tried scores higher than the base rate. Details are in the report.
 
-Tracing each released snippet back to the ICSI corpus shows that its displayed speaker letters and its label disagree: under the reading of the letters that makes the labels correct, 57.6% of the words appear under the other speaker's letter. The evidence and its limits are in the report's Data section and in [docs/DATA.md](docs/DATA.md). We therefore rebuilt the snippets with speakers taken from the corpus.
+On 128 excerpts with a consistent turn-ending mapping, 57.6% of words appear under a conflicting speaker letter. All 128 answer keys agree with the professor's letter under this convention. The evidence and its limits are in the report's Data section and in [docs/DATA.md](docs/DATA.md). We therefore rebuilt the snippets with speakers taken from the corpus.
 
 ICSI-rebuilt snippets (150, always answering A scores 56.7%):
 
@@ -57,7 +61,7 @@ Argument-based methods on the same span, by who wrote and who scored the argumen
 | Claude Haiku, one pass | Jev | 68.0% | 73.3% | 70.0% | 70.0% | 73.3% |
 | Claude Haiku, one pass | Haiku | 68.0% | 68.7% | 67.3% | 68.0% | 64.7% |
 
-Claude Sonnet asked directly scores 76.0%. In no row does the full graph differ significantly from asking the model directly (largest gap: GLM-5.3, 69.3% against 73.3%, p = 0.44). Gradual argumentation (68.7% to 74.0% over 24 variants) and a debate judged by GLM-5.3 (67.3% and 69.3%) give the same picture. A majority vote of four direct answers scores 77.3% (p = 0.078 against Jev alone).
+Claude Sonnet asked directly scores 76.0%. All four paired cluster intervals for the full graph versus the direct writer include zero. The largest absolute difference is four percentage points for GLM-5.3. Gradual argumentation (68.7% to 74.0% over 24 variants) and a debate judged by GLM-5.3 (67.3% and 69.3%) give the same picture. A majority vote of four direct answers scores 77.3% (p = 0.078 against Jev alone).
 
 The released cache matches the CSV and gives 82/151 correct. We cannot establish what the human judges saw or how every original run was constructed.
 

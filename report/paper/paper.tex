@@ -16,7 +16,7 @@ Purdue University\\{\small $^{*}$Equal contribution \quad $\cdot$ \quad Working 
 \begin{document}
 \maketitle
 \begin{abstract}
-A benchmark can identify the right speaker in its answer key while assigning that person’s words to someone else. We align all 151 test excerpts of a conversational power benchmark to the ICSI Meeting Corpus. In 128 excerpts a consistent mapping of letters to participants preserves the key, yet \BadShare\% of words appear under a conflicting speaker letter. Restoring attribution raises a decision model's score from 63 to 90 correct and a word-count rule from 59 to 83. We then ask which cues predict the designated institutional role. When word count and question marks favor different speakers, the one with more question marks holds that role in 16 of 31 meeting excerpts and 119 of 121 masked U.S. Supreme Court test excerpts. Decision-level comparisons reveal two further patterns. Swapping speaker letters leaves Llama's Court test accuracy unchanged while reversing 108 of 263 choices. Adding relations to four argument pipelines changes only three of 600 meeting decisions. These results motivate checking speaker alignment, competing cues and individual decisions before attributing an accuracy gain to social reasoning.
+Who spoke which words matters for evaluating conversational power. We locate all 151 test excerpts from a published benchmark in the ICSI Meeting Corpus. In \MixedExcerpts{}, a single displayed turn combines multiple participants' speech. Even the best assignment of letters to participants within each two-person excerpt misattributes \BestShare\% of words. On 128 excerpts where we can preserve the answer key, restoring speakers raises a decision model from 63 to 90 correct and a word-count rule from 59 to 83. We then test what predicts the institutional role. When word count and question marks favor different speakers, the one with more question marks holds that role in 16/31 meeting excerpts and 119/121 masked U.S. Supreme Court test excerpts. Finally we isolate the effects of argument aggregation. Across four pipelines, adding rebuttals corrects 24 errors and creates 24 others. Adding relations changes just three decisions. A bound on the binary graph objective guarantees stability for 588 of 600 choices at the released weights.
 \end{abstract}
 
 \section{Introduction}
@@ -65,13 +65,16 @@ Seg. & Speech (abridged) & File & Corpus\\
 \label{fig:audit}
 \end{figure}
 
-\paragraph{Interpreting the letters.}
-A displayed turn begins with a letter and can contain several lines. We first associate its letter with the participant who spoke the last nonempty line. We retain that mapping if each letter gives the same participant across turns and the two participants are distinct. In 128 excerpts this succeeds and the professor's letter agrees with the key in every one. This is a testable mapping convention. The original segmentation procedure is unknown.
+\paragraph{How much can relabeling fix?}
+In 326 of 906 displayed turns, the lines come from multiple participant IDs. These mixed turns occur in \MixedExcerpts{} of 151 excerpts. No permutation of A and B can separate the speakers within such a turn. For each of 147 two-person excerpts, we try both assignments and keep whichever attributes more words correctly, even if it invalidates the answer key. At least 4,191 of 15,043 words (\BestShare\%) still conflict with the chosen speaker. Appendix~\ref{sec:bounds} gives the calculation.
+
+\paragraph{Preserving the key.}
+Each displayed turn begins with a letter and can span several lines. We associate its letter with the participant who spoke the last nonempty line. We retain that mapping if each letter gives the same participant across turns and the two participants are distinct. In 128 excerpts this succeeds and the professor's letter agrees with the key in every one. This is a testable mapping convention. The original segmentation procedure is unknown.
 
 Within this subset, we count the whitespace-delimited words in each segment whose participant differs from the one mapped to its displayed letter. We find \Misplaced{} of \Words{} words (\BadShare\%) in conflict, spread over \AnyBad{} excerpts. This measures attribution at the word level. All 128 labels stay fixed. Figure~\ref{fig:audit} illustrates why relying on the key alone would miss the problem.
 
 \paragraph{Reconstruction.}
-We merge adjacent segments from the same participant. One excerpt (52) has only one speaker and drops out. In 22 further excerpts without a consistent mapping we assign A to the first focal participant and B to the other. Of the resulting 150 keys, 142 agree with the original letter. We retain a third participant as C in excerpts 36, 108 and 122. Only 85 of the 150 rebuilt excerpts consist of six turns by exactly two speakers. Restoring speakers can change turn boundaries even as every spoken word stays in place.
+We merge adjacent segments from the same participant. One excerpt (52) has only one speaker and drops out. In 22 further excerpts without a consistent mapping we assign A to the first focal participant and B to the other. Of the resulting 150 keys, 142 agree with the original letter. We retain a third participant as C in excerpts 36, 108 and 122. Only 85 of the 150 rebuilt excerpts consist of six turns by exactly two speakers. Restoring speakers can change turn boundaries while preserving word order.
 
 \begin{table*}[t]
 \centering\smalltable
@@ -88,7 +91,7 @@ Matched subset & $n$ & Mtgs & Old & New & Gain [95\% CI] & Old & New & Gain [95\
 \end{table*}
 
 \subsection{What changes with attribution?}
-We first reproduce the published graph accuracy from the released argument cache. Each cached transcript and label matches the corresponding CSV row. With the published rule file we recover \GraphHits/151 (54.3\%), one fewer correct than always answering A (83/151). This agreement cannot establish which version human judges saw or the inputs to each historical run.
+We reproduce the reported graph accuracy from the public cache using exact binary optimization. \citet{wu2025power} used an AD3 relaxation. Equal accuracy need not imply identical decisions. Each cached transcript and label matches the corresponding CSV row. With the published rule file we recover \GraphHits/151 (54.3\%), one fewer correct than always answering A (83/151). This agreement cannot establish which version human judges saw or the inputs to each historical run.
 
 For a direct paired test we take the professor question from the saved Jev evaluations on the 128 matched excerpts (Table~\ref{tab:pair}). Jev goes from 63 to 90 correct. It gains 42 answers and loses 15. Even choosing the speaker with more words gains 24 net answers. Part of the improvement therefore requires no change in reasoning ability. Reassigning lines changes a simple count enough to change the decision.
 
@@ -133,7 +136,7 @@ Method & Hits & Acc.\ [95\% CI] & Hits & Acc.\ [95\% CI] & Hits & Acc.\ [95\% CI
 
 \section{When cues disagree}
 \subsection{Accuracy across settings}
-Table~\ref{tab:cross} shows two different orderings. On meetings, word count gets 100/150, compared with 89 for question marks and 83 for the first speaker. The best recorded direct result is Sonnet at 114. Among systems evaluated in both settings, GLM leads on meetings at 110. Even this score is just ten answers ahead of word count.
+Table~\ref{tab:cross} compares settings. Appendices~\ref{sec:diagnostics} and~\ref{sec:classes} report case and class breakdowns. On meetings, word count gets 100/150, compared with 89 for question marks and 83 for the first speaker. The best recorded direct result is Sonnet at 114. Among systems evaluated in both settings, GLM leads on meetings at 110. Even this score is just ten answers ahead of word count.
 
 On the Court test cases, question marks lead with 229/263. The best direct system, GLM, gets 205. The paired gap is 9.1 points [3.2, 14.8]. First speaker alone gets 214. The advantage of counting question marks over going first is less certain at 5.7 points [$-1.2$, 13.0]. Position could be partly induced by the excerpt construction. Taking only the beginning of a run can favor a Justice who starts a new line of questioning by interrupting another speaker.
 
@@ -184,6 +187,12 @@ A complementary split uses only word count. On meetings each of the three batche
 
 \paragraph{Comparable lengths and visible markers.}
 Restricting both corpora to dyads with six turns leaves 85 meetings and 199 Court test examples. Question marks versus words gives 51 versus 56 correct in meetings and 178 versus 106 in Court. Among 101 Court test examples without the explicit mask strings or in-text speaker references checked by our script, question marks get 86 and GLM gets 76. Restricting to the 237 test outputs where GLM printed only A or B gives 208 versus 185. Each restriction changes the sample. None identifies why a model made a particular choice.
+
+\paragraph{Moving the start of the exchange.}
+In 192 strictly alternating six-turn Court test excerpts, we shift a four-turn window one turn at a time. First-speaker accuracy goes from 157 to 35 and back to 157 correct. In the 127 exchanges with unequal question counts at all three positions, question marks identify the Justice at all three in 124. Yet using first speaker to break ties drops from 180 to 150 correct out of 192 at the middle position. The question cue survives this shift more consistently than the fallback.
+
+\paragraph{Beyond the selected meetings.}
+We extract 1,166 further six-turn exchanges from ICSI, excluding the released spans and a buffer of 60 segments on either side (Appendix~\ref{sec:bounds}). In 240 conflicts, the speaker with more question marks is the professor 138 times (57.5\%). Just five professors appear, one in 930 exchanges. Restricting to meetings entirely absent from the benchmark gives 24/43. The near-deterministic association in Court remains absent in this broader meeting sample.
 
 \section{Stability under text edits}
 \subsection{Swaps and punctuation}
@@ -249,7 +258,7 @@ Writer & Scorer & Direct & R & RR & Full & GE & $+B$ & $+L$ & Pair & Full $-$ Di
 \end{table*}
 
 \paragraph{A direct solution for the graph.}
-Exactly one speaker wins. The winning side needs at least one active reason and the losing side can have none. Each reason and its rebuttal are mutually exclusive and exhaustive. Let $s_i$ and $a_i$ denote the reason and rebuttal scores rounded to two decimal places as in the implementation. Activating reason $i$ in place of its rebuttal changes the objective by
+Under the binary rules exactly one speaker wins. The winner needs at least one active reason. The loser has none. Each reason and its rebuttal are mutually exclusive and exhaustive. Let $s_i$ and $a_i$ denote the reason and rebuttal scores rounded to two decimal places as in the implementation. Activating reason $i$ in place of its rebuttal changes the objective by
 \[
 d_i=20s_i-18a_i.
 \]
@@ -260,15 +269,23 @@ With relations, a cross-speaker similarity can never constrain two active reason
  F_k(S)=\sum_{i\in S}d_i-
  \sum_{(i,j,w)\in E} w\,\mathbf{1}\{i,j\in S\}.
 \]
-We enumerate all eight subsets for each aspect, including the empty set. We sum positive aspect optima or take the best nonempty subset across aspects if all optima are zero. This enumeration agrees with the integer program on all 151 released decisions and all $150\times4\times3$ rebuilt decisions across graph stages. Individual contradiction weights are bounded by one. The effect on a decision depends on the cumulative penalty relative to the gap between sides.
+We consider all eight subsets for each aspect, including the empty set. We sum positive aspect optima or take the best nonempty subset across aspects if all optima are zero. This enumeration agrees with the integer program on all 151 released decisions and all $150\times4\times4$ rebuilt decisions with rebuttals and relations independently on or off. Individual contradiction weights are bounded by one. The effect on a decision depends on the cumulative penalty relative to the gap between sides.
 
 \paragraph{A repeated edge.}
 For A in the first aspect, the released rules use pairs $(1,2),(2,3),(2,3)$. The other groups use $(1,2),(1,3),(2,3)$. We keep the file as released for reproduction. Substituting the common pattern changes just excerpt 2 on the original inputs, moving accuracy from \GraphHits{} to \VariantHits{} correct. No rebuilt decision changes under this substitution.
 
 \paragraph{Which decisions change?}
-Adding rebuttals changes 11 to 14 decisions per pipeline. Relations then change three of 600 choices, correcting one Haiku error and introducing two GLM errors. The 600 choices reuse 150 excerpts. Small net changes relative to the direct writer can have a different explanation. The GLM graph corrects 18 direct errors and introduces 24. The Haiku graph with Jev scores corrects 14 and introduces 11. The signs differ across pipelines and all paired intervals include zero (Table~\ref{tab:graph}).
+Adding rebuttals to reasons corrects 11 errors and creates three for Terra, compared with three corrections and eight new errors for Haiku scored by Jev. Across pipelines the 24 corrections exactly offset 24 new errors. Adding relations next changes only three of 600 choices, correcting one Haiku error and introducing two GLM errors. Reversing the order, relations change just one choice before rebuttals enter. The 600 choices reuse 150 excerpts.
 
-The word split helps interpret these differences. When the professor speaks less ($n=50$), switching from direct answers to a Jev-scored graph takes Terra from 17 to 24 correct, Haiku from 11 to 21 and GLM from 29 to 23. In the other 100 excerpts the respective changes are 92 to 84, 91 to 84 and 81 to 81. With Haiku scoring its own graph the two changes are 11 to 12 and 91 to 90. Gains on quieter speakers depend on the pipeline.
+\paragraph{Why do relations rarely matter?}
+Let $D$ be the winning margin without relations and $C$ the total contradiction cost of retaining the winner's active reasons. At penalty multiplier $\lambda\geq 0$, the winner can keep that solution and lose at most $\lambda C$. The other side cannot improve. Thus $D>\lambda C$ guarantees the same decision. At the released scale this certifies 588/600 choices. At $20\times$, only 247 remain certified, yet just 17 actually change, with eight corrections and nine new errors. The bound is sufficient and can be loose because either side can drop reasons.
+
+\paragraph{Does each rebuttal need its own reason?}
+Keeping the scores fixed, we reassign the three rebuttal weights within each speaker and aspect. Across all $6^8$ assignments per graph, 538/600 full decisions cannot change. The effect is concentrated where adding rebuttals already mattered. Without relations, reassignment can reverse 25 of the 48 choices changed by adding rebuttals, compared with 29 of the other 552. This tests how the optimizer uses the supplied scores. Scoring a rebuttal against a different reason could change its weight. Appendices~\ref{sec:graphchecks} and~\ref{sec:reassign} give all changes and the derivation.
+
+\paragraph{Comparison with direct predictions.} The GLM graph corrects 18 direct errors and introduces 24. The Haiku graph with Jev scores corrects 14 and introduces 11. The signs differ across pipelines and all paired intervals include zero (Table~\ref{tab:graph}).
+
+Splitting by speaking volume helps interpret these differences. When the professor speaks less ($n=50$), switching from direct answers to a Jev-scored graph takes Terra from 17 to 24 correct, Haiku from 11 to 21 and GLM from 29 to 23. In the other 100 excerpts the respective changes are 92 to 84, 91 to 84 and 81 to 81. With Haiku scoring its own graph the two changes are 11 to 12 and 91 to 90. Gains on quieter speakers depend on the pipeline.
 
 \paragraph{Other aggregation rules.}
 We also compute grounded acceptance \citep{dung1995acceptability,amgoud2002reasoning}. A rebuttal defeats its reason if at least as strong. A reason defeats strictly weaker opposing reasons. Iteratively accept nodes with all attackers rejected and reject nodes with any accepted attacker until the labels stabilize. We choose the side with more accepted reasons, breaking ties by summed reason strength and then A. All four comparisons with direct answers include zero. Across two update rules \citep{freedman2025argllm}, two groupings, two priors and three writers, the 24 gradual variants score 103--111/150.
@@ -280,12 +297,12 @@ The published GPT-3.5-Turbo comparison used a single model and token probabiliti
 On the same words and answer keys, restoring speaker attribution gains 27 answers for Jev and 24 for word count. The next question is what the repaired task rewards. Under competing cues, more question marks identify the Justice in 119/121 Court test excerpts and the professor in 16/31 meeting excerpts. Paired comparisons then distinguish two sources of similar scores. Reversing speaker letters produces large offsetting gains and losses for Llama, whereas adding relation factors rarely changes a decision at all. Releasing alignments, cue counts and paired predictions makes all three findings checkable.
 
 \section*{Limitations}
-We measure the recovery of institutional roles under specific conventions. We lack independent judgments of momentary influence, deference or control. The two settings differ in genre, participant selection, transcription and prompting. Neither simple rules nor model predictions isolate a cause. We selected the diagnostic slices after inspecting results. A prospective evaluation could reserve new speakers and cases, balance question counts against speaking time, hide IDs, randomize who starts and repeat each condition under the same serving configuration.
+Our graph bounds assume binary decisions. With fractional activations, cross-speaker factors may matter. Our labels identify institutional roles under specific conventions. We lack independent judgments of momentary influence, deference or control. The two settings differ in genre, participant selection, transcription and prompting. Neither simple rules nor model predictions isolate a cause. We chose diagnostic subsets and ablations after seeing the main results. A prospective evaluation could reserve new speakers and cases, balance question counts against speaking time, hide IDs, randomize who starts and repeat each condition under the same serving configuration.
 
 The original meetings are public and may be in training data. Recent Court transcripts reduce the time available for exposure but do not establish its absence. Neither setting supports a population estimate. Longer meeting windows also change the task. In 115 of 150 windows extended by 15 segments on each side, and 148 extended by 60, at least one additional speaker appears. We therefore focus on the original spans.
 
 \section*{Ethics and transparency}
-We use public transcripts and pseudonymous meeting IDs. Our results do not support ranking people in workplaces. We shared the attribution discrepancy with the original research team. Its cause remains unresolved.
+We use public transcripts and pseudonymous meeting IDs. Our results do not support ranking people in workplaces. We shared the attribution discrepancy with the original research team. The source of the mismatch remains unresolved.
 
 AI assistance included Claude for investigating the data, programming and drafting, and OpenAI Codex for additional analysis code, verification and manuscript revision. All model outputs come from the original project runs.
 
@@ -295,5 +312,7 @@ The companion repository provides the extraction scripts, source hashes, per-exc
 \section*{Acknowledgments}
 We thank Dan Goldwasser for suggesting that we investigate a second conversational setting.
 
+\clearpage
 \bibliography{references}
+\input{appendix}
 \end{document}

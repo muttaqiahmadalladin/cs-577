@@ -1,6 +1,6 @@
 # Reproducing the working paper
 
-[Eight-page paper](../report/paper/paper.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
+[Full paper and appendices](../report/paper/paper.pdf) · [Method and results](../report/paper/paper.tex) · [Complete estimates](../results/paper/estimates.json)
 
 This revision starts from commit `f062e64`. The older [course report](../report/report.pdf) and [v1 draft](../report/v1/) remain unchanged for comparison. Their text, submission notes, and numerical summaries are historical. The Zenodo v1.0.0 DOI identifies an earlier snapshot. This branch carries no new archival DOI.
 
@@ -17,7 +17,7 @@ python scripts/run_scotus_and_perturbations.py --score-only
 python -m unittest discover -s tests -q
 ```
 
-The first command after installation reads 204 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. There are 24 tests, including checks on the compiled eight-page PDF, the paired swaps, tie policies and graph results by speaking volume. A failing check should be investigated before any regeneration.
+The first command after installation reads 205 inputs, reruns the analysis and compares five generated files byte for byte. The second independently verifies the batch summary, including A/B swaps, and stops on missing, invalid or duplicate predictions. The tests check the extraction constraints, repeat controls, optimizer, metric definitions and headline counts. The 32 tests include checks on the compiled PDF, paired swaps, tie policies, graph ablations, speaker attribution and the separate follow-up scorer. A failing check should be investigated before any regeneration.
 
 | Output | What it records |
 | --- | --- |
@@ -25,7 +25,7 @@ The first command after installation reads 204 inputs, reruns the analysis and c
 | [court.csv](../results/paper/court.csv) | Case, split, key, signed cue gaps, predictions and both masking conditions. |
 | [estimates.json](../results/paper/estimates.json) | Paired results, intervals, confusion metrics, leave-one-speaker-out counts, subgroup checks, perturbations and graph comparisons. |
 | [inputs.sha256](../results/paper/inputs.sha256) | SHA-256 digests of analysis inputs. Use `shasum -a 256 -c results/paper/inputs.sha256` as a quick integrity check. |
-| [numbers.tex](../report/paper/numbers.tex) | All seven results tables, the cue figure coordinates and audit macros. The worked example and prose are manually typeset. |
+| [numbers.tex](../report/paper/numbers.tex) | Main results tables, appendix tables, cue figure coordinates and audit macros. The worked example, mapping bounds, three changed decisions and prose are typeset in the source. |
 
 The original letter in `released_gold` can have a different interpretation on reassigned rows. Restrict comparisons to `letters == kept` in [released_vs_rebuilt.csv](../data/released_vs_rebuilt.csv) and join by string ID. Row 52 has no rebuilt counterpart. The historical field `professor` denotes the higher-role letter in both corpora. In Court that is the Justice.
 
@@ -59,13 +59,14 @@ python scripts/build_dataset.py --check
 python scripts/build_dataset.py
 python scripts/convert_released_cache.py
 python scripts/paper_graph.py
+python scripts/icsi_transfer.py
 python scripts/paper_results.py --solver
 python scripts/analyze.py --check
 ```
 
 The [source list](../scripts/get_sources.py) pins the original study to `fed11b69765b4a398ce4a985adedfb65ec3098ab` plus the ICSI MRT and metadata archives. The builder locates each excerpt by normalized text and creates the local `work/` records. Use the provided restricted cache converter only with the verified input. The projection check compares the original cache with the CSV, checks the topology and regenerates [the numeric audit input](../data/icsi_audit_inputs.jsonl). Each row holds a label, segment-level displayed letter, participant ID, word count, turn-ending mapping, education metadata and eight graph groups. Each group stores three weighted margins and three relation penalties.
 
-The solver check compares the enumerator against PuLP/CBC separately for 151 original decisions and 150 rebuilt excerpts × 4 pipelines × 3 graph stages. All 1,951 must agree. The repeated-edge variant is a sensitivity analysis. The final command checks 60 legacy results. [Meeting data notes](DATA.md) describe the original corpus, transformations and attribution.
+The solver check compares the enumerator against PuLP/CBC separately for 151 original decisions and 150 rebuilt excerpts × 4 pipelines × 4 combinations of rebuttals and relations. All 2,551 must agree. The solver check excludes the extra penalty scales and reassignment tests. The published AD3 method uses a relaxation, so the binary comparison verifies our implementation only. The repeated-edge variant is a sensitivity analysis. The final command checks 60 legacy results. [Meeting data notes](DATA.md) describe the original corpus, transformations and attribution.
 
 ### Court
 
@@ -86,7 +87,7 @@ cd report/paper
 tectonic paper.tex
 ```
 
-The single manuscript is eight pages including references. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
+The manuscript has eight pages of content, a references page, and five pages of appendices starting on page 10. It is a named working draft. The [NAACL 2027 SRW rules](https://naacl27-srw.github.io/) allow eight content pages plus references and appendices. Remove names, identifying links and acknowledgments and use ACL review mode before double-blind submission. PDF metadata and fonts may vary between TeX installations. The byte checks apply to the analysis outputs. The test suite checks the compiled PDF separately for page count, required sections and unresolved references.
 
 ## Where to check each finding
 
@@ -101,6 +102,20 @@ All keys below refer to [estimates.json](../results/paper/estimates.json). The a
 | Tables 4 and 5 | `arms` covers all 30 conditions. `cue_diagnostics` → `swap` splits each comparison into correct twice, gained, lost and wrong twice. Each CSV column ending in `_swap` already maps the answer back to the original speaker. |
 | Table 6 | `repeat` separates identical from changed reconstructed inputs. `strict_glm` restricts to literal A or B outputs. |
 | Table 7 | `graphs` includes all four writer and scorer pairs. `word_strata` contains graph and direct accuracy differences by professor speaking volume. `direct_to_full` and `rr_to_full` report gains and losses. |
+| Tables 8–10 | `attribution` gives per-excerpt costs under each mapping. `positions` keeps the three overlapping four-turn windows under each parent ID. `transfer` includes the 60-segment analysis, alternate buffers, professor breakdown and meetings missing from the original benchmark. |
+| Tables 11–16 | `contrasts`, `scores`, `word_split`, `cue_diagnostics` and `repeat` contain class-level and docket-level checks. |
+| Tables 17–20 | `ablations` contains the factorial comparison, penalty scales, all per-ID certificates and exact extrema for reassigned rebuttal weights. The three decisions at scale 1 are tested by ID and margin. |
+| Table 21 | `gradual` gives all 24 alternate updates in column order. |
+
+### New sensitivity analyses
+
+[The plan](SENSITIVITY.md) records which checks followed inspection of the main results. Commit `bcfb0d9` recorded the initial analyses. Commit `6a4e8ca` added the score reassignment analysis after the scale sweep. Both are exploratory. The [implementation](../scripts/paper_checks.py) evaluates every condition. The separate [later Court session](NEXT_EXPERIMENTS.md) does not contribute to the manuscript.
+
+For each pipeline, `_reasons`, `_reasons_rel`, `_rr` and the bare pipeline name in the [meeting file](../results/paper/meetings.csv) encode the four binary graph cells. The `_scale2` through `_scale20` columns change only contradiction weights. The zero and unit baselines are `_rr` and the bare name. Under `ablations` → pipeline → `details` → ID, `cost` is the old winning solution's penalty, `gap` is always absolute, and `matching` stores signed A-minus-B extrema. All ties use a tolerance of 1e-9. A tie in the main binary cells would require review. Only the fivefold sweep encounters a tie. The guaranteed stability count at the original scale is 588 of 600. All 600 include the same 150 excerpts four times.
+
+[The supplemental meeting file](../data/icsi_transfer.csv) contains no transcript text. Compare the entire file to the original source with `python scripts/icsi_transfer.py`. The optional `--write` flag replaces it. Each interval has zero-based start and exclusive end in the ordered nonempty segment list. The validator checks source hashes and requires unique alignment for every released span. Changing the buffer triggers a new greedy scan. Never add counts across buffers.
+
+### Tie checks
 
 For question ties the row-level fields `q_then_A`, `q_then_B`, `q_then_word` and `q_then_first` use the indicated fallback. The word fallback chooses A for an additional tie. The analysis renders the swapped version of every input and verifies that the first-speaker fallback selects the same person under either assignment. On Court test, 26 of 31 question ties have B as the key. Selecting the higher-scoring letter after seeing results would exploit that imbalance.
 

@@ -311,9 +311,10 @@ def choose_dev_cases(cases, rng, k=DEV_CASES):
     return set(dockets[:k])
 
 
-def build(src):
+def build(src, *, sources=None):
+    """Use the historical split by default. A separate source list is all evaluation."""
     cases, names_for_leak, all_snips = {}, {}, []
-    for docket, (fname, case_name, date, _) in SOURCES.items():
+    for docket, (fname, case_name, date, _) in (SOURCES if sources is None else sources).items():
         assert date >= EARLIEST_ALLOWED, docket
         lines = transcript_lines(src / fname)
         advocates = appearances(lines); turns = parse_turns(lines, advocates)
@@ -330,7 +331,7 @@ def build(src):
     rng = random.Random(SEED)
     order = sorted(range(len(all_snips)), key=lambda n: all_snips[n]["id"]); rng.shuffle(order)
     justice_is_a = set(order[: len(order) // 2])
-    dev = choose_dev_cases(cases, rng)
+    dev = choose_dev_cases(cases, rng) if sources is None else set()
     raw, masked = [], []
     for n, s in enumerate(all_snips):
         c = cases[s["docket"]]; T = c["turns"]

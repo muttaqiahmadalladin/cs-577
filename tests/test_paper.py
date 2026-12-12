@@ -8,6 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from paper_graph import choice, margins
+from paper_checks import ablate, pairing_bounds
+from icsi_transfer import sample
 from paper_results import compare, compute, lookup, signals
 
 
@@ -23,6 +25,46 @@ class TestSemantics(unittest.TestCase):
         groups[1] = [3.5, -3, -3, 0, 0, 0]
         self.assertEqual(choice(groups), "A")
         self.assertEqual(choice(groups, variant=True), "B")
+
+    def test_reassignment_matches_cartesian_search(self):
+        from itertools import permutations, product
+
+        r = [[8.25, 4, 2, 0, 0, 0], [7, 4, 3, 0, 0, 0]] + [[1, 1, 1, 0, 0, 0] for _ in range(6)]
+        attacks = [[1, 5, 4], [0, 6, 3]] + [[2, 2, 2] for _ in range(6)]
+
+        def graph(assignment, rel):
+            return [
+                [v[j] - a[j] for j in range(3)] + ([0.2, 0.3, 0.6] if rel else [0] * 3)
+                for v, a in zip(r, assignment)
+            ]
+
+        for rel in (False, True):
+            expected = []
+            for x, y in product(*[permutations(v) for v in attacks[:2]]):
+                a, b = margins(graph([x, y] + attacks[2:], rel))
+                expected.append(a - b)
+            bound = pairing_bounds(r, graph(attacks, True), rel)
+            self.assertAlmostEqual(bound["min_gap"], min(expected))
+            self.assertAlmostEqual(bound["max_gap"], max(expected))
+
+    def test_stability_certificate_and_boundary(self):
+        base = [[1, 1, 0, 0, 0, 0], [1.5, 0, 0, 0, 0, 0]] + [[0] * 6 for _ in range(6)]
+        full = [x.copy() for x in base]
+        full[0][3] = 0.25
+        z = ablate(base, full)["scales"]
+        self.assertTrue(z["1"]["certified"])
+        self.assertFalse(z["2"]["certified"])
+        self.assertTrue(z["2"]["tie"])
+        self.assertEqual(z["2"]["winner"], "A")
+        self.assertEqual(z["5"]["winner"], "B")
+
+    def test_buffer_excludes_both_sides(self):
+        data = [(j, "AB"[j % 2], "a b c d e f g?") for j in range(20)]
+        edu = {"A": "Professor", "B": "Grad"}
+        windows = list(sample("demo", data, edu, [(8, 10)], 2))
+        self.assertEqual([(x[2], x[3]) for x in windows], [(0, 6), (12, 18)])
+        self.assertEqual(windows[0][-2:], (0, 0))
+        self.assertEqual(list(sample("demo", data, {"A": "Professor"}, [], 0)), [])
 
     def test_full_tie_raises(self):
         with self.assertRaisesRegex(ValueError, "tie"):
@@ -144,12 +186,125 @@ class TestPaper(unittest.TestCase):
                 d["graph"]["hits"] - d["graph"]["base_hits"],
             )
 
-    def test_single_eight_page_paper(self):
+    def test_mapping_free_bounds(self):
+        a = self.results["attribution"]
+        self.assertEqual(
+            [a["all"][k] for k in ("mixed", "any_mixed", "local", "words")], [326, 139, 903, 15655]
+        )
+        self.assertEqual(
+            [a["dyads"][k] for k in ("n", "best", "words", "fixed", "key_costlier")],
+            [147, 4191, 15043, 8758, 85],
+        )
+        for d in a["details"].values():
+            if "best" in d:
+                self.assertLessEqual(d["local"], d["best"])
+                self.assertLessEqual(d["best"], d["fixed"])
+
+    def test_position_and_exclusion(self):
+        z = self.results["positions"]["Court test"]
+        self.assertEqual((z["n"], z["common"], z["all_correct"]), (192, 127, 124))
+        self.assertEqual([x["first"] for x in z["shifts"]], [157, 35, 157])
+        self.assertEqual([x["q_first"] for x in z["shifts"]], [180, 150, 176])
+        r = self.results["transfer"]
+        self.assertEqual([r[k]["n"] for k in ("0", "15", "60")], [1617, 1448, 1166])
+        for arm, expected in [
+            (r["60"], (138, 240, 61, 5)),
+            (r["60"]["other_meetings"], (24, 43, 16, 3)),
+        ]:
+            self.assertEqual(
+                tuple(arm[k] for k in ("conflict_hits", "conflict", "meetings", "professors")),
+                expected,
+            )
+
+    def test_future_court_protocol_on_historical_test_data(self):
+        from court_holdout import SESSION, score, court
+
+        cases = {x[0].split("_")[0] for x in SESSION}
+        self.assertEqual(len(cases), 8)
+        self.assertFalse(cases.intersection(court.SOURCES))
+        self.assertTrue(all(x[2] > "2026-11-10" for x in SESSION))
+        docs = [
+            json.loads(line)
+            for line in (ROOT / "data/scotus_ot2026/snippets_masked.jsonl")
+            .read_text()
+            .splitlines()
+        ]
+        z = score([x for x in docs if x["split"] == "test"])
+        self.assertEqual(
+            [
+                z["totals"][k]
+                for k in ("n", "first", "q_then_first", "q_ties", "conflicts", "q_on_conflicts")
+            ],
+            [263, 214, 247, 31, 121, 119],
+        )
+        self.assertEqual(len(z["by_docket"]), 10)
+        self.assertEqual(z["totals"]["gained"] - z["totals"]["lost"], 33)
+
+    def test_factorial_and_exceptions(self):
+        z = self.results["ablations"]
+        self.assertEqual(len(z), 4)
+        for metric, total in [("gained", 24), ("lost", 24)]:
+            self.assertEqual(
+                sum(x["rebuttals_without_relations"][metric] for x in z.values()), total
+            )
+        self.assertEqual(
+            sum(
+                x["relations_without_rebuttals"]["gained"]
+                + x["relations_without_rebuttals"]["lost"]
+                for x in z.values()
+            ),
+            1,
+        )
+        e = {}
+        for name, entry in z.items():
+            self.assertEqual(entry["relations_without_rebuttals"]["ties"], 0)
+            for i, d in entry["details"].items():
+                a, b = d["scales"]["0"], d["scales"]["1"]
+                if a["winner"] != b["winner"]:
+                    e[name, i] = (a["winner"], a["gap"], d["cost"], b["winner"], b["gap"])
+        self.assertEqual(
+            e,
+            {
+                ("glm_jev", "40"): ("B", 0.04, 2.37, "A", 0.97),
+                ("glm_jev", "109"): ("B", 0.08, 2.13, "A", 1.24),
+                ("haiku_haiku", "28"): ("A", 0.4, 2.4, "B", 1.2),
+            },
+        )
+
+    def test_scale_and_matching(self):
+        z = list(self.results["ablations"].values())
+        for scale, expect in [
+            ("1", (588, 1, 2, 0)),
+            ("5", (511, 6, 7, 1)),
+            ("20", (247, 8, 9, 0)),
+        ]:
+            self.assertEqual(
+                tuple(
+                    sum(a["scales"][scale][k] for a in z)
+                    for k in ("certified", "gained", "lost", "ties")
+                ),
+                expect,
+            )
+        self.assertEqual(sum(a["matching"]["all"]["stable"] for a in z), 538)
+        self.assertEqual(sum(a["matching"]["rr"]["flip"] for a in z), 54)
+        self.assertEqual(sum(a["matching"]["rr"]["stable_among_changes"] for a in z), 23)
+        self.assertTrue(
+            all(a["matching"][mode]["boundary"] == 0 for a in z for mode in ("rr", "all"))
+        )
+
+    def test_single_eight_content_page_paper(self):
         from pypdf import PdfReader
 
         reader = PdfReader(ROOT / "report/paper/paper.pdf")
-        self.assertEqual(len(reader.pages), 8)
-        text = "\n".join(page.extract_text() for page in reader.pages)
+        pages = [page.extract_text().strip() for page in reader.pages]
+        self.assertEqual(len(pages), 14)
+        self.assertTrue(pages[8].startswith("References"))
+        self.assertNotIn("References", "\n".join(pages[:8]))
+        self.assertIn("Limitations", pages[7])
+        self.assertIn("What survives", pages[9])
+        self.assertIn("Reassigning rebuttals", pages[-1])
+        self.assertGreater(min(map(len, pages)), 1850)
+        text = "\n".join(pages)
         self.assertIn("References", text)
         self.assertIn("Limitations", text)
         self.assertIn("Alladin", text)

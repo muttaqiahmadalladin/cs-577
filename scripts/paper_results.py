@@ -10,6 +10,7 @@ from pathlib import Path
 import re
 import numpy as np
 from paper_graph import choice, project
+import paper_checks as checks
 from grounded_extension import decide, strengths_haiku, strengths_jev
 from v1_numbers import graph_rows
 from perturb_and_metrics import classification_metrics, swap_ab
@@ -719,6 +720,7 @@ def aggregate(I, p, verify=None):
     table = []
     qtable = []
     all_results = {}
+    diagnostics, factorial, scales = {}, [], []
     allpred = {}
     for w, folder in [
         ("terra", "wu_graph_terra"),
@@ -728,6 +730,7 @@ def aggregate(I, p, verify=None):
         J = field(RES / folder / "jev_scores.jsonl", ids, "answers")
         for scorer in ["jev", "haiku"] if w == "haiku" else ["jev"]:
             name = w + "_" + scorer
+            raw = {}
             pred = {k: {} for k in ["reasons", "rr", "all", "variant", "grounded"]}
             for i in ids:
                 h = None
@@ -741,10 +744,36 @@ def aggregate(I, p, verify=None):
                     if verify is not None:
                         verify(*args, choice(g), f"{name}/{mode}/{i}")
                     pred[mode][i] = choice(g)
+                    if mode == "reasons":
+                        reasons, reason_args = g, args[0]
                     if mode == "all":
+                        raw[i] = checks.ablate(reasons, g)
+                        extra = raw[i]["reasons_rel"]
+                        if verify is not None and not extra["tie"]:
+                            verify(
+                                reason_args, args[1], extra["winner"], f"{name}/reasons_rel/{i}"
+                            )
                         pred["variant"][i] = choice(g, True)
                 s = strengths_haiku(i) if h else strengths_jev(J[i])
                 pred["grounded"][i] = decide(s, "preference")[0]
+            a = diagnostics[name] = checks.summarize_graph(I, raw, pred, compare)
+
+            def flips(row):
+                return f"{row['gained']} / {row['lost']}"
+
+            label = [NAMES[w], scorer.title()]
+            rel = a["relations_without_rebuttals"]
+            factorial.append(
+                label
+                + [
+                    rel["hits"],
+                    flips(rel),
+                    flips(a["rebuttals_without_relations"]),
+                    flips(a["rebuttals_with_relations"]),
+                    flips(a["scales"]["1"]),
+                    a["scales"]["1"]["certified"],
+                ]
+            )
             for mode, z in pred.items():
                 allpred[name if mode == "all" else name + "_" + mode] = z
             scores = {k: hits(I, z) for k, z in pred.items()}
@@ -808,11 +837,87 @@ def aggregate(I, p, verify=None):
                     }
                     qtab.append(hits(I, z))
         qtable.append(qtab)
+    OUT["ablations"] = diagnostics
+    tab("FactorRows", factorial)
+    tab(
+        "MatchRows",
+        [
+            [
+                *label[:2],
+                *[
+                    z["matching"][m][k]
+                    for m in ("rr", "all")
+                    for k in ("stable", "boundary", "flip", "correct_flippable")
+                ],
+            ]
+            for label, z in zip(factorial, diagnostics.values())
+        ],
+    )
+    for scale in map(str, checks.SCALES):
+        cells = [d["scales"][scale] for d in diagnostics.values()]
+        scales.append(
+            [scale]
+            + [str(c["hits"]) + " (" + flips(c) + ")" for c in cells]
+            + [sum(c["certified"] for c in cells), sum(c["ties"] for c in cells)]
+        )
+    tab("ScaleRows", scales)
     OUT["graphs"] = all_results
     OUT["gradual"] = qtable
     tab("GraphRows", table)
     tab("GradualRows", qtable)
     return allpred
+
+
+def check_samples(I, test):
+    attr = OUT["attribution"] = checks.attribution(rows(DATA / "icsi_audit_inputs.jsonl"))
+    macro("MixedExcerpts", attr["all"]["any_mixed"])
+    macro("BestShare", pct(attr["dyads"]["best"], attr["dyads"]["words"]))
+    shifted = OUT["positions"] = {
+        "ICSI": checks.positions(I, signals),
+        "Court test": checks.positions(test, signals),
+    }
+    tab(
+        "ShiftRows",
+        [
+            [
+                name,
+                d["n"],
+                f"{j+1}--{j+4}",
+                s["first"],
+                f"{s['question']}/{s['untied']}",
+                s["q_first"],
+                f"{s['conflict_hit']}/{s['conflict']}",
+                f"{s['common_hits']}/{d['common']}",
+                f"{d['all_correct']}/{d['common']}",
+            ]
+            for name, d in shifted.items()
+            for j, s in enumerate(d["shifts"])
+        ],
+    )
+    meetings = {
+        r["meeting"] for r in csv.DictReader(io.StringIO(read(DATA / "released_vs_rebuilt.csv")))
+    }
+    transfer = OUT["transfer"] = checks.transfer(
+        list(csv.DictReader(io.StringIO(read(DATA / "icsi_transfer.csv")))), meetings
+    )
+
+    def describe(name, x):
+        return [
+            name,
+            x["n"],
+            x["meetings"],
+            x["professors"],
+            x["first"],
+            *[f"{x[k]['hits']}/{x[k]['untied']}" for k in ("word", "question")],
+            *[f"{x[k]['half']:.1f}" for k in ("word", "question")],
+            f"{x['conflict_hits']}/{x['conflict']}",
+        ]
+
+    tab(
+        "ExtraRows",
+        [describe(g, x) for g, x in transfer.items()]
+        + [describe("60, other", transfer["60"]["other_meetings"])],
+    )
 
 
 def dataset_csv(name, docs, s, p):
@@ -889,6 +994,7 @@ def compute(solver=False):
     perturb(I, S, pi, ps)
     cue_diagnostics(I, S, si, ss, pi, ps)
     graphs = aggregate(I, pi, solver_check() if solver else None)
+    check_samples(I, test)
     # Verify both examples quoted in the manuscript.
     opening = S[0]
     require(
@@ -947,7 +1053,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--solver",
         action="store_true",
-        help="Check 1,951 decisions against CBC using untracked source work files.",
+        help="Check original and four factorial decisions per pipeline against CBC using untracked source work files.",
     )
     args = parser.parse_args()
     for f, text in compute(args.solver).items():
