@@ -306,6 +306,16 @@ def main():
         c = [closed(i, w, s_) for i in ids]; k = f"{w}_{s_}"
         d_ = int((np.array([x[0] for x in c]) != P[k + "_rebuttals"]).sum()); near = int(sum(x[1] <= 1 for x in c))
         N["closed_form"][k] = dict(differs_from_rebuttal_graph=d_, snippets_with_margin_at_most_1=near); cf_diff.append(d_); within1.append(near)
+    # a contradiction relation is worth at most its score, so relations can move the answer only when the margin is below their total
+    rel_margin = []
+    for w, s_ in PIPES:
+        k = f"{w}_{s_}"
+        for j, i in enumerate(ids):
+            if P[k + "_all"][j] != P[k + "_rebuttals"][j]:
+                bound = sum(r["score"] for r in graph_rows(JEV[w][i], HAIKU[i] if s_ == "haiku" else None, "all")[1] if (r["variable"] - 14) % 24 >= 6)
+                m_ = closed(i, w, s_)[1]; assert m_ <= bound + 1e-9, (k, i, m_, bound); rel_margin.append(m_)
+    N["closed_form"]["margins_where_relations_changed_the_answer"] = [round(x, 2) for x in rel_margin]
+    M["RelChangedMarginMax"] = f"{max(rel_margin):.1f}"; num("RelChangedTotal", len(rel_margin))
     num("ClosedFormDiffMax", max(cf_diff)); num("MarginWithinOneLo", min(within1)); num("MarginWithinOneHi", max(within1))
 
     # ---- (g) the professor's share of the words, two quoted examples, and figure coordinates

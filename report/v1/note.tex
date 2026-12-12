@@ -74,7 +74,7 @@ Our contributions are:
 \item \textbf{An audit of the released test file} (Section~\ref{sec:audit}). Every snippet is located in the corpus. Under the reading of the letters for which the labels name the professor, \VAuditPct\% of words appear under the other speaker's letter. Solving the factor graph on the released cache reproduces the published 54.3\% exactly.
 \item \textbf{A rebuilt test set} of \VNumRebuilt{} snippets with corpus speakers and a deterministic, checkable build (Section~\ref{sec:rebuild}).
 \item \textbf{A re-evaluation} (Sections~\ref{sec:direct} and~\ref{sec:split}). The stronger models we asked directly reach \VAccJevPower\%--\VAccSonnet\% against a \VPctProfA\% majority baseline. In an exploratory split, \VSplitNumBelowHalf{} of \VSplitNumModels{} models are below chance on the snippets where the professor says fewer words.
-\item \textbf{A comparison of argument aggregation with direct answers} (Sections~\ref{sec:agg} and~\ref{sec:structure}). We find no significant difference in either direction, report the intervals, and show which parts of the graph change any prediction.
+\item \textbf{A comparison of argument aggregation with direct answers} (Sections~\ref{sec:agg} and~\ref{sec:structure}). We find no significant difference in either direction, report the intervals, and give a closed form for the graph that shows which of its parts can change a prediction.
 \end{enumerate}
 We do not know how the mismatch arose, and we do not claim that the conclusions of \citet{wu2025power} are wrong; the Limitations section states what we did not test.
 
@@ -147,7 +147,7 @@ B & Yeah. \\
 \bottomrule
 \end{tabular}
 \end{minipage}
-\caption{Snippet 0 (meeting Bro025, 1273.5\,s; the start of the first turn is cut). Left: the released file, one row per corpus segment, with the letter it is shown under and the role of the participant who said it. The professor's long opening turn is shown under A, and the released label is B. Right: the same segments in the rebuilt set, where each letter is one participant.}
+\caption{Snippet 0 (meeting Bro025, 1273.5\,s; the start of the first turn is cut). Left: the released file, with the letter each stretch of speech is shown under and the role of the participant who said it; consecutive corpus segments by one participant under one letter are merged into a row. The professor's long opening turn is shown under A, and the released label is B. Right: the same segments in the rebuilt set, where each letter is one participant.}
 \label{fig:example}
 \end{figure*}
 
@@ -465,20 +465,20 @@ All weights are positive, so the best solution switches on every reason of the c
 Each reason is tied to its rebuttal so that exactly one of the two is on.
 The losing speaker's rebuttals are therefore all on, and for the chosen speaker each pair contributes the larger of the two weights.
 A reason has weight $20\,s_{X,i}$ and its rebuttal $18\,a_{X,i}$.
-Writing $m_{X,i}=\max(20\,s_{X,i}-18\,a_{X,i},\,0)$ for the margin of a reason over its rebuttal, the graph chooses A exactly when
+Writing $m_{X,i}=\max(20\,s_{X,i}-18\,a_{X,i},\,0)$ for the margin of a reason over its rebuttal, the graph chooses A when
 \[
 \sum_i m_{A,i}\;\geq\;\sum_i m_{B,i}.
 \]
 A reason counts by how far it outweighs its own rebuttal, and not at all if it does not.
-This closed form gives the same prediction as the solved graph on all \VNumRebuilt{} snippets in each pipeline.
+The rules also require at least one reason of the chosen speaker to stay on, which this expression ignores; even so, it gives the same prediction as the solved graph on all \VNumRebuilt{} snippets in each pipeline.
 Adding rebuttals changes \VRebChangeLo{} to \VRebChangeHi{} predictions relative to the plain sum.
 
 \paragraph{Relations can decide only near-ties.}
 Adding the similarity and contradiction relations changes \VRelChangeLo{} to \VRelChangeHi{} further predictions.
 The rules explain this as well.
 A similarity relation links a reason for A with a reason for B, which are never on together, so it never constrains anything.
-A contradiction relation links two reasons for one speaker, but it carries a weight of at most 1 where an argument's weight can reach 20, so it can change the answer only when the two speakers' totals are nearly level.
-The totals are within one unit of each other in \VMarginWithinOneLo{} to \VMarginWithinOneHi{} snippets, depending on the pipeline.
+A contradiction relation links two reasons for one speaker, but it carries a weight of at most 1 where an argument's weight can reach 20, so the relations can change the answer only when the two speakers' totals are nearly level.
+In the \VRelChangedTotal{} predictions that the relations did change, across all four pipelines, the totals differed by at most \VRelChangedMarginMax.
 With Terra's arguments the full graph is nominally ahead of the sum (\VTerraGraphVsSumW{} snippets gained, \VTerraGraphVsSumL{} lost, $p=\VTerraGraphVsSumP$); in the other three pipelines it is nominally behind.
 
 \paragraph{The aggregate tracks the scorer.}
@@ -491,19 +491,19 @@ Within that limit, the graph's output depends at least as much on which model sc
 \section{Discussion}
 \label{sec:discussion}
 
-The paragraphs below offer possible explanations for the patterns above.
+The first four paragraphs below offer possible explanations for the patterns above.
 They are our conjectures, tied to the numbers they try to explain, and none is tested here.
 
 \paragraph{Why would the professor usually talk more?}
 The professor says most of the words in two thirds of the snippets, and usually by a wide margin.
-A plausible reason is the kind of meeting: these are weekly research-group meetings, in which the professor often explains, proposes, and sums up.
+A plausible reason is the kind of meeting: these are research-group meetings, in which the professor often explains, proposes, and sums up.
 The exceptions look like status reports.
 In snippet 33 a group member describes an experiment and the professor listens.
 If that is right, the snippets where the professor says fewer words are not noise.
 They are a second, less common situation in the same meetings, in which the person with more power is the audience.
 
 \paragraph{Why might models follow word count?}
-The four models that agree most with the more-words rule also score lowest where it fails.
+Four of the models give the same answer as the more-words rule on almost nine snippets in ten.
 One reading is that, in a short excerpt with no names or titles, holding the floor is the most visible cue, and it is usually right.
 A model that leans on it does well on average and fails in a predictable place.
 We cannot tell from accuracy alone whether a model counts words or reads something that travels with them, such as who gives explanations and who gives acknowledgments.

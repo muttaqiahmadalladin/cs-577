@@ -17,7 +17,16 @@ NAACL 2027 Student Research Workshop, research paper, long (up to 8 pages of con
 
 ## Whose text is where
 
-The description of the audit step, the direct question, the grounded-labelling and QBAF method text with its equations, and the AI-use disclosure follow Jiwon Kim's hand-written revision of the course report (commit `bed9b33`, pull request 5), edited only for grammar and to match the code. The body is fitted to end on page 8 of the anonymous build; recheck that after any edit.
+The description of the audit step, the direct question, the grounded-labelling and QBAF method text with its equations, and the AI-use disclosure follow Jiwon Kim's hand-written revision of the course report (commit `bed9b33`, pull request 5), with these departures, which he should check:
+
+- "Quantitative Bipolar Augmentation Framework" corrected to "argumentation framework".
+- The prediction rule is "at least 0.5", as in the code, where his text had "> 0.5" in one place.
+- "Off by one" removed from the disclosure, because the paper attributes no cause; it says "speaker misalignment".
+- "Claude Fable" written as "Claude (Anthropic)", and help with drafting added to the disclosure.
+- The word-majority reading of the letters (Reading 2), which his revision cut, is kept.
+- The self-debate judge, the 288-policy search and the Supreme Court material in his revision are outside this paper's scope.
+- Grammar and sentence order edited throughout.
+ The body is fitted to end on page 8 of the anonymous build; recheck that after any edit.
 
 ## Scope
 

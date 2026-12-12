@@ -876,8 +876,14 @@
   "haiku_haiku": {
    "differs_from_rebuttal_graph": 0,
    "snippets_with_margin_at_most_1": 4
-  }
+  },
+  "margins_where_relations_changed_the_answer": [
+   0.04,
+   0.08,
+   0.4
+  ]
  },
+ "RelChangedTotal": 3,
  "ClosedFormDiffMax": 0,
  "MarginWithinOneLo": 0,
  "MarginWithinOneHi": 4,
