@@ -13,7 +13,7 @@ This branch is a working draft for coauthor review. It revisits [Wu et al. (NAAC
 | Released graph and cache | 82/151 correct, matching the reported 54.3%. Always A gets 83. |
 | Independent source check | An XML parser and a separate search recovered the same 151 locations and 1,881 participant assignments. Both implementations read the original ICSI transcripts. |
 | Attribution without a letter convention | 326 of 906 displayed turns contain multiple speaker IDs. Even the best A/B assignment per two-person excerpt leaves 4,191 of 15,043 words in conflict (27.9%). |
-| Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution moves Jev from 63 to 90 correct and word count from 59 to 83. |
+| Same text span and key, 128 meeting excerpts | 7,596 of 13,185 words conflict with the turn-ending speaker mapping. Restoring attribution takes word count from 59 to 83 correct. Jev rises from 63 to 90 with additional prompt differences. |
 | Word count and question marks favor different speakers | The person with more question marks holds the higher role in 16/31 meetings and 119/121 Court test excerpts. |
 | Ten Court test cases | Question marks get 229/263, first speaker 214/263 and GLM 205/263. |
 | When question counts tie | On Court test, choosing A yields 229/263 overall, B yields 250, more words yields 244 and the first speaker yields 247. The latter rule gets only 87/150 in meetings. These are exploratory comparisons. |

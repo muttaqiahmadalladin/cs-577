@@ -41,6 +41,11 @@ def prepare(dest):
     (dest / "paper.tex").write_text(s)
     a = (SRC / "appendix.tex").read_text()
     a = replace_once(a, r"in commit \\texttt\{[a-f0-9]+\}", "in a dated analysis plan")
+    a = replace_once(
+        a,
+        "A separate offline computation checks the five derived files, including the table entries and paired predictions.",
+        "The supplement recomputes table entries, estimates and two prediction files offline from numeric inputs.",
+    )
     a = replace_once(a, r"\\onecolumn", r"\clearpage")
     a = a.replace("\n\\clearpage\n\\section", "\n\\section")
     a = a.replace(r"\begin{table}[!htbp]", r"\begin{table*}[!t]")
@@ -75,7 +80,9 @@ def check(pdf):
             raise ValueError("Review identity or unresolved text: " + name)
     if not (
         "Conclusion" in "".join(pages[:8])
-        and "Limitations" in text.title()
+        and "Limitations" in pages[7]
+        and "References" not in "".join(pages[:8])
+        and "What survives" in pages[9]
         and "References" in pages[8]
         and "Table 22:" in text.title()
     ):

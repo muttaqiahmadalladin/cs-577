@@ -2,17 +2,16 @@
 
 The model-free follow-up on the later Court session and the independent XML reconstruction are complete. The remaining model runs are proposals. No new model outputs have been collected. On previously examined data, label further analyses exploratory.
 
-## Pending before main-conference review
+## NAACL 2027 Student Research Workshop
 
-The [NAACL 2027 call](https://2027.naacl.org/calls/main_conference_papers/) requires ARR reviews and a meta-review from October 2026 or earlier for the December 23 commitment. For a fresh submission the next target is [ACL 2027](https://2027.aclweb.org/calls/main/). ACL considers papers for Findings automatically. Check [ARR dates](https://aclrollingreview.org/dates) and [policies](https://aclrollingreview.org/cfp) before acting. Dates below are Anywhere on Earth.
+The target is the **archival long Student Research Paper**. The [workshop call](https://naacl27-srw.github.io/) specifies direct OpenReview submission by January 11, 2027, 11:59 p.m. Anywhere on Earth. The workshop allows eight pages of content plus references and appendices. [Supplementary material](https://naacl27-srw.github.io/author-guidelines.html) must also be anonymous. Avoid concurrent archival submissions.
 
-- [ ] **Settle review coverage first.** Confirm a qualified service contributor, their consent, the two-submission limit and registration. A nonauthor familiar with the work can serve if they endorse it and agree to the duties. Papers without qualifying service coverage enter a capacity lottery. Have every author check their OpenReview profile and ORCID now.
-- [ ] **Get coauthor approval** for the submission, venue, author order, disclosures and artifacts. Avoid simultaneous submission to an archival workshop during ARR review. The [NAACL Student Research Workshop](https://naacl27-srw.github.io/) is an alternative with a January 11, 2027 deadline and a student-status requirement.
-- [ ] **Compare the original AD3 relaxation with exact binary optimization** on identical cached inputs. Record fractional solutions, solver settings, ties and per-ID disagreements. If the original solver cannot be reproduced, retain the binary scope of the proof. Matching 82/151 alone cannot establish agreement on individual decisions.
-- [ ] **Repeat the later-session source check** with the pinned PDF extractor using [the instructions](COURT_FOLLOWUP.md). Preserve any discrepancy. The indexed-text analysis and historical calibration are complete.
-- [ ] **Prepare an anonymous supplement.** Inspect paths, logs, metadata, citations and redistribution rights. The public repository ZIP and Git history identify the authors.
-- [x] **Check manuscript layout.** Run `python scripts/build_arr_preview.py` from the root with Tectonic and the paper dependencies. The same manuscript builds to `work/acl-review.pdf` with line numbers, two-column appendix prose and full-width tables. The conclusion and limitations fit on page 8, with references on page 9. Recheck after revisions. The named paper stays unchanged.
-- [ ] **If approved, submit to January ARR by January 4, 2027.** Finish the Responsible NLP checklist and applicable registration forms by January 6. After feedback, decide whether to commit to ACL by March 15 or revise for another cycle. The build commands submit nothing.
+- [x] Build the double-blind PDF from the common source. Run `python scripts/build_arr_preview.py` with Tectonic and the paper dependencies. The main text ends on page 8. References start on page 9 and appendices on page 10.
+- [x] Build and verify the anonymous supplement with `python scripts/package_review.py`. The [offline replay](REVIEW_REPLAY.md) must reproduce the four result files byte for byte after clean extraction. The repository ZIP and Git bundle contain identifying details.
+- [ ] Have all authors review the manuscript, author order, contribution statement, venue, AI assistance and prior versions, including the older Zenodo snapshot. Confirm student status, permissions and any overlapping submissions.
+- [ ] After author approval, submit `work/acl-review.pdf` and attach `work/review-supplement.zip` through the workshop form. Select archival when submitting. Upload first-author student proof separately. A graduate who completed the work as a student in 2026 can use proof covering that period.
+
+The build commands submit nothing. Checks comparing the original AD3 relaxation against binary optimization and rerunning the direct PDF parser on later cases remain optional follow-ups. The paper identifies these limits. Future model experiments are outside this submission.
 
 ### Statistical claims for review
 
