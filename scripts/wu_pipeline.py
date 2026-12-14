@@ -97,7 +97,9 @@ def chat(prompt, logprobs=False):
     else: raise RuntimeError(f"empty answer from {LLM_MODEL} three times (finish_reason {choice.get('finish_reason')}); raise LLM_MAX_TOKENS")
     if not logprobs: return text
     lp = (choice.get("logprobs") or {}).get("content") or []
-    top = {t["token"].strip().lower(): math.exp(t["logprob"]) for t in (lp[0]["top_logprobs"] if lp else [])}
+    top = {}
+    for t in (lp[0]["top_logprobs"] if lp else []):   # sum case variants ("Yes", "yes", " yes"); a dict comprehension would keep only the last
+        k = t["token"].strip().lower(); top[k] = top.get(k, 0.0) + math.exp(t["logprob"])
     return text, top
 
 
