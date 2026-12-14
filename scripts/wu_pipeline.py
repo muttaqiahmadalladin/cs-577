@@ -16,6 +16,7 @@ Environment:
   LLM_MIN_INTERVAL  seconds between calls, default 0    (Purdue: 3.2)
   LLM_LOGPROBS      1 (default) asks for token probabilities; 0 for models that do not return them or that
                     always reason before answering (the printed answer is used instead)
+  LLM_GEN_TRIES     attempts at getting three reasons per speaker and aspect, default 3
   LLM_MAX_TOKENS    output cap when LLM_LOGPROBS=0 (default: none)
   LLM_EXTRA_JSON    JSON object merged into every chat request, for example '{"reasoning_effort": "low"}'
   TYPESAFE_API_KEY  for the jev stage
@@ -45,6 +46,7 @@ MIN_INTERVAL = float(os.environ.get("LLM_MIN_INTERVAL", "0"))
 USE_LOGPROBS = os.environ.get("LLM_LOGPROBS", "1") != "0"
 MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "0"))
 EXTRA = json.loads(os.environ.get("LLM_EXTRA_JSON", "{}"))
+GEN_TRIES = int(os.environ.get("LLM_GEN_TRIES", "3"))   # small models sometimes refuse to argue the side they disbelieve; each try is a fresh sample
 JEV_URL = os.environ.get("TYPESAFE_URL", "https://api.typesafe.ai/v1/systemone")
 JEV_MODEL = os.environ.get("JEV_MODEL", "jev-latest")
 
@@ -148,10 +150,10 @@ def gen_snippet(rec, T):
         if not summ.startswith(a + " of A:"): summ = a + " of A:\n" + summ
         block = {"summary": summ, "reasons": {}, "rebuttals": {}}
         for s in "AB":
-            for attempt in range(3):
+            for attempt in range(GEN_TRIES):
                 rs = parse_reasons(chat(T["reason_template"].format(high=s, low=OTHER[s], summary=summ)))
                 if len(rs) == 3: break
-            if len(rs) != 3: raise RuntimeError(f"snippet {rec['id']} {a} {s}: got {len(rs)} reasons after 3 tries")
+            if len(rs) != 3: raise RuntimeError(f"snippet {rec['id']} {a} {s}: got {len(rs)} reasons after {GEN_TRIES} tries")
             block["reasons"][s] = rs
             # the rebuttal argues for the other speaker, against this reason
             block["rebuttals"][s] = [clean_one(chat(T["rebuttal_template"].format(high=s, low=OTHER[s], conversation=conv, reason=r))) for r in rs]
