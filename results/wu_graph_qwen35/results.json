@@ -1,0 +1,127 @@
+{
+ "Qwen 3.5 4B zero-shot": {
+  "correct": 102,
+  "n": 150,
+  "acc": 68.0,
+  "vs_always_A": {
+   "wins": 31,
+   "losses": 14,
+   "p": 0.0161
+  }
+ },
+ "Wu graph, reasons only (Qwen 3.5 4B)": {
+  "correct": 95,
+  "n": 150,
+  "acc": 63.3,
+  "vs_always_A": {
+   "wins": 37,
+   "losses": 27,
+   "p": 0.2604
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 14,
+   "losses": 21,
+   "p": 0.3105
+  }
+ },
+ "Wu graph, reasons + rebuttals (Qwen 3.5 4B)": {
+  "correct": 98,
+  "n": 150,
+  "acc": 65.3,
+  "vs_always_A": {
+   "wins": 36,
+   "losses": 23,
+   "p": 0.1175
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 16,
+   "losses": 20,
+   "p": 0.6177
+  }
+ },
+ "Wu graph, all relations (Qwen 3.5 4B)": {
+  "correct": 98,
+  "n": 150,
+  "acc": 65.3,
+  "vs_always_A": {
+   "wins": 37,
+   "losses": 24,
+   "p": 0.1237
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 17,
+   "losses": 21,
+   "p": 0.6271
+  }
+ },
+ "Sum of reason scores, no graph (Qwen 3.5 4B)": {
+  "correct": 95,
+  "n": 150,
+  "acc": 63.3,
+  "vs_always_A": {
+   "wins": 37,
+   "losses": 27,
+   "p": 0.2604
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 14,
+   "losses": 21,
+   "p": 0.3105
+  }
+ },
+ "Haiku zero-shot": {
+  "correct": 102,
+  "n": 150,
+  "acc": 68.0,
+  "vs_always_A": {
+   "wins": 43,
+   "losses": 26,
+   "p": 0.0533
+  }
+ },
+ "Wu graph, reasons only (Haiku)": {
+  "correct": 103,
+  "n": 150,
+  "acc": 68.7,
+  "vs_always_A": {
+   "wins": 46,
+   "losses": 28,
+   "p": 0.0474
+  },
+  "vs_Haiku zero-shot": {
+   "wins": 9,
+   "losses": 8,
+   "p": 1.0
+  }
+ },
+ "Wu graph, reasons + rebuttals (Haiku)": {
+  "correct": 101,
+  "n": 150,
+  "acc": 67.3,
+  "vs_always_A": {
+   "wins": 44,
+   "losses": 28,
+   "p": 0.0764
+  },
+  "vs_Haiku zero-shot": {
+   "wins": 8,
+   "losses": 9,
+   "p": 1.0
+  }
+ },
+ "Wu graph, all relations (Haiku)": {
+  "correct": 102,
+  "n": 150,
+  "acc": 68.0,
+  "vs_always_A": {
+   "wins": 45,
+   "losses": 28,
+   "p": 0.0604
+  },
+  "vs_Haiku zero-shot": {
+   "wins": 8,
+   "losses": 8,
+   "p": 1.0
+  }
+ }
+}
