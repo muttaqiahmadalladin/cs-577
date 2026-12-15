@@ -25,9 +25,10 @@ Environment:
   python3 wu_pipeline.py --stages gen,zero,jev,llm        # also Wu's own scoring (144 more calls per snippet)
   python3 wu_pipeline.py --limit 2 --stages gen,zero,jev  # probe two snippets first
   python3 wu_pipeline.py --out glm_run --stages gen,zero,jev   # keep a second model's run in its own folder (see run_glm.sh)
+  python3 wu_pipeline.py --data scotus --out qwen35_scotus --stages zero,gen,llm   # the 333 masked Supreme Court excerpts
 Standard library only.
 """
-import argparse, ast, json, math, os, re, sys, threading, time, urllib.error, urllib.request
+import argparse, ast, json, math, os, random, re, sys, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -239,11 +240,21 @@ def run_stage(name, recs, fn, workers):
     return not errors
 
 
+def load_records(data, cond):
+    if data == "icsi":
+        recs = [json.loads(l) for l in (HERE / "contexts.jsonl").read_text().splitlines() if l.strip()]
+        return [r for r in recs if r["cond"] == cond]
+    rows = [json.loads(l) for l in (ROOT / "data" / "scotus_ot2026" / "snippets_masked.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    recs = [{"id": r["id"], "cond": "fixed", "state": {"setting": r["setting"], "turns": r["turns_same_span"]}} for r in rows]
+    random.Random(2026).shuffle(recs)   # the file is sorted by case; a random order spreads the cases over a long run
+    return recs
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--stages", default="gen,zero,jev"); ap.add_argument("--limit", type=int)
+    ap = argparse.ArgumentParser(); ap.add_argument("--data", choices=("icsi", "scotus"), default="icsi"); ap.add_argument("--stages", default="gen,zero,jev"); ap.add_argument("--limit", type=int)
     ap.add_argument("--cond", default="fixed"); ap.add_argument("--out", default="wu_run", help="output folder under work/"); ap.add_argument("--reuse-claude-arguments", action="store_true"); args = ap.parse_args(); stages = args.stages.split(",")
-    recs = [json.loads(l) for l in (HERE / "contexts.jsonl").read_text().splitlines() if l.strip()]
-    recs = [r for r in recs if r["cond"] == args.cond][: args.limit]
+    if args.data == "scotus" and (args.cond != "fixed" or args.out == "wu_run" or args.reuse_claude_arguments): sys.exit("--data scotus needs its own --out folder and takes no --cond or --reuse-claude-arguments")
+    recs = load_records(args.data, args.cond)[: args.limit]
     global OUT
     OUT = HERE / (args.out if args.cond == "fixed" else f"{args.out}_{args.cond}")
     OUT.mkdir(exist_ok=True)

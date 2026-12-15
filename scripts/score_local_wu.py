@@ -12,6 +12,7 @@ is a rough text search for it. The check gives each flagged reason and its rebut
 
   python3 scripts/score_local_wu.py                                        # the committed Qwen 3.5 4B run
   python3 scripts/score_local_wu.py --run work/other_run --name "Other" --out results/wu_graph_other/results.json
+  python3 scripts/score_local_wu.py --data scotus --run work/qwen35_scotus --out results/wu_graph_qwen35_scotus/results.json
 Snippets that are not finished in every stage are left out, and the count is printed.
 """
 import argparse, json, math, re
@@ -65,23 +66,27 @@ def two_class(pred, gold):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--run", default=str(ROOT / "results" / "wu_graph_qwen35"), help="a folder in work/ (gen, llm, zero) or results/ (arguments, scores, zero_shot)")
-    ap.add_argument("--name", default="Qwen 3.5 4B"); ap.add_argument("--out"); a = ap.parse_args(); run = Path(a.run)
+    ap.add_argument("--name", default="Qwen 3.5 4B"); ap.add_argument("--out"); ap.add_argument("--data", choices=("icsi", "scotus"), default="icsi"); a = ap.parse_args(); run = Path(a.run)
     gen, llm, zero = ("arguments", "scores", "zero_shot") if (run / "scores").exists() else ("gen", "llm", "zero")
     rules = (ROOT / "work" / "rules.txt").read_text()
-    D = [json.loads(l) for l in open(ROOT / "data" / "icsi_rebuilt_snippets.jsonl") if l.strip()]
+    D = [json.loads(l) for l in open(ROOT / "data" / ("icsi_rebuilt_snippets.jsonl" if a.data == "icsi" else "scotus_ot2026/snippets_masked.jsonl"), encoding="utf-8") if l.strip()]; total = len(D)
     done = lambda st, i: (run / st / f"{i}.json").exists()
     D = [d for d in D if done(llm, d["id"]) and done(zero, d["id"])]
     ids = [d["id"] for d in D]; gold = np.array([d["professor"] == "A" for d in D]); n = len(ids)
-    print(f"{a.name}: {n} of 150 snippets complete in gen, zero and llm stages; always-A scores {100 * gold.mean():.1f}% on them\n")
+    print(f"{a.name}: {n} of {total} snippets complete in gen, zero and llm stages; always-A scores {100 * gold.mean():.1f}% on them\n")
     S = {i: json.load(open(run / llm / f"{i}.json"))["aspects"] for i in ids}
     Z = {i: json.load(open(run / zero / f"{i}.json")) for i in ids}
-    HZ = {}
-    for k in range(3): HZ.update(json.load(open(CLAUDE / "zero_haiku" / f"zero_{k}.json")))
-    HS = {i: json.load(open(CLAUDE / "scores" / f"{i}.json"))["aspects"] for i in ids}
-    for i in ids:   # Haiku relation scores are stored as 1-5 integers; the local run already stores them divided by 5
+    HZ, HS = {}, {}
+    if a.data == "icsi":
+        for k in range(3): HZ.update(json.load(open(CLAUDE / "zero_haiku" / f"zero_{k}.json")))
+        HS = {i: json.load(open(CLAUDE / "scores" / f"{i}.json"))["aspects"] for i in ids}
+    for i in HS:   # Haiku relation scores are stored as 1-5 integers; the local run already stores them divided by 5
         for x in ASPECTS:
             for key in ("similar", "contra_A", "contra_B"): HS[i][x][key] = [v / 5 for v in HS[i][x][key]]
     out, ok = {}, {}
+    if a.data == "scotus":
+        def more(d, f): x = {s: sum(f(t["text"]) for t in d["turns_same_span"] if t["speaker"] == s) for s in "AB"}; return x["A"] >= x["B"]
+        rules_of_thumb = {"More question marks": np.array([more(d, lambda t: t.count("?")) for d in D]), "More words": np.array([more(d, lambda t: len(t.split())) for d in D])}
     def rec(name, pred, ref=None):
         good = pred == gold; ok[name] = good; w, l, p = mcnemar(good, gold)
         e = dict(correct=int(good.sum()), n=n, acc=round(100 * good.mean(), 1), two_class=two_class(pred, gold), vs_always_A=dict(wins=w, losses=l, p=round(p, 4)))
@@ -104,6 +109,11 @@ def main():
     full = f"Wu graph, all relations ({a.name})"; diff = ok[full].astype(float) - ok[zs]
     boot = np.random.default_rng(2026).choice(diff, (20000, n)).mean(1) * 100
     out[full]["minus_direct_points"] = dict(mean=round(100 * float(diff.mean()), 1), bootstrap_95=[round(float(x), 1) for x in np.percentile(boot, [2.5, 97.5])])
+    if a.data == "scotus":   # snippets from one case share an advocate and a topic, so also resample whole cases
+        cases = sorted({d["meeting"] for d in D}); by = [diff[[d["meeting"] == c for d in D]] for c in cases]; rng = np.random.default_rng(2026)
+        cb = [100 * np.concatenate([by[j] for j in rng.integers(0, len(by), len(by))]).mean() for _ in range(20000)]
+        out[full]["minus_direct_points"]["case_bootstrap_95"] = [round(float(x), 1) for x in np.percentile(cb, [2.5, 97.5])]
+        for nm, pred in rules_of_thumb.items(): rec(nm, pred, zs)
     print("  full graph minus direct, points:", out[full]["minus_direct_points"])
 
     G = {i: json.load(open(run / gen / f"{i}.json"))["aspects"] for i in ids}; flagged, hit = {i: set() for i in ids}, 0
@@ -123,10 +133,11 @@ def main():
             pred.append(xor(ar, rl, rules) == "A")
         rec(f"Wu graph, {nm}, objections down-weighted ({a.name})", np.array(pred), zs)
 
-    print("\nClaude Haiku on the same snippets, for comparison (committed results):")
-    rec("Haiku zero-shot", np.array([HZ[i]["answer"] == "A" for i in ids]))
-    for mode, nm in (("reasons", "reasons only"), ("rr", "reasons + rebuttals"), ("all", "all relations")):
-        rec(f"Wu graph, {nm} (Haiku)", np.array([xor(*graph(HS[i], mode), rules) == "A" for i in ids]), "Haiku zero-shot")
+    if a.data == "icsi":
+      print("\nClaude Haiku on the same snippets, for comparison (committed results):")
+      rec("Haiku zero-shot", np.array([HZ[i]["answer"] == "A" for i in ids]))
+      for mode, nm in (("reasons", "reasons only"), ("rr", "reasons + rebuttals"), ("all", "all relations")):
+          rec(f"Wu graph, {nm} (Haiku)", np.array([xor(*graph(HS[i], mode), rules) == "A" for i in ids]), "Haiku zero-shot")
     if a.out:
         Path(a.out).parent.mkdir(parents=True, exist_ok=True); json.dump(out, open(a.out, "w"), indent=1); print("\nwrote", a.out)
 
