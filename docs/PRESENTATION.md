@@ -71,7 +71,7 @@
   1. **1 Month:** Calibrate quote verification on human-labeled **Google BEGIN** (`1,229 dev / 11,059 test`).
   2. **3 Months:** Evaluate perceived behavioral dominance on **AMI DOME** (participant-disjoint splits).
   3. **6 Months:** Collect IRB-consented post-cutoff university research meetings.
-- Bottom banner: `bash setup.sh && python3 scripts/reproduce.py` (15-step end-to-end verification + `10/10` unit tests, zero API keys needed).
+- Bottom banner: `bash setup.sh && python3 scripts/reproduce.py` (17-step end-to-end verification + `10/10` unit tests, zero API keys needed).
 
 **Script (~85 words):**
 > "To summarize: clean speaker attribution, calibrated direct prompting, two-class metrics, and post-cutoff testing matter far more than complex argument graphs. Going forward, we plan to calibrate evidence verification on Google BEGIN, separate institutional rank from perceived behavioral dominance using AMI DOME annotations, and collect new IRB-consented research meetings for a domain-matched post-cutoff test. All code, datasets, unit tests, and cached model outputs are packaged with `uv` so one command—`reproduce.py`—verifies every table, figure, and statistical test end to end. Thank you!"

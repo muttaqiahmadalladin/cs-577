@@ -20,6 +20,8 @@ Steps
  13. build_scotus_dataset.py --download --check  fetch 13 OT2026 PDFs, verify SHA-256, rebuild & check 0 leaks
  14. run_scotus_and_perturbations.py --score-only recompute all 30 Nous API evaluation arms & perturbation flips
  15. python3 -m unittest discover -s tests -v    verify dataset integrity, Table 4 P/R/MCC, and Table 5 results
+ 16. score_local_wu.py                           rescore the stored Qwen 3.5 4B run (model writes and scores its own arguments)
+ 17. pooled_graph_vs_direct.py                   full graph minus the direct question, pooled over the five graph runs
 
 No step calls a model API. Model outputs are read from results/. Exit status is non-zero if any step fails.
 """
@@ -44,6 +46,8 @@ STEPS = [
     (ROOT, [str(S / "build_scotus_dataset.py"), "--download", "--check"]),
     (ROOT, [str(S / "run_scotus_and_perturbations.py"), "--score-only"]),
     (ROOT, ["-m", "unittest", "discover", "-s", "tests", "-v"]),
+    (S, [str(S / "score_local_wu.py"), "--out", str(ROOT / "results" / "wu_graph_qwen35" / "results.json")]),
+    (S, [str(S / "pooled_graph_vs_direct.py")]),
 ]
 for i, (cwd, cmd) in enumerate(STEPS, 1):
     label = " ".join(Path(cmd[0]).name if cmd[0].endswith(".py") else c for c in ([cmd[0]] + cmd[1:]) if not cmd[0].startswith("-") or c != cmd[0])

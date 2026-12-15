@@ -16,7 +16,7 @@ pip install -r requirements.txt
 python3 scripts/reproduce.py
 ```
 
-It runs all 15 steps below in order and stops at the first failure. On a laptop it takes a few minutes, most of it in the integer programs of step 5.
+It runs all 17 steps below in order and stops at the first failure. On a laptop it takes a few minutes, most of it in the integer programs of step 5.
 
 | Step | Command | What it proves | Expected last line |
 | --- | --- | --- | --- |
@@ -32,6 +32,8 @@ It runs all 15 steps below in order and stops at the first failure. On a laptop 
 | 13 | `build_scotus_dataset.py --download --check` | Fetches 13 OT2026 PDFs, verifies SHA-256, rebuilds & checks 0 leaks | `check: rebuilt files match the committed files byte for byte` |
 | 14 | `run_scotus_and_perturbations.py --score-only` | Recomputes all 30 Nous arms & perturbation flip rates | `Done. Summary written to results/nous_eval/summary.json` |
 | 15 | `python3 -m unittest discover -s tests -v` | Verifies SCOTUS integrity, all Table 4 P/R/MCC rows, and Table 5 | `OK` |
+
+Steps 16 and 17, added with the Qwen run, are `score_local_wu.py` (last line `wrote ... results.json`) and `pooled_graph_vs_direct.py` (last line `pooled, three Jev-scored graphs minus Jev direct: ...`). They take several minutes.
 
 ## Level 1: the data, from public sources
 

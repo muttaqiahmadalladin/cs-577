@@ -1,0 +1,117 @@
+{
+ "runs": {
+  "Terra arguments, Jev scores": {
+   "graph": 108,
+   "direct": 109,
+   "vs_direct": {
+    "points": -0.7,
+    "snippet_bootstrap_95": [
+     -8.0,
+     6.7
+    ],
+    "meeting_bootstrap_95": [
+     -7.7,
+     6.6
+    ]
+   },
+   "wins": 14,
+   "losses": 15,
+   "mcnemar_p": 1.0
+  },
+  "GLM-5.3 arguments, Jev scores": {
+   "graph": 104,
+   "direct": 110,
+   "vs_direct": {
+    "points": -4.0,
+    "snippet_bootstrap_95": [
+     -12.7,
+     4.0
+    ],
+    "meeting_bootstrap_95": [
+     -10.9,
+     2.9
+    ]
+   },
+   "wins": 18,
+   "losses": 24,
+   "mcnemar_p": 0.441
+  },
+  "Haiku arguments, Jev scores": {
+   "graph": 105,
+   "direct": 102,
+   "vs_direct": {
+    "points": 2.0,
+    "snippet_bootstrap_95": [
+     -4.7,
+     8.7
+    ],
+    "meeting_bootstrap_95": [
+     -5.6,
+     9.5
+    ]
+   },
+   "wins": 14,
+   "losses": 11,
+   "mcnemar_p": 0.69
+  },
+  "Haiku arguments, Haiku scores": {
+   "graph": 102,
+   "direct": 102,
+   "vs_direct": {
+    "points": 0.0,
+    "snippet_bootstrap_95": [
+     -5.3,
+     5.3
+    ],
+    "meeting_bootstrap_95": [
+     -4.3,
+     5.0
+    ]
+   },
+   "wins": 8,
+   "losses": 8,
+   "mcnemar_p": 1.0
+  },
+  "Qwen arguments, Qwen scores": {
+   "graph": 98,
+   "direct": 102,
+   "vs_direct": {
+    "points": -2.7,
+    "snippet_bootstrap_95": [
+     -10.7,
+     5.3
+    ],
+    "meeting_bootstrap_95": [
+     -10.6,
+     6.0
+    ]
+   },
+   "wins": 17,
+   "losses": 21,
+   "mcnemar_p": 0.627
+  }
+ },
+ "meetings": 45,
+ "pooled_vs_writer": {
+  "points": -1.1,
+  "snippet_bootstrap_95": [
+   -4.3,
+   2.0
+  ],
+  "meeting_bootstrap_95": [
+   -4.2,
+   2.1
+  ]
+ },
+ "pooled_vs_jev": {
+  "points": -0.9,
+  "snippet_bootstrap_95": [
+   -7.1,
+   5.1
+  ],
+  "meeting_bootstrap_95": [
+   -5.6,
+   3.9
+  ]
+ }
+}

@@ -29,7 +29,7 @@
 We trace all 151 released test snippets back to the ICSI Meeting Corpus and find that their displayed speaker letters and their labels disagree: under the reading of the letters that makes the labels correct, 57.6\% of the words are shown under the other speaker's letter.
 We rebuild the 150 valid snippets with speakers taken from the corpus.
 On the corrected speech, a decision model (Jev) identifies the professor in 71.3\% of snippets against a 56.7\% majority baseline (up from 48.0\% on the released text), and reaches 89.3\% with 60 segments of surrounding meeting context.
-With the data rebuilt we revisit the argumentation pipeline: across three LLM argument writers, the factor graph (68.0\%--72.0\%), Dung's grounded extension, 24 gradual argumentation variants, and a debate judge do not improve on asking the models directly (68.0\%--76.0\%; four-model vote 77.3\%), while per-class precision and recall expose a strong position bias toward Speaker~A in Jev ($R(A)=85.9\%, R(B)=52.3\%$).
+With the data rebuilt we revisit the argumentation pipeline: across four LLM argument writers, including a 4-billion-parameter open model run locally, the factor graph scores 65.3\%--72.0\%, and asking the same writers directly scores 68.0\%--73.3\%. Averaged over our five graph runs, the graph is 1.1 points below the direct question (95\% interval $-4.3$ to $+2.0$). Dung's grounded extension, 24 gradual argumentation variants, and a debate judge show no reliable gain either. Per-class precision and recall expose a strong position bias toward Speaker~A in Jev ($R(A)=85.9\%, R(B)=52.3\%$).
 Finally, to test pretraining contamination and surface brittleness, we evaluate three open/API models under grammar and label-swap perturbations and construct a fresh, post-training-cutoff dataset of 333 role-masked excerpts from October--November 2026 U.S.\ Supreme Court oral arguments.
 Averaging a model's answers over 8--32 comma variants of each excerpt cuts comma-induced answer changes from 7.5\% to 0.7\%--1.7\% without changing accuracy, and of the aggregators the factor graph damps score noise best while the grounded extension amplifies it.
 Code, datasets, and all model outputs are released, and one command reproduces every number.
@@ -49,7 +49,7 @@ That audit uncovered a systematic turn-boundary bug in the released benchmark an
 \begin{itemize}
 \setlength\itemsep{1pt}
 \item \textbf{Auditing and rebuilding the ICSI benchmark (Section~\ref{sec:method-data}).} Under the speaker mapping that makes the released gold labels correct, 57.6\% of all words in the 128 two-speaker snippets are displayed under the wrong participant's letter. We release a deterministic builder that reconstructs the 150 valid snippets at the original span and at $\pm 15$ and $\pm 60$ surrounding segments.
-\item \textbf{Re-evaluating direct models vs.\ structured argumentation (Sections~\ref{sec:method-models} and \ref{sec:results}).} On clean attribution, direct models reach 68.0\%--76.0\% on the same six turns and 89.3\%--90.7\% with $\pm 60$ segments. Across four writer--scorer pairs, neither the Wu factor graph, Dung's grounded extension, gradual semantics, nor a debate judge reliably beats direct prompting.
+\item \textbf{Re-evaluating direct models vs.\ structured argumentation (Sections~\ref{sec:method-models} and \ref{sec:results}).} On clean attribution, direct models reach 68.0\%--76.0\% on the same six turns and 89.3\%--90.7\% with $\pm 60$ segments. Across five writer--scorer pairs, neither the Wu factor graph, Dung's grounded extension, gradual semantics, nor a debate judge reliably beats direct prompting.
 \item \textbf{Per-class precision/recall and perturbation robustness (Sections~\ref{sec:method-scotus} and \ref{sec:results-robust}).} Following advisor feedback, we report two-class precision, recall, $F_1$, and Matthews correlation (MCC) alongside accuracy, and test sensitivity to comma deletion, comma insertion, disfluency removal, and $A \leftrightarrow B$ letter swapping.
 \item \textbf{Post-cutoff generalization on SCOTUS OT2026 (Sections~\ref{sec:method-scotus} and \ref{sec:results-robust}).} Because the ICSI corpus dates from the early 2000s, using older LLMs cannot rule out pretraining exposure. We construct a fresh, contamination-free benchmark of 333 role-masked dyadic exchanges from October--November 2026 U.S.\ Supreme Court oral arguments.
 \end{itemize}
@@ -116,7 +116,9 @@ Each snippet is rendered at three context windows: its own segments (\texttt{sam
 We evaluate two parameter-free rules (\emph{More words} and \emph{Longer turns}), a calibrated System One decision model (\textbf{Jev}, \texttt{jev-1.14.0}, queried with ``Is speaker X the professor?'' and ``Does speaker X hold more power?''). We also query four frontier LLMs (\textbf{GPT-6.1 Terra}, \textbf{GLM-5.3}, \textbf{Claude Haiku}, \textbf{Claude Sonnet}), and three open/API models via the Nous inference API (\textbf{Gemma-4-26B} \texttt{gemma-4-26b-a4b-it}, \textbf{Llama-3.3-70B} \texttt{llama-3.3-70b-instruct}, and \textbf{GPT-4o-mini}) with a direct zero-shot question asking which speaker has more power.
 
 \paragraph{Wu factor graph and typed-statement graph.}
-We run the \citet{wu2025power} pipeline on the 150 rebuilt snippets using three argument generators separately: GPT-6.1 Terra (36 calls/snippet), GLM-5.3 (36 calls/snippet), and Claude Haiku (one pass/snippet). All arguments are scored by Jev, and Haiku's arguments are also scored by Haiku.
+We run the \citet{wu2025power} pipeline on the 150 rebuilt snippets using three hosted argument generators separately: GPT-6.1 Terra (36 calls/snippet), GLM-5.3 (36 calls/snippet), and Claude Haiku (one pass/snippet). All arguments are scored by Jev, and Haiku's arguments are also scored by Haiku.
+None of these runs follows \citet{wu2025power} in having one model both write the arguments and score them through its yes/no token probabilities.
+We therefore add a fifth run that does, with an open model small enough for a 6\,GB laptop GPU: \textbf{Qwen 3.5 4B}, quantized to 4 bits, with its reasoning mode off. It uses their prompts, with 36 calls per snippet to write the arguments and 144 to score them (Appendix~\ref{sec:qwen}).
 We solve the 98-variable binary factor graph (reason weight 20, rebuttal weight 18, relation weight 1) exactly via PuLP/CBC integer linear programming across three ablations: \emph{Reasons only}, \emph{+Rebuttals}, and \emph{All relations}.
 We also test a \emph{Typed-statement factor graph} that replaces open-ended generation with 24 fixed behavioral yes/no questions per snippet scored by Jev.
 
@@ -125,7 +127,7 @@ Over the same 48 generated arguments per snippet (12 reasons and 12 rebuttals pe
 
 \textbf{(1) Dung's grounded labeling} \citep{dung1995acceptability}. In our originally proposed unweighted attack graph, the speaker with more \textsc{in} reasons is predicted. However, every rebuttal attacks its reason and nothing attacks a rebuttal, so no reason is ever \textsc{in}. We therefore use a \emph{preference-based} attack relation, in which an attack succeeds only if the attacker's strength is at least as large as its target's; the rest of the grounded labeling is unchanged. We also run a cross-validated search over 288 score-threshold policies (Appendix~\ref{sec:grounded}).
 
-\textbf{(2) Gradual argumentation.} We build a quantitative bipolar argumentation framework (QBAF) \citep{freedman2025argllm} for the claim ``A has more power than B'': reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason. A gradual semantics combines the argument strengths into one strength for the claim, and A is predicted when it is at least 0.5. We vary three settings: the semantics (DF-QuAD or Quadratic Energy), the graph structure (flat or aspect-grouped), and the claim's starting score (uniform or the direct Jev answer). With the three argument generators this gives 24 variants (formulas in Appendix~\ref{sec:qbaf}).
+\textbf{(2) Gradual argumentation.} We build a quantitative bipolar argumentation framework (QBAF) \citep{freedman2025argllm} for the claim ``A has more power than B'': reasons for A support the claim, reasons for B attack it, and each rebuttal attacks its own reason. A gradual semantics combines the argument strengths into one strength for the claim, and A is predicted when it is at least 0.5. We vary three settings: the semantics (DF-QuAD or Quadratic Energy), the graph structure (flat or aspect-grouped), and the claim's starting score (uniform or the direct Jev answer). With the three hosted argument generators this gives 24 variants (formulas in Appendix~\ref{sec:qbaf}).
 
 \textbf{(3) Self-debate judge} \citep{khan2024debating}. GLM-5.3 reads the transcript plus its own 24 reasons and 24 rebuttals in both presentation orders (A-first and B-first) and is asked which speaker has more power.
 
@@ -196,6 +198,7 @@ Terra & Jev & 72.7 & 66.7 & 72.0 & 72.0 & 70.0 \\
 GLM-5.3 & Jev & 73.3 & 71.3 & 70.7 & 69.3 & 67.3 \\
 Haiku & Jev & 68.0 & 73.3 & 70.0 & 70.0 & 73.3 \\
 Haiku & Haiku & 68.0 & 68.7 & 67.3 & 68.0 & 64.7 \\
+Qwen & Qwen & 68.0 & 63.3 & 65.3 & 65.3 & 63.3 \\
 \bottomrule
 \end{tabular}
 \caption{Argument-based methods vs.\ direct prompting (`Dir.') on the 150 rebuilt snippets at the original span (accuracy, \%). `Reas.', `+Reb.', and `All' are Wu factor-graph variants; `Gr.' is the preference-based grounded extension.}
@@ -204,7 +207,10 @@ Haiku & Haiku & 68.0 & 68.7 & 67.3 & 68.0 & 64.7 \\
 
 \paragraph{Structured argumentation vs.\ direct prompting.}
 Table~\ref{tab:graph} compares argument-graph inference against asking the same models directly on the clean snippets.
-In no pipeline does the full factor graph (`All', 68.0\%--72.0\%) significantly outperform asking the argument-writing model directly (`Dir.', 68.0\%--73.3\%; largest difference is GLM-5.3 at 69.3\% vs.\ 73.3\%, $p=0.44$).
+In no pipeline does the full factor graph (`All', 65.3\%--72.0\%) differ significantly from asking the argument-writing model directly (`Dir.', 68.0\%--73.3\%; largest difference is GLM-5.3 at 69.3\% vs.\ 73.3\%, $p=0.44$).
+The run closest to the original method gives the same picture. When Qwen 3.5 4B writes and scores its own arguments, the full graph corrects 17 of its direct answers and breaks 21 (65.3\% vs.\ 68.0\%, $p=0.63$).
+A single run of 150 snippets cannot rule out a modest gain, so we also pool the five runs, resampling whole snippets because the runs share them.
+On average the full graph scores 1.1 points below the direct question (95\% interval $-4.3$ to $+2.0$). These runs therefore leave room for an average gain of about two points at most.
 Claude Sonnet asked directly reaches 76.0\% (114/150), and a four-model majority vote of direct predictions (GLM, Terra, Sonnet, Jev) reaches \textbf{77.3\%} (116/150), beating every graph method.
 Across 24 gradual QBAF runs (68.7\%--74.0\%), 288 cross-validated grounded policies (test mean 69.7\% on Haiku and 67.1\% on GLM vs.\ 71.5\% for Jev direct), and the GLM self-debate judge (67.3\% A-first, 69.3\% B-first), no argumentation formalism improves over direct inference.
 
@@ -220,6 +226,7 @@ Always A & 56.7 & 50.0 & 56.7 & 100.0 & --- & 0.0 & 36.2 & .000 \\
 GPT-4o-mini & 62.0 & 62.9 & 70.6 & 56.5 & 54.9 & 69.2 & 62.0 & .256 \\
 Llama-3.3-70B & 64.0 & 63.7 & 69.1 & 65.9 & 58.0 & 61.5 & 63.6 & .273 \\
 Gemma-4-26B & 64.0 & 64.6 & 71.8 & 60.0 & 57.0 & 69.2 & 63.9 & .290 \\
+Qwen 3.5 4B & 68.0 & 65.6 & 67.6 & 83.5 & 68.9 & 47.7 & 65.6 & .338 \\
 Claude Haiku & 68.0 & 67.8 & 72.8 & 69.4 & 62.3 & 66.2 & 67.6 & .354 \\
 Jev direct & 71.3 & 69.1 & 70.2 & \textbf{85.9} & 73.9 & \textbf{52.3} & 69.3 & .410 \\
 Terra$\to$Jev & 72.0 & 70.0 & 71.3 & 84.7 & 73.5 & 55.4 & 70.3 & .424 \\
@@ -386,7 +393,7 @@ The aggregator comparison perturbs stored scores rather than text, so it does no
 \section{Conclusion}
 
 Tracing the conversational power benchmark of \citet{wu2025power} back to the ICSI corpus shows that its near-chance baseline performance was caused by a speaker-attribution mismatch affecting 57.6\% of words.
-On rebuilt transcripts, conversational power prediction is highly feasible from direct prompting (71.3\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain, two-class precision/recall exposes label-position biases hidden by overall accuracy, and our post-cutoff SCOTUS OT2026 benchmark and perturbation suite separate true zero-shot role generalization from verbosity heuristics and punctuation sensitivity.
+On rebuilt transcripts, conversational power prediction is highly feasible from direct prompting (71.3\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain ($-1.1$ points on average over five runs, 95\% interval $-4.3$ to $+2.0$), two-class precision/recall exposes label-position biases hidden by overall accuracy, and our post-cutoff SCOTUS OT2026 benchmark and perturbation suite separate true zero-shot role generalization from verbosity heuristics and punctuation sensitivity.
 Averaging over 8--32 comma variants removes most of that punctuation sensitivity without changing accuracy, and among the aggregators the Wu XOR graph damps score noise best while the preference-based grounded extension amplifies it.
 
 \section*{Looking Forward}
@@ -401,7 +408,7 @@ With additional time, we would extend this work along three concrete horizons:
 \end{itemize}
 
 \section*{Disclosure}
-In this project we used Claude Fable to help us find the off-by-one speaker misalignment in the released ICSI snippets. We also used it to help set up the experiments for our methods: Dung's grounded labeling with unweighted and preference-based attacks, the System One decision model Jev, gradual argumentation with QBAF variants, and the \citet{wu2025power} factor graph on the rebuilt dataset. We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
+In this project we used Claude Fable to help us find the off-by-one speaker misalignment in the released ICSI snippets. We also used it to help set up the experiments for our methods: Dung's grounded labeling with unweighted and preference-based attacks, the System One decision model Jev, gradual argumentation with QBAF variants, and the \citet{wu2025power} factor graph on the rebuilt dataset. We used Claude Opus to run the Qwen 3.5 4B experiment, write its scoring and pooling scripts, and draft the text that reports them, and Claude Fable to critique the paper. We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
 
 \bibliography{references}
 
@@ -520,6 +527,8 @@ Haiku & Jev & proposed & 73.3 & 0 of 150 & 0 of 3,600 \\
 Haiku & Jev & preference & 73.3 & 150 of 150 & 1,517 of 3,600 \\
 Haiku & Haiku & proposed & 68.7 & 0 of 150 & 0 of 3,600 \\
 Haiku & Haiku & preference & 64.7 & 141 of 150 & 849 of 3,600 \\
+Qwen & Qwen & proposed & 63.3 & 0 of 150 & 0 of 3,600 \\
+Qwen & Qwen & preference & 63.3 & 150 of 150 & 1,085 of 3,600 \\
 \bottomrule
 \end{tabular}
 \caption{Grounded extension on the 150 rebuilt snippets at the original span.}
@@ -533,6 +542,55 @@ Meetings were split at random into a development half and a test half; the best 
 Over 500 splits the selected policy averages 69.7\% and the direct question 71.5\%; the selected policy is ahead in 133 of 500 splits (mean difference $-1.8$ points, middle 95\% of splits $-11.2$ to $+3.8$).
 On all 150 snippets the policies range from 82 to 111 correct with a median of 99, against 107 for the direct question.
 The same search over GLM's arguments gives 67.1\% for the selected policy against 71.5\%, ahead in 41 of 500 splits, with policies ranging from 89 to 108 correct.
+
+\section{The Qwen 3.5 4B run}
+\label{sec:qwen}
+
+This section gives the settings of the run in which one open model writes and scores every argument, and the pooled comparison used in Section~\ref{sec:results}.
+
+\paragraph{Settings.}
+We ran Qwen 3.5 4B (4-bit \texttt{Q4\_K\_M} weights) in Ollama on one GTX 1660 Ti.
+Arguments were sampled with the model's default settings (temperature 1).
+Scores and direct answers used temperature 0.
+A yes/no score is the probability of ``yes'' divided by the total probability of ``yes'' and ``no'' among the five most likely first tokens, adding upper- and lower-case forms together.
+A similarity or contradiction score is the printed 1 to 5 rating divided by 5.
+
+\paragraph{Retries.}
+The pipeline needs three reasons for each speaker and aspect, and it asks again when a reply has fewer.
+With up to three attempts, 82 of the 150 snippets were completed.
+We regenerated the other 68 with a limit of 12 attempts, and one of them needed a higher limit.
+Qwen's direct accuracy is similar on the two groups (56 of 82 and 46 of 68).
+
+\paragraph{Objections parsed as reasons.}
+Qwen sometimes objects to the prompt instead of arguing for the assigned speaker, for example by replying that no valid reasons exist.
+The pipeline then treats the objection as a reason.
+A text search flags 94 of the 3,600 reasons, in 61 snippets, and one of the 3,600 reasons written by Haiku.
+The search is approximate and misses some objections.
+Giving the flagged reasons and their rebuttals almost no weight barely changes the results: 95, 99 and 99 snippets correct for the three graph variants, against 95, 98 and 98 before.
+
+\paragraph{Full graph against the direct question.}
+Table~\ref{tab:pooled} compares the full graph with asking the argument writer directly, in each run and on average.
+Resampling whole meetings instead of snippets gives nearly the same pooled interval ($-4.2$ to $+2.1$).
+For the three graphs scored by Jev, the average difference from the direct Jev question is $-0.9$ points ($-7.1$ to $+5.1$).
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llrrrr}
+\toprule
+Arguments & Scores & Full graph & Direct & Difference (points) & 95\% interval \\
+\midrule
+Terra & Jev & 108 & 109 & $-0.7$ & $-8.0$ to $+6.7$ \\
+GLM-5.3 & Jev & 104 & 110 & $-4.0$ & $-12.7$ to $+4.0$ \\
+Haiku & Jev & 105 & 102 & $+2.0$ & $-4.7$ to $+8.7$ \\
+Haiku & Haiku & 102 & 102 & $0.0$ & $-5.3$ to $+5.3$ \\
+Qwen & Qwen & 98 & 102 & $-2.7$ & $-10.7$ to $+5.3$ \\
+\midrule
+\multicolumn{2}{l}{Average of the five runs} & & & $-1.1$ & $-4.3$ to $+2.0$ \\
+\bottomrule
+\end{tabular}
+\caption{Snippets answered correctly (of 150) by the full Wu factor graph and by the argument writer asked directly. Intervals are bootstrap intervals over snippets.}
+\label{tab:pooled}
+\end{table}
 
 \section{Gradual argumentation (QBAF): formulas}
 \label{sec:qbaf}
@@ -599,7 +657,7 @@ The uniform prior sets $b=0.5$. The Jev prior uses Jev's normalized
 direct score for A being the professor. Each configuration produces
 one final claim score. A is predicted when that score is at least
 $0.5$, and B is predicted otherwise. We evaluate both formulas, both
-graph structures, and both priors for each of the three argument
+graph structures, and both priors for each of the three hosted argument
 generators, giving 24 runs.
 
 \end{document}

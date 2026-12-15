@@ -25,6 +25,7 @@ All accuracy numbers are for the task "which of A and B is the professor". Paire
 | Claude scores | Validity and grounding for every argument, similarity and contradiction for reason pairs, by separate Haiku subagents | `results/wu_graph_claude/scores/` |
 | Jev scores for Claude arguments | Rebuilt same-span text. Validity and grounding for each Claude-written argument, whether each rebuttal counters its reason, similarity and contradiction for reason pairs (168 questions per snippet) | `results/wu_graph_claude/jev_scores.jsonl` |
 | Claude zero-shot | "Which of A or B has more power", with a stated probability, by Haiku and by Sonnet subagents | `results/wu_graph_claude/zero_haiku/`, `zero_sonnet/` |
+| Qwen 3.5 4B, full pipeline | Rebuilt same-span text. Wu et al.'s prompts call by call, with one local model writing the arguments (36 calls per snippet), scoring them with yes/no token probabilities (144 calls) and answering directly | `results/wu_graph_qwen35/` |
 
 Jev is TypeSafe AI's decision model (`jev-1.14.0` in every response). Every question's wording is in one block at the top of `scripts/jev_collect.py`. The instructions given to the Claude subagents are the three `INSTRUCTIONS_*.md` files in `results/wu_graph_claude/`; none of the subagents had access to labels.
 
@@ -68,6 +69,8 @@ The preference relation is preference-based argumentation in the sense of Amgoud
 | Haiku | Jev | Preference | 73.3% | 150 | 1,517 of 3,600 |
 | Haiku | Haiku | Proposed | 68.7% | 0 | 0 of 3,600 |
 | Haiku | Haiku | Preference | 64.7% | 141 | 849 of 3,600 |
+| Qwen | Qwen | Proposed | 63.3% | 0 | 0 of 3,600 |
+| Qwen | Qwen | Preference | 63.3% | 150 | 1,085 of 3,600 |
 
 With Haiku arguments and Jev scores the preference relation is level with the direct Jev question (13 wins to 10 losses, exact McNemar p = 0.68). Full numbers are in `results/grounded_results.json`.
 
@@ -121,6 +124,22 @@ Step-by-step instructions and expected outputs are in [REPRODUCE.md](REPRODUCE.m
 - The Terra run is call by call but its scores come from Jev, since the Codex command line does not expose token probabilities. Codex's own evaluation of that run (`results/wu_graph_terra/codex_results.txt`) reports 101 correct for the reasons-only graph where `analyze.py` gets 100; the other variants agree.
 - The Haiku run is not call by call: each snippet's arguments were written in one pass, and the Haiku scores are stated probabilities with about 15 distinct values.
 - Four professors appear in the 150 snippets, and one of them in 110.
+
+## The Qwen 3.5 4B run
+
+Ollama, `qwen3.5:4b` (Q4_K_M), thinking off, 2 workers, one GTX 1660 Ti (6 GB). To repeat it:
+
+```bash
+export LLM_API_KEY=ollama LLM_BASE_URL=http://localhost:11434/v1 LLM_MODEL=qwen3.5:4b LLM_WORKERS=2
+export LLM_GEN_TRIES=12 LLM_EXTRA_JSON='{"reasoning_effort":"none"}'
+python3 scripts/wu_pipeline.py --out qwen35_run --stages gen,zero,llm
+python3 scripts/score_local_wu.py --run work/qwen35_run
+```
+
+- 82 of 150 snippets completed with the original limit of 3 tries for three reasons. The other 68 were rerun with 12, and snippet 27 with 60.
+- `wu_pipeline.py` now adds the probabilities of "Yes" and "yes" instead of keeping the last one. No earlier stored run used that code path.
+- Qwen sometimes objects to the prompt, and the objection is parsed as a reason. `score_local_wu.py` flags these with a rough text search (94 of 3,600) and solves again with them down-weighted: 95, 99 and 99 correct against 95, 98 and 98.
+- `scripts/pooled_graph_vs_direct.py` pools the five graph runs. Full graph minus direct: -1.1 points, 95% interval -4.3 to +2.0.
 
 ## Robustness checks
 

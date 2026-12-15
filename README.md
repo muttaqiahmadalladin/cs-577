@@ -31,8 +31,9 @@ Argument-based methods on the same span, by who wrote and who scored the argumen
 | GLM-5.3, call by call | Jev | 73.3% | 71.3% | 70.7% | 69.3% | 67.3% |
 | Claude Haiku, one pass | Jev | 68.0% | 73.3% | 70.0% | 70.0% | 73.3% |
 | Claude Haiku, one pass | Haiku | 68.0% | 68.7% | 67.3% | 68.0% | 64.7% |
+| Qwen 3.5 4B (local), call by call | Qwen, token probabilities | 68.0% | 63.3% | 65.3% | 65.3% | 63.3% |
 
-Claude Sonnet asked directly scores 76.0%. In no row does the full graph differ significantly from asking the model directly (largest gap: GLM-5.3, 69.3% against 73.3%, p = 0.44). Gradual argumentation (68.7% to 74.0% over 24 variants) and a debate judged by GLM-5.3 (67.3% and 69.3%) give the same picture. A majority vote of four direct answers scores 77.3% (p = 0.078 against Jev alone).
+Claude Sonnet asked directly scores 76.0%. In no row does the full graph differ significantly from asking the model directly (largest gap: GLM-5.3, 69.3% against 73.3%, p = 0.44). Averaged over the five runs, the full graph is 1.1 points below the direct question (95% interval -4.3 to +2.0; `results/pooled_graph_vs_direct.json`). Gradual argumentation (68.7% to 74.0% over 24 variants) and a debate judged by GLM-5.3 (67.3% and 69.3%) give the same picture. A majority vote of four direct answers scores 77.3% (p = 0.078 against Jev alone).
 
 The released cached GPT-3.5 arguments were generated on the mismatched text of `meeting.csv`, and our solver run on them reproduces the published 54.3% factor-graph result exactly (82 of 151), so that result was computed on this text. We cannot tell what text the human judges saw. These observations have not yet been confirmed with the authors of Wu et al.
 
@@ -71,7 +72,7 @@ Tested for `nvidia/13.1.2-cudnn-devel-ubuntu24.04` (with `uv` installed) and mac
 bash setup.sh
 source .venv/bin/activate
 
-# 2. Run the full 15-step end-to-end verification (ICSI rebuild + 60 report checks, SCOTUS OT2026
+# 2. Run the full 17-step end-to-end verification (ICSI rebuild + 60 report checks, SCOTUS OT2026
 #    PDF download/leak check, 30-arm Nous rescoring, Table 4/5 verification, and unit tests; no API key needed)
 python3 scripts/reproduce.py
 ```
