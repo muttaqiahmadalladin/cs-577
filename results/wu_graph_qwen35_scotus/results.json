@@ -1,0 +1,307 @@
+{
+ "Qwen 3.5 4B zero-shot": {
+  "correct": 143,
+  "n": 333,
+  "acc": 42.9,
+  "two_class": {
+   "balanced": 43.0,
+   "P_A": 44.7,
+   "R_A": 61.4,
+   "P_B": 39.0,
+   "R_B": 24.6,
+   "macro_F1": 41.0,
+   "MCC": -0.151
+  },
+  "vs_always_A": {
+   "wins": 41,
+   "losses": 64,
+   "p": 0.0313
+  }
+ },
+ "Wu graph, reasons only (Qwen 3.5 4B)": {
+  "correct": 182,
+  "n": 333,
+  "acc": 54.7,
+  "two_class": {
+   "balanced": 54.6,
+   "P_A": 54.8,
+   "R_A": 51.2,
+   "P_B": 54.5,
+   "R_B": 58.1,
+   "macro_F1": 54.6,
+   "MCC": 0.093
+  },
+  "vs_always_A": {
+   "wins": 97,
+   "losses": 81,
+   "p": 0.2608
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 82,
+   "losses": 43,
+   "p": 0.0006
+  }
+ },
+ "Wu graph, reasons + rebuttals (Qwen 3.5 4B)": {
+  "correct": 157,
+  "n": 333,
+  "acc": 47.1,
+  "two_class": {
+   "balanced": 47.2,
+   "P_A": 47.1,
+   "R_A": 49.4,
+   "P_B": 47.2,
+   "R_B": 44.9,
+   "macro_F1": 47.1,
+   "MCC": -0.057
+  },
+  "vs_always_A": {
+   "wins": 75,
+   "losses": 84,
+   "p": 0.5259
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 64,
+   "losses": 50,
+   "p": 0.2232
+  }
+ },
+ "Wu graph, all relations (Qwen 3.5 4B)": {
+  "correct": 158,
+  "n": 333,
+  "acc": 47.4,
+  "two_class": {
+   "balanced": 47.4,
+   "P_A": 47.2,
+   "R_A": 46.4,
+   "P_B": 47.6,
+   "R_B": 48.5,
+   "macro_F1": 47.4,
+   "MCC": -0.051
+  },
+  "vs_always_A": {
+   "wins": 81,
+   "losses": 89,
+   "p": 0.5915
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 69,
+   "losses": 54,
+   "p": 0.2066
+  },
+  "minus_direct_points": {
+   "mean": 4.5,
+   "bootstrap_95": [
+    -1.8,
+    10.8
+   ],
+   "case_bootstrap_95": [
+    -2.2,
+    10.8
+   ]
+  }
+ },
+ "Sum of reason scores, no graph (Qwen 3.5 4B)": {
+  "correct": 182,
+  "n": 333,
+  "acc": 54.7,
+  "two_class": {
+   "balanced": 54.6,
+   "P_A": 54.8,
+   "R_A": 51.2,
+   "P_B": 54.5,
+   "R_B": 58.1,
+   "macro_F1": 54.6,
+   "MCC": 0.093
+  },
+  "vs_always_A": {
+   "wins": 97,
+   "losses": 81,
+   "p": 0.2608
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 82,
+   "losses": 43,
+   "p": 0.0006
+  }
+ },
+ "Grounded extension, proposed (Qwen 3.5 4B)": {
+  "correct": 182,
+  "n": 333,
+  "acc": 54.7,
+  "two_class": {
+   "balanced": 54.6,
+   "P_A": 54.8,
+   "R_A": 51.2,
+   "P_B": 54.5,
+   "R_B": 58.1,
+   "macro_F1": 54.6,
+   "MCC": 0.093
+  },
+  "vs_always_A": {
+   "wins": 97,
+   "losses": 81,
+   "p": 0.2608
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 82,
+   "losses": 43,
+   "p": 0.0006
+  },
+  "decided_by_in_count": 0,
+  "reasons_in": 0,
+  "reasons_total": 7992
+ },
+ "Grounded extension, preference (Qwen 3.5 4B)": {
+  "correct": 161,
+  "n": 333,
+  "acc": 48.3,
+  "two_class": {
+   "balanced": 48.4,
+   "P_A": 48.3,
+   "R_A": 52.4,
+   "P_B": 48.4,
+   "R_B": 44.3,
+   "macro_F1": 48.3,
+   "MCC": -0.033
+  },
+  "vs_always_A": {
+   "wins": 74,
+   "losses": 79,
+   "p": 0.7465
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 74,
+   "losses": 56,
+   "p": 0.1357
+  },
+  "decided_by_in_count": 333,
+  "reasons_in": 2395,
+  "reasons_total": 7992
+ },
+ "More question marks": {
+  "correct": 289,
+  "n": 333,
+  "acc": 86.8,
+  "two_class": {
+   "balanced": 86.8,
+   "P_A": 81.1,
+   "R_A": 95.8,
+   "P_B": 94.9,
+   "R_B": 77.8,
+   "macro_F1": 86.7,
+   "MCC": 0.748
+  },
+  "vs_always_A": {
+   "wins": 130,
+   "losses": 7,
+   "p": 0.0
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 162,
+   "losses": 16,
+   "p": 0.0
+  }
+ },
+ "More words": {
+  "correct": 161,
+  "n": 333,
+  "acc": 48.3,
+  "two_class": {
+   "balanced": 48.3,
+   "P_A": 47.9,
+   "R_A": 41.6,
+   "P_B": 48.7,
+   "R_B": 55.1,
+   "macro_F1": 48.1,
+   "MCC": -0.034
+  },
+  "vs_always_A": {
+   "wins": 92,
+   "losses": 97,
+   "p": 0.7712
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 76,
+   "losses": 58,
+   "p": 0.1417
+  }
+ },
+ "objection_check": {
+  "flagged_reasons": 78,
+  "reasons": 7992,
+  "snippets": 56
+ },
+ "Wu graph, reasons only, objections down-weighted (Qwen 3.5 4B)": {
+  "correct": 182,
+  "n": 333,
+  "acc": 54.7,
+  "two_class": {
+   "balanced": 54.6,
+   "P_A": 54.8,
+   "R_A": 51.2,
+   "P_B": 54.5,
+   "R_B": 58.1,
+   "macro_F1": 54.6,
+   "MCC": 0.093
+  },
+  "vs_always_A": {
+   "wins": 97,
+   "losses": 81,
+   "p": 0.2608
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 82,
+   "losses": 43,
+   "p": 0.0006
+  }
+ },
+ "Wu graph, reasons + rebuttals, objections down-weighted (Qwen 3.5 4B)": {
+  "correct": 157,
+  "n": 333,
+  "acc": 47.1,
+  "two_class": {
+   "balanced": 47.2,
+   "P_A": 47.1,
+   "R_A": 49.4,
+   "P_B": 47.2,
+   "R_B": 44.9,
+   "macro_F1": 47.1,
+   "MCC": -0.057
+  },
+  "vs_always_A": {
+   "wins": 75,
+   "losses": 84,
+   "p": 0.5259
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 64,
+   "losses": 50,
+   "p": 0.2232
+  }
+ },
+ "Wu graph, all relations, objections down-weighted (Qwen 3.5 4B)": {
+  "correct": 158,
+  "n": 333,
+  "acc": 47.4,
+  "two_class": {
+   "balanced": 47.4,
+   "P_A": 47.2,
+   "R_A": 46.4,
+   "P_B": 47.6,
+   "R_B": 48.5,
+   "macro_F1": 47.4,
+   "MCC": -0.051
+  },
+  "vs_always_A": {
+   "wins": 81,
+   "losses": 89,
+   "p": 0.5915
+  },
+  "vs_Qwen 3.5 4B zero-shot": {
+   "wins": 69,
+   "losses": 54,
+   "p": 0.2066
+  }
+ }
+}
