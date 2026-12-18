@@ -425,7 +425,7 @@ On SCOTUS the argument graph was run with one small model, which is below chance
 \section{Conclusion}
 
 Tracing the conversational power benchmark of \citet{wu2025power} back to the ICSI corpus shows that its near-chance baseline performance was caused by a speaker-attribution mismatch affecting 57.6\% of words.
-On rebuilt transcripts, conversational power prediction is highly feasible from direct prompting (71.3\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain ($-1.1$ points on average over five runs, 95\% interval $-4.3$ to $+2.0$), two-class precision/recall exposes label-position biases hidden by overall accuracy, and on the post-cutoff SCOTUS OT2026 excerpts the full graph written and scored by Qwen is not reliably better than asking Qwen directly and stays near chance (47.4\%), far below an 86.8\% question-count rule.
+On rebuilt transcripts, conversational power prediction is well above the majority baseline with direct prompting (68.0\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain ($-1.1$ points on average over five runs, 95\% interval $-4.3$ to $+2.0$), two-class precision/recall exposes label-position biases hidden by overall accuracy, and on the post-cutoff SCOTUS OT2026 excerpts the full graph written and scored by Qwen is not reliably better than asking Qwen directly and stays near chance (47.4\%), far below an 86.8\% question-count rule.
 Averaging over 8--32 comma variants removes most of that punctuation sensitivity without changing accuracy, and among the aggregators the Wu XOR graph damps score noise best while the preference-based grounded extension amplifies it.
 
 \section*{Looking Forward}

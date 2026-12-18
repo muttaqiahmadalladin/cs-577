@@ -65,7 +65,7 @@ python3 scripts/grounded_extension.py
 python3 scripts/grounded_policy_search.py
 ```
 
-`analyze.py` reads the model answers in `results/` and recomputes the report's tables, paired tests, bootstrap interval, Brier scores and per-professor accuracy, then writes `results/report_numbers.json`. With `--check` it compares 46 values with the ones printed in the report.
+`analyze.py` reads the model answers in `results/` and recomputes the report's tables, paired tests, bootstrap interval, Brier scores and per-professor accuracy, then writes `results/report_numbers.json`. With `--check` it compares 60 values with the ones printed in the report.
 
 Fixed seeds: the meeting-level bootstrap uses seed 2026 with 10,000 resamples, and the policy search uses seed 2026 with 500 splits. The integer programs are solved exactly, so the graph predictions do not depend on solver randomness.
 
