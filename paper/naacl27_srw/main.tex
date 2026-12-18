@@ -26,7 +26,7 @@ Given six turns of a meeting between a professor and a student, can a reader tel
 Their method has a language model write reasons why each speaker holds more power, scores the reasons, and combines them in a factor graph, a model that picks the speaker whom the strongest set of reasons supports.
 We traced all 151 released excerpts back to the ICSI Meeting Corpus and found that every displayed turn ends with the first line of the next speaker, so 57.6\% of the words appear under the other speaker's letter.
 We rebuilt the excerpts from the corpus.
-On the rebuilt text, a rule that picks the speaker with longer turns is right 68.0\% of the time, models asked directly reach 68.0\% to 76.0\%, and adding surrounding meeting context raises one model's direct answers to 89.3\%.
+On the rebuilt text, a rule that picks the speaker with longer turns is right 68.0\% of the time, models asked directly reach 68.0\% to 76.0\%, and adding surrounding meeting context raises one model's direct answers to 89.3\%. Context is not always a gain: on Supreme Court text, a small open model given more context picks the advocate, who talks more, and falls to 5.1\%.
 The argument graph, in contrast, adds no detectable gain: across five combinations of argument writer and scorer it averages 1.1 points below asking the writer directly (95\% interval $-4.3$ to $+2.0$).
 On 333 Supreme Court exchanges argued after the models' training cutoff, the full graph run with an open 4-billion-parameter model is not reliably better than asking that model directly (47.4\% against 42.9\%), and both stay far below a rule that picks the speaker who asks more questions (86.8\%).
 Benchmarks built from transcripts should be checked against their source before a method's ceiling is read from them.
@@ -64,7 +64,7 @@ And with the data repaired, does the argument graph help?
 \begin{enumerate}
 \setlength\itemsep{1pt}
 \item \textbf{The released excerpts attribute most words to the wrong speaker.} We locate all 151 excerpts in the corpus, describe the turn-boundary error, and release a builder that rebuilds 150 of them from the corpus at three context lengths (Section~\ref{sec:audit}).
-\item \textbf{After the repair, six turns are informative, and context helps most.} At six turns, simple rules reach 66.7\% to 68.0\% and models asked directly 68.0\% to 76.0\%, against 56.7\% for always answering A. With 60 corpus segments of context on each side, Jev asked directly reaches 89.3\% (Section~\ref{sec:repair}).
+\item \textbf{After the repair, six turns are informative, and context helps most.} At six turns, simple rules reach 66.7\% to 68.0\% and models asked directly 68.0\% to 76.0\%, against 56.7\% for always answering A. With 60 corpus segments of context on each side, Jev asked directly reaches 89.3\%. Context does not help every model: on Supreme Court text, Qwen 3.5 4B falls from 43.2\% to 5.1\% with 60 turns of context, because it picks the speaker who talks more (Sections~\ref{sec:repair} and~\ref{sec:context}).
 \item \textbf{The argument graph adds no detectable gain.} In five runs that vary which model writes and which model scores the arguments, including one open model that does both as in the original method, the graph never differs significantly from asking the writer directly. On post-cutoff Supreme Court exchanges, with one small model, it is not reliably better either, though that test cannot rule out a gain (Section~\ref{sec:graph}).
 \end{enumerate}
 
@@ -206,12 +206,42 @@ At the original span the models asked directly land between 68.0\% and 76.0\%, a
 Only Sonnet, the strongest model at 76.0\%, is significantly better than that rule (20 wins to 8 losses, $p=0.036$); Jev, for example, is not (107 against 102 correct, 28 wins to 23 losses, $p=0.58$).
 
 \subsection{How much does context help?}
+\label{sec:context}
 
 Much more than any method we tried at six turns.
 With 15 corpus segments on each side, Jev rises from 71.3\% to 84.7\% ($p=0.002$), and with 60 to 89.3\%.
 GLM-5.3 rises to 82.0\% with 60 segments.
 The word-count rules stay between 66.0\% and 69.3\% at every length (Table~\ref{tab:repair}), so word counts do not explain the gain.
 Context also removes a bias that accuracy hides: at six turns Jev answers A in 69\% of excerpts and is right in 85.9\% of excerpts where the professor is A but only 52.3\% where it is B. With 60 segments the two figures are 89.4\% and 89.2\% (Appendix~\ref{sec:app-runs}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Text given to Qwen 3.5 4B & Acc. & Says A \\
+\midrule
+Masked exchange & 43.2 & 68.2 \\
+Every form of address removed & 42.9 & 68.5 \\
+Unmasked, with names and titles & 41.7 & 67.3 \\
+Masked, letters A and B swapped & 46.5 & 30.0 \\
+Masked, $\pm$15 turns of context & 17.4 & 56.8 \\
+Masked, $\pm$60 turns of context & 5.1 & 49.8 \\
+\bottomrule
+\end{tabular}
+\caption{Qwen 3.5 4B asked directly on the 333 Supreme Court exchanges (\%). ``Says A'' is how often it names the speaker shown as A in the original lettering. The first row repeats the direct stage of the graph run (143 correct there, 144 here).}
+\label{tab:qwen-scotus}
+\end{table}
+
+\paragraph{Context can also hurt.}
+Context helps a model that reads the speakers' roles from it, but a model can also use it to count who talks.
+We asked Qwen 3.5 4B directly about the Supreme Court exchanges described in Section~\ref{sec:setup}, adding up to 15 or 60 turns of the same two speakers on each side (Table~\ref{tab:qwen-scotus}).
+Its accuracy falls from 43.2\% to 17.4\% and then to 5.1\%, where it loses 131 exchanges it had right and gains 4 ($p<0.001$).
+In a Supreme Court argument the advocate does most of the talking, and in all 333 windows of 60 turns the advocate says more words.
+Qwen names the speaker who says more words in 316 of them.
+On ICSI the professor usually talks more, so the same habit would point the right way there.
+Masking does not explain Qwen's low score at six turns: with names and titles left in, it is right on 41.7\%.
+It favors the letter A: with the letters swapped it still names the speaker shown as A in about 70\% of exchanges (Appendix~\ref{sec:app-scotus}).
 
 \subsection{Does the argument graph help?}
 \label{sec:graph}
@@ -308,11 +338,12 @@ A method's gain is only interpretable next to such rules and next to its own wri
 \paragraph{Give the model more of the conversation before more structure.}
 On ICSI, 60 segments of context raised Jev by 18 points and GLM-5.3 by 8.7, while the argument graph changed accuracy by about one point on average.
 The graph's arguments are written from the same six turns, so they have no input beyond what the direct question sees.
+Context only helps a model that uses it to read roles. Qwen 3.5 4B used it to count who talked, and on Supreme Court text that sent it from 43.2\% to 5.1\%, so a context gain should also be checked on a set where the more talkative speaker is not the more powerful one.
 
 \section{Conclusion}
 
 The near-chance results on this power benchmark come with a speaker-attribution error that puts 57.6\% of the words under the wrong letter.
-After the repair, most models asked about six turns do not significantly beat a turn-length rule, context is what helps most, and the argument graph adds no detectable gain on the rebuilt meetings; on post-cutoff Supreme Court arguments, a test with one small model finds no reliable gain either.
+After the repair, most models asked about six turns do not significantly beat a turn-length rule, context is what helps most for models that read roles from it, and the argument graph adds no detectable gain on the rebuilt meetings; on post-cutoff Supreme Court arguments, a test with one small model finds no reliable gain either.
 We release the builder, the rebuilt excerpts, the Supreme Court set and every model output.
 
 \section*{Limitations}
@@ -321,7 +352,7 @@ Both test sets are small.
 The ICSI set has 150 excerpts from only four professors, one of whom appears in 110 (Jev scores 69.1\% on those and 77.5\% on the other 40), so the results describe this set, not professor--student talk in general; the corpus does contain enough further two-speaker windows to build a set several times larger.
 The professor is identified from the corpus speaker file, which records education, so the label is better described as professor versus non-professor.
 Institutional role is a proxy for power in the conversation, not a direct annotation of it.
-The post-cutoff argument-graph test uses one small model that is below chance when asked directly, so it is weak evidence; a scorer that reads the exchanges better would test the graph more fairly.
+The post-cutoff argument-graph test uses one small model that is below chance when asked directly, so it is weak evidence; a scorer that reads the exchanges better would test the graph more fairly. We tested context on Supreme Court text only with that small model.
 Several of our models are closed and may change over time, and the hosted runs were made once.
 
 \section*{Ethics and Use of AI Assistants}
@@ -372,6 +403,7 @@ The 13 transcripts were downloaded from the Court's website and pinned by checks
 We dropped procedural turns such as opening statements, kept runs of at least four turns between exactly one Justice and the advocate at the lectern, with at least two turns each and 40 words, and cut each at six turns.
 Three cases (70 exchanges) form a development split and ten (263) a test split, with no advocate in both; we report all 333 together.
 In the masked version, the two speakers' names become ``Speaker A'' and ``Speaker B'', other participants' names become a placeholder, and forms of address become another placeholder.
+For the context conditions of Table~\ref{tab:qwen-scotus}, we keep up to 15 or 60 transcript turns on each side of the exchange and drop the turns of any other speaker. The longest prompts reach about 5,000 tokens, so Qwen ran with a 12,288-token context for these runs. For the swapped condition we exchange the letters in the text, ask the same question and map the answer back. Against the masked condition, swapping the letters gains 76 exchanges and loses 65 ($p=0.40$), and the unmasked text gains 8 and loses 13 ($p=0.38$). The masked condition gives the same answer as the direct stage of the graph run on 322 of the 333 exchanges.
 For the Qwen graph run, 329 exchanges were completed on the first pass and 4 on a second; the full graph and reasons only differ by 7.2 points (95\% interval $+4.3$ to $+9.9$ over cases).
 
 \end{document}

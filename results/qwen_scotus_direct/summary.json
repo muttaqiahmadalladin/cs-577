@@ -1,0 +1,81 @@
+{
+ "masked": {
+  "n": 333,
+  "correct": 144,
+  "acc": 43.2,
+  "ci95": [
+   38.0,
+   48.6
+  ],
+  "recall_A": 61.4,
+  "recall_B": 25.1,
+  "predicts_A": 68.2,
+  "answers_changed_vs_masked": 0.0,
+  "same_as_graph_run_zero_stage": 322
+ },
+ "masked_pm15": {
+  "n": 333,
+  "correct": 58,
+  "acc": 17.4,
+  "ci95": [
+   13.7,
+   21.9
+  ],
+  "recall_A": 24.1,
+  "recall_B": 10.8,
+  "predicts_A": 56.8,
+  "answers_changed_vs_masked": 33.6
+ },
+ "masked_pm60": {
+  "n": 333,
+  "correct": 17,
+  "acc": 5.1,
+  "ci95": [
+   3.2,
+   8.0
+  ],
+  "recall_A": 4.8,
+  "recall_B": 5.4,
+  "predicts_A": 49.8,
+  "answers_changed_vs_masked": 40.5
+ },
+ "strict": {
+  "n": 333,
+  "correct": 143,
+  "acc": 42.9,
+  "ci95": [
+   37.7,
+   48.3
+  ],
+  "recall_A": 61.4,
+  "recall_B": 24.6,
+  "predicts_A": 68.5,
+  "answers_changed_vs_masked": 5.1
+ },
+ "raw": {
+  "n": 333,
+  "correct": 139,
+  "acc": 41.7,
+  "ci95": [
+   36.6,
+   47.1
+  ],
+  "recall_A": 59.0,
+  "recall_B": 24.6,
+  "predicts_A": 67.3,
+  "answers_changed_vs_masked": 6.3
+ },
+ "swap": {
+  "n": 333,
+  "correct": 155,
+  "acc": 46.5,
+  "ci95": [
+   41.3,
+   51.9
+  ],
+  "recall_A": 26.5,
+  "recall_B": 66.5,
+  "predicts_A": 30.0,
+  "answers_changed_vs_masked": 42.3
+ }
+}
