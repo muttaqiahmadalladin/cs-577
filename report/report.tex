@@ -31,6 +31,7 @@ We rebuild the 150 valid snippets with speakers taken from the corpus.
 On the corrected speech, a decision model (Jev) identifies the professor in 71.3\% of snippets against a 56.7\% majority baseline (up from 48.0\% on the released text), and reaches 89.3\% with 60 segments of surrounding meeting context.
 With the data rebuilt we revisit the argumentation pipeline: across four LLM argument writers, including a 4-billion-parameter open model run locally, the factor graph scores 65.3\%--72.0\%, and asking the same writers directly scores 68.0\%--73.3\%. Averaged over our five graph runs, the graph is 1.1 points below the direct question (95\% interval $-4.3$ to $+2.0$). Dung's grounded extension, 24 gradual argumentation variants, and a debate judge show no reliable gain either. Per-class precision and recall expose a strong position bias toward Speaker~A in Jev ($R(A)=85.9\%, R(B)=52.3\%$).
 Finally, to test pretraining contamination and surface brittleness, we evaluate three open/API models under grammar and label-swap perturbations and construct a fresh, post-training-cutoff dataset of 333 role-masked excerpts from October--November 2026 U.S.\ Supreme Court oral arguments.
+On these excerpts the full factor graph, written and scored by Qwen, is right 47.4\% of the time, not reliably better than asking Qwen directly (42.9\%) and far below a rule that picks the speaker who asks more questions (86.8\%).
 Averaging a model's answers over 8--32 comma variants of each excerpt cuts comma-induced answer changes from 7.5\% to 0.7\%--1.7\% without changing accuracy, and of the aggregators the factor graph damps score noise best while the grounded extension amplifies it.
 Code, datasets, and all model outputs are released, and one command reproduces every number.
 \end{abstract}
@@ -51,7 +52,7 @@ That audit uncovered a systematic turn-boundary bug in the released benchmark an
 \item \textbf{Auditing and rebuilding the ICSI benchmark (Section~\ref{sec:method-data}).} Under the speaker mapping that makes the released gold labels correct, 57.6\% of all words in the 128 two-speaker snippets are displayed under the wrong participant's letter. We release a deterministic builder that reconstructs the 150 valid snippets at the original span and at $\pm 15$ and $\pm 60$ surrounding segments.
 \item \textbf{Re-evaluating direct models vs.\ structured argumentation (Sections~\ref{sec:method-models} and \ref{sec:results}).} On clean attribution, direct models reach 68.0\%--76.0\% on the same six turns and 89.3\%--90.7\% with $\pm 60$ segments. Across five writer--scorer pairs, neither the Wu factor graph, Dung's grounded extension, gradual semantics, nor a debate judge reliably beats direct prompting.
 \item \textbf{Per-class precision/recall and perturbation robustness (Sections~\ref{sec:method-scotus} and \ref{sec:results-robust}).} Following advisor feedback, we report two-class precision, recall, $F_1$, and Matthews correlation (MCC) alongside accuracy, and test sensitivity to comma deletion, comma insertion, disfluency removal, and $A \leftrightarrow B$ letter swapping.
-\item \textbf{Post-cutoff generalization on SCOTUS OT2026 (Sections~\ref{sec:method-scotus} and \ref{sec:results-robust}).} Because the ICSI corpus dates from the early 2000s, using older LLMs cannot rule out pretraining exposure. We construct a fresh, contamination-free benchmark of 333 role-masked dyadic exchanges from October--November 2026 U.S.\ Supreme Court oral arguments.
+\item \textbf{Post-cutoff generalization on SCOTUS OT2026 (Sections~\ref{sec:method-scotus} and \ref{sec:results-robust}).} Because the ICSI corpus dates from the early 2000s, using older LLMs cannot rule out pretraining exposure. We construct a fresh benchmark of 333 role-masked dyadic exchanges from October--November 2026 U.S.\ Supreme Court oral arguments, which postdate the training data of the models we test, and run the full factor-graph pipeline with Qwen on all of them.
 \end{itemize}
 
 \section{Related Work}
@@ -277,7 +278,7 @@ Dataset / Condition & Gemma-4 & Llama-3.3 & 4o-mini \\
 \bottomrule
 \end{tabular}%
 }
-\caption{Zero-shot evaluation across three models on the Nous API ($6{,}993$ snippet evaluations) under grammar/label perturbations and on the post-cutoff SCOTUS OT2026 benchmark. Heuristic baselines on SCOTUS-333: `Always A' 49.8\%, `More words' 48.3\%, `More \texttt{?} questions' 86.8\%.}
+\caption{Zero-shot evaluation across three models on the Nous API ($7{,}245$ snippet evaluations, 15 snippets per prompt) under grammar/label perturbations and on the post-cutoff SCOTUS OT2026 benchmark. Heuristic baselines on SCOTUS-333: `Always A' 49.8\%, `More words' 48.3\%, `More \texttt{?} questions' 86.8\%.}
 \label{tab:scotus}
 \end{table}
 
@@ -285,20 +286,50 @@ Dataset / Condition & Gemma-4 & Llama-3.3 & 4o-mini \\
 \centering
 \includegraphics[width=\textwidth]{fig_scotus_transfer.pdf}
 \vspace{-4pt}
-\caption{Post-cutoff domain transfer (a) and perturbation sensitivity (b) across 30 Nous API arms. Because SCOTUS advocates speak more words than Justices (`More words' 48.3\%), Gemma-4-26B transfers (66.7\%) while Llama-3.3-70B and GPT-4o-mini drop to chance and flip 21\%--36\% of decisions under comma edits alone.}
+\caption{Post-cutoff domain transfer (a) and perturbation sensitivity (b) across 30 Nous API arms. Gemma-4-26B scores 66.7\% on the masked SCOTUS excerpts, while Llama-3.3-70B and GPT-4o-mini stay near chance and change 21\%--36\% of their decisions under comma edits alone. All three models read 15 snippets per prompt.}
 \label{fig:scotus}
 \vspace{-6pt}
 \end{figure*}
 
 \paragraph{Perturbation sensitivity and post-cutoff SCOTUS generalization.}
-Table~\ref{tab:scotus} and Figure~\ref{fig:scotus} summarize our 30-arm evaluation ($6{,}993$ snippet judgments across Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini).
+Table~\ref{tab:scotus} and Figure~\ref{fig:scotus} summarize our 30-arm evaluation ($7{,}245$ snippet judgments across Gemma-4-26B, Llama-3.3-70B, and GPT-4o-mini). To keep costs low, each request packed 15 snippets into one prompt and asked for one answer per snippet.
 Three findings stand out:
 \begin{enumerate}
 \setlength\itemsep{1pt}
-\item \textbf{Post-cutoff transfer depends on which cue a model uses.} On ICSI-150, all three models achieve 62.0\%--64.0\% accuracy ($\textrm{MCC}=+0.256$ to $+0.290$). On the post-cutoff SCOTUS-333 masked benchmark, however, \textbf{Gemma-4-26B improves to 66.7\%} (71.4\% on the 70-snippet \texttt{dev} split and 65.4\% on the 263-snippet \texttt{test} split, $\textrm{MCC}=+0.336$, $P(A)=69.0\%, R(A)=60.2\%, P(B)=64.9\%, R(B)=73.1\%$; 72.1\% on raw unmasked transcripts), whereas Llama-3.3-70B (50.2\%) and GPT-4o-mini (45.9\%) drop to chance. Comparing predictions against simple heuristics explains why: in ICSI, the professor speaks more words (66.7\%), whereas in Supreme Court oral arguments the \emph{advocate} speaks slightly more words (so `More words' scores 48.3\%) while the \emph{Justice} asks the questions (`More \texttt{?} questions' scores \textbf{86.8\%}). Gemma-4 tracks questioning behavior (64.3\% agreement with the question heuristic), whereas Llama-3.3 and GPT-4o-mini over-rely on turn verbosity and fail when the domain flips the verbosity--power correlation.
+\item \textbf{Post-cutoff transfer differs across models, and our data do not say why.} On ICSI-150, all three models achieve 62.0\%--64.0\% accuracy ($\textrm{MCC}=+0.256$ to $+0.290$). On the post-cutoff SCOTUS-333 masked benchmark, however, \textbf{Gemma-4-26B improves to 66.7\%} (71.4\% on the 70-snippet \texttt{dev} split and 65.4\% on the 263-snippet \texttt{test} split, $\textrm{MCC}=+0.336$, $P(A)=69.0\%, R(A)=60.2\%, P(B)=64.9\%, R(B)=73.1\%$; 72.1\% on raw unmasked transcripts), whereas Llama-3.3-70B (50.2\%) and GPT-4o-mini (45.9\%) drop to chance. In ICSI the professor usually speaks more words (`More words' 66.7\%). In Supreme Court arguments the \emph{advocate} speaks slightly more (`More words' 48.3\%), and the \emph{Justice} asks the questions (`More \texttt{?} questions' \textbf{86.8\%}). The stored predictions do not support the idea that the two weaker models fail because they follow word count: Gemma-4 agrees with the word-count rule more often (66.1\%) than Llama-3.3 (61.6\%) or GPT-4o-mini (56.8\%). Agreement with the question rule (64.3\%, 51.4\%, 47.1\%) rises with accuracy, as it must for a rule that is right 86.8\% of the time, so it does not explain the gap either. These three models also read 15 snippets per prompt. Asked one snippet at a time on the same masked excerpts, GLM-5.3 scores 77.2\% and Jev 60.1\%--64.0\%; whether single-snippet prompts would change the results of Llama-3.3 and GPT-4o-mini is untested.
 \item \textbf{Comma and disfluency perturbations cause measurable decision flips.} Consistent with our advisor's hypothesis, simply deleting or inserting commas flips 2.7\%--6.7\% of predictions on ICSI-150 and \textbf{12.0\%--35.7\% of predictions} on SCOTUS-333 (lowering Llama-3.3 by $-3.4$ pp under \texttt{extra\_commas}). Stripping spoken disfluencies (\emph{uh, um}) on ICSI improves Gemma-4 and Llama-3.3 by $+2.7$ to $+3.3$ pp.
 \item \textbf{Label-order flips remain substantial.} Swapping $A \leftrightarrow B$ flips 9.3\%--14.7\% of decisions on ICSI and 24.9\%--41.4\% on SCOTUS, echoing the 22.0\% (33/150) order-flip rate of the GLM-5.3 debate judge.
 \end{enumerate}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Method (Qwen 3.5 4B) & Correct & Acc. \\
+\midrule
+Asked directly & 143 & 42.9 \\
+Factor graph, reasons only & 182 & 54.7 \\
+Factor graph, + rebuttals & 157 & 47.1 \\
+Factor graph, all relations & 158 & 47.4 \\
+Grounded extension, preference & 161 & 48.3 \\
+\midrule
+Always A & 166 & 49.8 \\
+More words & 161 & 48.3 \\
+More \texttt{?} questions & 289 & 86.8 \\
+\bottomrule
+\end{tabular}
+\caption{The Wu pipeline on the 333 masked SCOTUS excerpts, with Qwen writing and scoring its own arguments (correct of 333, accuracy \%).}
+\label{tab:scotus-graph}
+\end{table}
+
+\paragraph{Does the argument graph help on post-cutoff excerpts?}
+No. We ran the full pipeline of Section~\ref{sec:method-models} with Qwen 3.5 4B on all 333 masked excerpts, so the graph is tested on text that postdates the models' training data (Table~\ref{tab:scotus-graph}). Before scoring the graph, and after seeing the direct answers, we decided that it would count as a gain only if the full graph beat both the direct question and 50\%.
+It does neither. The full graph is right on 158 excerpts and the direct question on 143 (69 wins to 54 losses, $p=0.21$; difference $+4.5$ points, 95\% interval $-2.2$ to $+10.8$ when whole cases are resampled), and 47.4\% is not above chance.
+The comparison is weak evidence, because Qwen asked directly is below chance here (42.9\%, 95\% interval 37.7\% to 48.3\%): it picks A in 68.5\% of excerpts.
+Reasons alone do beat the direct question (54.7\%, 82 wins to 43 losses, $p<0.001$), but the gain does not come from the graph: summing the reason scores gives the same answer on all 333 excerpts, and 54.7\% is not clearly above chance ($p=0.10$).
+Adding the rebuttals lowers accuracy by 7.5 points (31 losses to 6 wins). We did not plan this comparison, and on ICSI the rebuttals did not hurt Qwen (95 vs.\ 98 correct), so we report it only as an observation.
+Appendix~\ref{sec:qwen} gives the run's settings.
 
 \subsection{Removing Comma Sensitivity: Variant Ensembles and Aggregator Stability}
 \label{sec:results-ensemble}
@@ -380,8 +411,8 @@ Even on clean data, three structural issues prevent the factor graph and grounde
 (3) \emph{Propagation of scorer bias:} as Table~\ref{tab:pr} shows, Jev's preference for label A ($R(A)=85.9\%$ vs.\ $R(B)=52.3\%$) propagates directly into the factor-graph objective.
 
 \paragraph{Contamination vs.\ domain shift and surface brittleness.}
-The SCOTUS OT2026 experiment rules out the concern that zero-shot models only succeed on ICSI due to pretraining memorization: Gemma-4-26B achieves higher accuracy and MCC on masked dialogues argued in October--November 2026 (66.7\%, $\textrm{MCC}=+0.336$) than on the 2000s ICSI transcripts (64.0\%, $\textrm{MCC}=+0.290$).
-At the same time, the failure of Llama-3.3-70B and GPT-4o-mini on SCOTUS demonstrates that zero-shot power prompts often rely on a brittle surface proxy (who talks more) rather than institutional role reasoning (who questions and evaluates whom), and our comma perturbations confirm that punctuation edits alone can flip 12\%--36\% of zero-shot decisions.
+The SCOTUS OT2026 experiment argues against the concern that zero-shot models succeed on ICSI only through pretraining memorization, though it cannot rule it out: Gemma-4-26B achieves higher accuracy and MCC on masked dialogues argued in October--November 2026 (66.7\%, $\textrm{MCC}=+0.336$) than on the 2000s ICSI transcripts (64.0\%, $\textrm{MCC}=+0.290$).
+At the same time, Llama-3.3-70B and GPT-4o-mini stay near chance on SCOTUS for reasons our data do not settle, and punctuation edits alone flip 12\%--36\% of their decisions.
 Averaging a model's answers over comma variants is a cheap remedy for this inconsistency (Section~\ref{sec:results-ensemble}), but it fixes consistency only: it cannot supply the role reasoning a model lacks.
 
 \paragraph{Limitations.}
@@ -389,11 +420,12 @@ Institutional role (professor vs.\ student, Justice vs.\ advocate) is an objecti
 The ICSI benchmark contains only four unique professors across 150 snippets (one professor accounts for 110 snippets, though accuracy on the remaining 40 snippets is 70.0\%--77.5\%), and the SCOTUS benchmark contains nine Justices across 13 arguments.
 The comma-variant ensembles use Jev only, the least comma-sensitive model we tested; whether they also stabilize Llama-3.3 and GPT-4o-mini, which flip 21\%--36\% of SCOTUS decisions, is untested.
 The aggregator comparison perturbs stored scores rather than text, so it does not capture changes in the arguments an LLM writes for an edited transcript.
+On SCOTUS the argument graph was run with one small model, which is below chance when asked directly, so that comparison is weak; a scorer that reads the excerpts better, such as Jev or GLM-5.3, would test the graph more fairly.
 
 \section{Conclusion}
 
 Tracing the conversational power benchmark of \citet{wu2025power} back to the ICSI corpus shows that its near-chance baseline performance was caused by a speaker-attribution mismatch affecting 57.6\% of words.
-On rebuilt transcripts, conversational power prediction is highly feasible from direct prompting (71.3\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain ($-1.1$ points on average over five runs, 95\% interval $-4.3$ to $+2.0$), two-class precision/recall exposes label-position biases hidden by overall accuracy, and our post-cutoff SCOTUS OT2026 benchmark and perturbation suite separate true zero-shot role generalization from verbosity heuristics and punctuation sensitivity.
+On rebuilt transcripts, conversational power prediction is highly feasible from direct prompting (71.3\%--76.0\% at six turns; 89.3\%--90.7\% with context), structured argument graphs add no reliable accuracy gain ($-1.1$ points on average over five runs, 95\% interval $-4.3$ to $+2.0$), two-class precision/recall exposes label-position biases hidden by overall accuracy, and on the post-cutoff SCOTUS OT2026 excerpts the full graph written and scored by Qwen is not reliably better than asking Qwen directly and stays near chance (47.4\%), far below an 86.8\% question-count rule.
 Averaging over 8--32 comma variants removes most of that punctuation sensitivity without changing accuracy, and among the aggregators the Wu XOR graph damps score noise best while the preference-based grounded extension amplifies it.
 
 \section*{Looking Forward}
@@ -408,7 +440,7 @@ With additional time, we would extend this work along three concrete horizons:
 \end{itemize}
 
 \section*{Disclosure}
-In this project we used Claude Fable to help us find the off-by-one speaker misalignment in the released ICSI snippets. We also used it to help set up the experiments for our methods: Dung's grounded labeling with unweighted and preference-based attacks, the System One decision model Jev, gradual argumentation with QBAF variants, and the \citet{wu2025power} factor graph on the rebuilt dataset. We used Claude Opus to run the Qwen 3.5 4B experiment, write its scoring and pooling scripts, and draft the text that reports them, and Claude Fable to critique the paper. We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
+In this project we used Claude Fable to help us find the off-by-one speaker misalignment in the released ICSI snippets. We also used it to help set up the experiments for our methods: Dung's grounded labeling with unweighted and preference-based attacks, the System One decision model Jev, gradual argumentation with QBAF variants, and the \citet{wu2025power} factor graph on the rebuilt dataset. We used Claude Opus to run the Qwen 3.5 4B experiments on ICSI and SCOTUS, write their scoring and pooling scripts, check the SCOTUS explanation against the stored predictions, and draft the text that reports them, and Claude Fable to critique the paper. We reviewed all of the AI-assisted work and take responsibility for the text, claims, and artifacts produced with the aid of generative AI.
 
 \bibliography{references}
 
@@ -568,6 +600,13 @@ A text search flags 94 of the 3,600 reasons, in 61 snippets, and one of the 3,60
 The search is approximate and misses some objections.
 Giving the flagged reasons and their rebuttals almost no weight barely changes the results: 95, 99 and 99 snippets correct for the three graph variants, against 95, 98 and 98 before.
 
+\paragraph{The SCOTUS run.}
+The SCOTUS run used the same model, prompts and scoring on the 333 masked excerpts, in a seeded random order.
+Arguments were written two requests at a time and scores one at a time, at about five minutes per excerpt.
+With up to 12 attempts, 329 excerpts were completed on the first pass and the other 4 on a second pass.
+The objection search flags 78 of the 7,992 reasons, in 56 excerpts, and giving them almost no weight changes no total (182, 157 and 158 correct).
+The difference between reasons only and the full graph ($+7.2$ points, 95\% interval $+4.3$ to $+9.9$ over cases) was not a planned comparison.
+
 \paragraph{Full graph against the direct question.}
 Table~\ref{tab:pooled} compares the full graph with asking the argument writer directly, in each run and on average.
 Resampling whole meetings instead of snippets gives nearly the same pooled interval ($-4.2$ to $+2.1$).
@@ -588,7 +627,7 @@ Qwen & Qwen & 98 & 102 & $-2.7$ & $-10.7$ to $+5.3$ \\
 \multicolumn{2}{l}{Average of the five runs} & & & $-1.1$ & $-4.3$ to $+2.0$ \\
 \bottomrule
 \end{tabular}
-\caption{Snippets answered correctly (of 150) by the full Wu factor graph and by the argument writer asked directly. Intervals are bootstrap intervals over snippets.}
+\caption{ICSI snippets answered correctly (of 150) by the full Wu factor graph and by the argument writer asked directly. Intervals are bootstrap intervals over snippets. The SCOTUS run is not pooled, because it uses different data.}
 \label{tab:pooled}
 \end{table}
 

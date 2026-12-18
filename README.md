@@ -93,7 +93,7 @@ python3 scripts/perturb_and_metrics.py --metrics results/glm_run/zero_shot.jsonl
 python3 -m unittest discover -s tests -v
 ```
 
-To re-query the Nous API live across all 30 arms ($6{,}993$ snippet evaluations, $\sim\$0.88$ total API cost):
+To re-query the Nous API live across all 30 arms ($7{,}245$ snippet evaluations, 15 snippets per request, $\sim\$0.88$ total API cost):
 
 ```bash
 LLM_API_KEY="sk-..." python3 scripts/run_scotus_and_perturbations.py   # NOUS_API_KEY also accepted
