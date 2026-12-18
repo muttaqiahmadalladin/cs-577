@@ -1,0 +1,378 @@
+% NAACL 2027 Student Research Workshop submission (long paper, anonymous review version).
+% Build: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[11pt]{article}
+
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+\title{Who Said What? A Speaker-Attribution Error in a Conversational Power Benchmark, and What Survives Its Repair}
+
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given six turns of a meeting between a professor and a student, can a reader tell which speaker is the professor?
+\citet{wu2025power} report that PhD judges, GPT-3.5 and their own method all score close to 50\% on this task.
+Their method has a language model write reasons why each speaker holds more power, scores the reasons, and combines them in a factor graph, a model that picks the speaker whom the strongest set of reasons supports.
+We traced all 151 released excerpts back to the ICSI Meeting Corpus and found that every displayed turn ends with the first line of the next speaker, so 57.6\% of the words appear under the other speaker's letter.
+We rebuilt the excerpts from the corpus.
+On the rebuilt text, a rule that picks the speaker with longer turns is right 68.0\% of the time, models asked directly reach 71.3\% to 76.0\%, and adding surrounding meeting context raises a direct question to 89.3\%.
+The argument graph, in contrast, adds no detectable gain: across five combinations of argument writer and scorer it averages 1.1 points below asking the writer directly (95\% interval $-4.3$ to $+2.0$).
+On 333 Supreme Court exchanges argued after the models' training cutoff, the full graph run with an open 4-billion-parameter model is not reliably better than asking that model directly (47.4\% against 42.9\%), and both stay far below a rule that picks the speaker who asks more questions (86.8\%).
+Benchmarks built from transcripts should be checked against their source before a method's ceiling is read from them.
+\end{abstract}
+
+\section{Introduction}
+
+Consider an excerpt from a research meeting.
+One speaker says ``Uh, maybe you have to weight the estimate from the first fifteen frames more heavily'', and the other answers ``Mm-hmm.''
+It is not hard to guess which of the two is the professor.
+Now suppose the transcript shows both lines under the same letter, A, and the next turn, under B, starts with the reply to that suggestion.
+A reader, human or model, who trusts the letters will credit the professor's advice to the student.
+
+This is what the released test set of \citet{wu2025power} looks like.
+Their task asks which of two speakers in a six-turn excerpt from the ICSI Meeting Corpus \citep{janin2003icsi} holds more power, with the professor taken as the more powerful speaker.
+They report 46.3\% accuracy for six PhD judges, 49.0\% for GPT-3.5 asked directly, and 54.3\% for their multi-agent method, against a majority-class baseline of 55.0\%.
+Their method asks a language model to write \emph{reasons} why each speaker holds more power, under four aspects of conversation (style, content, coordination and engagement), and a \emph{rebuttal} to each reason.
+The model then scores how valid and how well grounded in the text each argument is, and an exact solver picks the speaker that the best-supported arguments favor.
+We call this pipeline the \emph{argument graph}.
+The published picture is of a task close to impossible at six turns, on which the graph gives a small gain.
+
+We set out to improve on that graph and could not, because nothing scored above the majority baseline on the released file.
+So we traced every released excerpt back to the corpus.
+In the released file, every displayed turn ends with the first line of the next speaker's turn.
+Under the reading of the letters that makes the released labels correct, 57.6\% of the words are shown under the other speaker's letter.
+The cached arguments released with the paper were written from this same text, and our solver reproduces the published 54.3\% from them exactly.
+So the near-chance results may say more about the file than about the task.
+
+We ask three questions.
+Does repairing the speaker attribution change what the benchmark shows?
+How much of the remaining difficulty comes from the six-turn window rather than from the task?
+And with the data repaired, does the argument graph help?
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item \textbf{The released excerpts attribute most words to the wrong speaker.} We locate all 151 excerpts in the corpus, describe the turn-boundary error, and release a builder that rebuilds 150 of them from the corpus at three context lengths (Section~\ref{sec:audit}).
+\item \textbf{After the repair the task is not near chance, and context is what helps most.} At six turns, simple rules reach 66.7\% to 68.0\% and models asked directly 71.3\% to 76.0\%. With 60 corpus segments of context on each side, a direct question reaches 89.3\% (Section~\ref{sec:repair}).
+\item \textbf{The argument graph adds no detectable gain.} In five runs that vary which model writes and which model scores the arguments, including one open model that does both as in the original method, the graph never differs significantly from asking the writer directly. On post-cutoff Supreme Court exchanges it does no better (Section~\ref{sec:graph}).
+\end{enumerate}
+
+\section{Related Work}
+
+\paragraph{Power in conversation.}
+Earlier work predicts institutional power from lexical cues, turn length, questions and linguistic coordination, with supervised models on Wikipedia talk pages, Supreme Court arguments and email \citep{danescu2012echoes,prabhakaran2014power}.
+\citet{ziems2024css} find that zero-shot language models often trail tuned classifiers on such tasks.
+We use one of these settings, Supreme Court arguments, as a second test set.
+
+\paragraph{Argumentation and debate with language models.}
+\citet{wu2025power} score each argument with a model's yes/no token probabilities, as in \citet{kassner2023rationality}, and solve the factor graph with AD3 \citep{martins2011augmented}.
+Studies of formal argumentation with language models find gains over direct prompting to be small or absent: gradual argumentation frameworks perform on par with chain-of-thought \citep{freedman2025argllm}, models align only moderately with Dung's semantics \citep{sanayei2025debates,dung1995acceptability}, and multi-agent debate is sensitive to presentation order and rarely beats simple ensembling \citep{smit2024mad,khan2024debating}.
+We test the argument graph of \citet{wu2025power} on repaired data and on text that postdates the models' training.
+
+\section{What Went Wrong in the Released Excerpts}
+\label{sec:audit}
+
+\paragraph{Tracing each excerpt to the corpus.}
+The released file holds 151 excerpts, each a dialogue between letters A and B with a label saying which letter is the more powerful speaker (A in 83, or 55.0\%).
+We matched each excerpt against the original ICSI transcripts.
+After removing markup, the lines of every excerpt match one contiguous run of corpus segments in a single meeting, in 45 meetings in all.
+The corpus says who spoke each segment, and its speaker file records each participant's education, so we know which participant is the professor.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Shown & Said by & Text \\
+\midrule
+A & professor & Uh, maybe you have to\ldots \\
+A & other & Mm-hmm. \\
+B & professor & but - \\
+A & other & Yeah, I guess. \\
+B & professor & Yeah. \\
+A & professor & do you have any way of\ldots \\
+A & other & Mmm. \\
+B & other & No, we don't. \\
+B & professor & Yeah. \\
+\bottomrule
+\end{tabular}
+\caption{The start of released excerpt 0 (meeting Bro025, abridged). ``Shown'' is the letter in the released file and ``Said by'' the speaker in the corpus. Each displayed turn ends with the next speaker's first line, so the professor's words appear under both letters. The released label is B.}
+\label{tab:example}
+\end{table}
+
+\paragraph{The turn-boundary error.}
+Table~\ref{tab:example} shows the pattern.
+Every displayed turn, the lines under one letter, ends with the first segment of the \emph{next} speaker in the corpus.
+To measure the damage we read each letter as the speaker of the last line of its turns.
+In the 128 excerpts with exactly two speakers and one professor, this reading maps the two letters one-to-one onto the two speakers, and the released label then names the professor in all 128.
+It is therefore the reading under which the labels are correct.
+Under it, 7,596 of the 13,185 words (57.6\%) are shown under the other speaker's letter, and in 73 of the 128 excerpts more than half are.
+If a reader instead assigns each letter to whoever says most of its words, as a person or a model plausibly would, both letters map to the same speaker in 86 of the 128 excerpts.
+The other 23 excerpts are worse: in 22 a letter merges three speakers, and in one only one person speaks.
+
+\paragraph{The published results used this text.}
+The conversation strings in the released GPT-3.5 argument cache match the released file character for character in all 151 rows.
+Our integer-program version of the factor graph, run on those cached scores, reproduces the published 54.3\% (82 of 151) exactly.
+
+\paragraph{Rebuilding the excerpts.}
+We rebuilt each excerpt from its corpus segments, joining consecutive segments by one speaker into one turn and taking the professor from the speaker file.
+We dropped the excerpt with one speaker, which leaves 150.
+In the 128 two-speaker excerpts we kept the released letters; in the 22 three-speaker excerpts we kept the professor and the main other speaker and made the first of them to speak A.
+The professor is A in 85 of the 150 (56.7\%), and the professor's letter differs from the released label in 8.
+Each excerpt is rendered with its own segments only (the \emph{original span}), and with 15 or 60 surrounding corpus segments on each side.
+Appendix~\ref{sec:app-data} gives the per-excerpt comparison.
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Rules and direct questions.}
+We use three rules that need no model: \emph{Always A}, \emph{More words} (the speaker who says more words is the professor) and \emph{Longer turns} (the speaker with the longer average turn is).
+We ask several models directly which speaker holds more power, using the zero-shot prompt of \citet{wu2025power}: GPT-6.1 Terra, GLM-5.3, Claude Haiku, Claude Sonnet and Qwen 3.5 4B.
+We also query Jev, a decision model that answers yes/no questions about a text with a probability; we ask it ``Is speaker X the professor?'' for both speakers and pick the higher answer.
+
+\paragraph{The argument graph.}
+We follow \citet{wu2025power} with their released prompts.
+For each of the four aspects, a model summarizes the excerpt, writes three reasons for each speaker and one rebuttal to each reason, which gives 48 arguments per excerpt.
+A scorer then rates each argument's validity and grounding, and each pair of reasons for how similar or contradictory they are.
+An exact solver picks the speaker whom the weighted arguments favor.
+We report three variants: \emph{reasons only}, \emph{+ rebuttals}, and \emph{all relations}, the full graph.
+
+\paragraph{Five runs.}
+The writer and the scorer need not be the same model, and we vary both.
+GPT-6.1 Terra, GLM-5.3 and Claude Haiku write arguments that Jev scores, and Haiku also scores its own arguments.
+None of these four runs does what \citet{wu2025power} did, which is to have one model write the arguments and score them from its own yes/no token probabilities.
+Our fifth run does: Qwen 3.5 4B, a 4-bit open model run locally with its reasoning mode off, writes every argument and scores it from the probability of ``yes'' against ``no'', in 180 calls per excerpt.
+In every run we compare the graph with asking its writer directly, so that a difference reflects the graph rather than the model.
+For Jev-scored runs we also compare with Jev asked directly (Appendix~\ref{sec:app-runs}).
+
+\paragraph{A post-cutoff test set.}
+The ICSI corpus has been public since 2003, so a model may have seen it.
+We built a second test set from all 13 U.S.\ Supreme Court oral arguments heard in October and November 2026, after the training cutoff of every model we test.
+The transcripts name the speaker of every turn, and a Justice holds the more powerful institutional role than the advocate at the lectern, as in \citet{danescu2012echoes}.
+We extracted 333 non-overlapping exchanges of up to six turns between one Justice and one advocate, with the Justice as A in 166.
+Names and forms of address such as ``Your Honor'' are masked, and an automatic check finds no remaining titles or participant names.
+Here asking questions marks the Justice and talking more marks the advocate: \emph{More questions} is right 86.8\% of the time and \emph{More words} 48.3\%.
+
+\paragraph{Statistics.}
+We compare two methods on the same excerpts with an exact McNemar test.
+Confidence intervals for differences come from a bootstrap over excerpts, or over whole meetings or cases where these group excerpts.
+
+\section{Results}
+
+\subsection{Does repairing the attribution change the results?}
+\label{sec:repair}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lrrrr}
+\toprule
+& Released & \multicolumn{3}{c}{Rebuilt} \\
+\cmidrule(lr){2-2}\cmidrule(lr){3-5}
+Method & span & span & $\pm$15 & $\pm$60 \\
+\midrule
+Always A & 55.3 & 56.7 & 56.7 & 56.7 \\
+More words & 46.0 & 66.7 & 66.0 & 68.7 \\
+Longer turns & --- & 68.0 & 69.3 & 66.7 \\
+Qwen 3.5 4B, direct & --- & 68.0 & --- & --- \\
+Claude Haiku, direct & --- & 68.0 & --- & --- \\
+Jev, direct & 48.0 & 71.3 & 84.7 & 89.3 \\
+GPT-6.1 Terra, direct & --- & 72.7 & --- & --- \\
+GLM-5.3, direct & --- & 73.3 & 74.0 & 82.0 \\
+Claude Sonnet, direct & --- & 76.0 & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{Accuracy (\%) on the 150 excerpts in the released text and in the rebuilt text, at the original span and with 15 or 60 corpus segments of context on each side.}
+\label{tab:repair}
+\end{table}
+
+Yes, and in the direction one would expect: the task stops looking like a coin flip.
+Table~\ref{tab:repair} gives the results.
+On the released text, Jev asked directly is right on 48.0\% of the 150 excerpts, and on the rebuilt text on 71.3\% (52 corrected answers to 17 broken, $p<0.0001$).
+The \emph{More words} rule moves from 46.0\% to 66.7\%: it can only work once each speaker's words sit under that speaker's letter.
+
+The repair does not, however, make six turns an easy task.
+At the original span the models asked directly land between 68.0\% and 76.0\%, close to the \emph{Longer turns} rule (68.0\%).
+Jev, for example, is not significantly better than that rule (107 against 102 correct, 28 wins to 23 losses, $p=0.58$).
+Sonnet is the strongest model, at 76.0\%.
+
+\subsection{How much does context help?}
+
+Much more than any method we tried at six turns.
+With 15 corpus segments on each side, Jev rises from 71.3\% to 84.7\% ($p=0.002$), and with 60 to 89.3\%.
+GLM-5.3 rises to 82.0\% with 60 segments.
+The word-count rules stay between 66.0\% and 69.3\% at every length (Table~\ref{tab:repair}), so the models use the extra context for more than counting.
+Context also removes a bias that accuracy hides: at six turns Jev answers A in 69\% of excerpts and is right in 85.9\% of excerpts where the professor is A but only 52.3\% where it is B. With 60 segments the two figures are 89.4\% and 89.2\% (Appendix~\ref{sec:app-runs}).
+
+\subsection{Does the argument graph help?}
+\label{sec:graph}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Writer & Scorer & Direct & Reas. & +Reb. & All & $\Delta$ \\
+\midrule
+Terra & Jev & 72.7 & 66.7 & 72.0 & 72.0 & $-0.7$ \\
+GLM-5.3 & Jev & 73.3 & 71.3 & 70.7 & 69.3 & $-4.0$ \\
+Haiku & Jev & 68.0 & 73.3 & 70.0 & 70.0 & $+2.0$ \\
+Haiku & Haiku & 68.0 & 68.7 & 67.3 & 68.0 & $0.0$ \\
+Qwen & Qwen & 68.0 & 63.3 & 65.3 & 65.3 & $-2.7$ \\
+\midrule
+\multicolumn{6}{l}{Average of the five runs (95\% interval $-4.3$ to $+2.0$)} & $-1.1$ \\
+\bottomrule
+\end{tabular}
+\caption{The argument graph on the 150 rebuilt excerpts (accuracy, \%). ``Direct'' asks the writer directly. ``Reas.'', ``+Reb.'' and ``All'' are the three graph variants; $\Delta$ is the full graph minus the direct question, in points.}
+\label{tab:graph}
+\end{table}
+
+No.
+We first asked whether the graph beats asking the same model directly on the rebuilt ICSI excerpts.
+In none of the five runs does the full graph differ significantly from the direct question (Table~\ref{tab:graph}).
+The largest gap is against the graph: GLM-5.3 writes arguments whose graph is right 69.3\% of the time, while GLM-5.3 asked directly is right 73.3\% of the time ($p=0.44$).
+The run that follows the original method most closely tells the same story. When Qwen writes and scores its own arguments, the full graph fixes 17 of its direct answers and breaks 21 (65.3\% against 68.0\%, $p=0.63$).
+
+One run of 150 excerpts cannot detect a small gain, since its 95\% interval spans about 16 points.
+So we pooled the five runs, resampling whole excerpts because the runs share them (Figure~\ref{fig:graph}).
+On average the full graph is 1.1 points below the direct question (95\% interval $-4.3$ to $+2.0$), and resampling whole meetings gives nearly the same interval.
+These runs leave room for an average gain of about two points at most.
+The variants that drop relations or rebuttals do no better, and neither do three other ways we tried of combining the same arguments: Dung's grounded extension, 24 variants of gradual argumentation, and a model judging the arguments as a debate (Appendix~\ref{sec:app-other}).
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+Method & Correct & Acc. \\
+\midrule
+Qwen 3.5 4B, direct & 143 & 42.9 \\
+Graph, reasons only (Qwen) & 182 & 54.7 \\
+Graph, + rebuttals (Qwen) & 157 & 47.1 \\
+Graph, all relations (Qwen) & 158 & 47.4 \\
+\midrule
+Jev, direct & 200 & 60.1 \\
+GLM-5.3, direct & 257 & 77.2 \\
+\midrule
+Always A & 166 & 49.8 \\
+More words & 161 & 48.3 \\
+More questions & 289 & 86.8 \\
+\bottomrule
+\end{tabular}
+\caption{The 333 masked Supreme Court exchanges argued in October and November 2026. Qwen writes and scores its own arguments.}
+\label{tab:scotus}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_graph_vs_direct.pdf}
+\caption{Accuracy of the full argument graph minus accuracy of its writer asked directly, with 95\% bootstrap intervals (over excerpts for ICSI, over cases for the Supreme Court). Every interval contains zero.}
+\label{fig:graph}
+\end{figure}
+
+\paragraph{On text that postdates the models' training.}
+A reviewer could object that the ICSI transcripts are old and public, so a model asked directly may partly remember them, which would favor the direct question.
+We therefore ran the full Qwen pipeline on all 333 Supreme Court exchanges (Table~\ref{tab:scotus}).
+After seeing Qwen's direct answers but before scoring the graph, we decided to count the graph as helping only if it beat both the direct question and 50\%.
+It does neither.
+The full graph is right on 158 exchanges and the direct question on 143 (69 wins to 54 losses, $p=0.21$; $+4.5$ points, 95\% interval $-2.2$ to $+10.8$ over cases), and 47.4\% is not above chance.
+This is weak evidence on its own, because Qwen is below chance when asked directly (42.9\%, interval 37.7\% to 48.3\%) and answers A in 68.5\% of exchanges.
+Reasons alone beat the direct question (54.7\%, $p<0.001$), but the gain does not come from the graph: adding up the reason scores gives the same answer on all 333 exchanges, and 54.7\% is not clearly above chance ($p=0.10$).
+Adding rebuttals lowered accuracy by 7.5 points, a comparison we had not planned and that did not appear on ICSI.
+Other models asked directly do better here, GLM-5.3 at 77.2\% and Jev at 60.1\%, so stronger models do read the role from unseen text, but all of them stay below the 86.8\% of counting question marks.
+
+\section{Discussion}
+
+Back to the excerpt we started with.
+In the released file, the professor's suggestion and the student's ``Mm-hmm'' sit under one letter.
+Once each line is under the right speaker, simple rules and direct questions recover the professor most of the time, and more of the meeting makes it easier still.
+Three lessons follow.
+
+\paragraph{Check a derived benchmark against its source.}
+The error here is a shifted boundary, which is easy to make when converting segment-level transcripts into turns and hard to see in the converted text.
+Aligning the released file to the corpus took one script, and it changed every conclusion we would otherwise have drawn.
+
+\paragraph{Compare against simple rules and against the same model asked directly.}
+At six turns, the models we asked directly were near a turn-length rule, and on Supreme Court text all of them were below a question-count rule.
+A method's gain is only interpretable next to such rules and next to its own writer asked directly.
+
+\paragraph{Give the model more of the conversation before more structure.}
+On ICSI, context raised a direct question by 18 points, while the argument graph changed accuracy by about one point on average.
+The graph's arguments are written from the same six turns, so they cannot add information that the turns do not contain.
+
+\section{Conclusion}
+
+The near-chance results on this power benchmark come with a speaker-attribution error that puts 57.6\% of the words under the wrong letter.
+After the repair, six turns give accuracy close to a turn-length rule, context is what helps most, and the argument graph adds no detectable gain, on the rebuilt meetings or on post-cutoff Supreme Court arguments.
+We release the builder, the rebuilt excerpts, the Supreme Court set and every model output.
+
+\section*{Limitations}
+
+Both test sets are small.
+The ICSI set has 150 excerpts from only four professors, one of whom appears in 110, so the results describe this set, not professor--student talk in general; the corpus does contain enough further two-speaker windows to build a set several times larger.
+The professor is identified from the corpus speaker file, which records education, so the label is better described as professor versus non-professor.
+Institutional role is a proxy for power in the conversation, not a direct annotation of it.
+The post-cutoff argument-graph test uses one small model that is below chance when asked directly, so it is weak evidence; a scorer that reads the exchanges better would test the graph more fairly.
+Several of our models are closed and may change over time, and the hosted runs were made once.
+
+\section*{Ethics and Use of AI Assistants}
+
+All data come from public corpora and public court transcripts; we mask names in the Supreme Court set because the task concerns roles, not individuals.
+We used AI assistants (Claude models) to help find the attribution error, write and run experiment code, run the Qwen experiments, check claims against stored predictions, critique the paper and draft parts of its text. The authors reviewed all of this work and take responsibility for it.
+
+\bibliography{references}
+
+\appendix
+
+\section{The rebuilt data}
+\label{sec:app-data}
+
+Of the 151 released excerpts, 150 are in the rebuilt set.
+Letters follow the released file in 128 and were reassigned in 22, and the professor's letter differs from the released label in 8.
+Over the 128 excerpts whose letters map one-to-one onto two speakers, 7,596 of 13,185 words are shown under the other speaker's letter, 121 excerpts have at least one such word, and the median share is 55\%.
+The per-excerpt comparison, the builder and its checksums for the corpus files are in the released code.
+
+On the released text, several methods we tried before finding the error all scored near or below the 55.0\% majority baseline: our integer-program factor graph on the cached scores (54.3\%), the same graph with arguments kept only if a model could quote a supporting span verbatim (42.4\%), Dung's grounded extension as first proposed (45.7\%), and Jev asked directly (47.7\% of 151).
+
+\section{Runs and per-class results}
+\label{sec:app-runs}
+
+\paragraph{Writers and scorers.}
+GPT-6.1 Terra and GLM-5.3 wrote arguments with 36 calls per excerpt using the released prompts; Claude Haiku ran as agents given an instruction file and a batch of 15 excerpts: one set of agents wrote the arguments, and different agents scored them as stated probabilities. Claude Haiku and Sonnet answered the direct question the same way, in batches of 50. These Claude runs are not deterministic and are not call-by-call reruns of the pipeline.
+Jev scored every argument and relation in one request per excerpt.
+Qwen 3.5 4B ran in Ollama with 4-bit weights on one 6\,GB GPU, sampling arguments at temperature 1 and scoring at temperature 0; a yes/no score is the probability of ``yes'' divided by that of ``yes'' plus ``no'' among the five most likely first tokens.
+When Qwen gave fewer than three reasons for a speaker and aspect, the pipeline asked again, up to 12 times.
+Qwen sometimes objected to the prompt instead of arguing; giving the reasons a text search flags as objections almost no weight changes no conclusion (95, 99 and 99 correct on ICSI against 95, 98 and 98).
+
+\paragraph{The graph against Jev asked directly.}
+For the three runs scored by Jev, the full graph averages 0.9 points below Jev asked directly (95\% interval $-7.1$ to $+5.1$).
+
+\paragraph{Per-class recall.}
+On the 150 rebuilt excerpts, where the professor is A in 85, recall when the professor is A and when it is B is 85.9\% and 52.3\% for Jev at six turns, 71.8\% and 75.4\% for GLM-5.3, 71.8\% and 81.5\% for Sonnet, 83.5\% and 47.7\% for Qwen, and 89.4\% and 89.2\% for Jev with 60 segments of context.
+
+\section{Other ways to combine the arguments}
+\label{sec:app-other}
+
+Over the same 48 arguments per excerpt we also tried Dung's grounded extension with attacks that succeed only when the attacker's score is at least the target's (63.3\% to 73.3\% over the five runs), a cross-validated search over 288 score thresholds for it, 24 variants of gradual argumentation in which reasons support or attack the claim that A holds more power (68.7\% to 74.0\%), and GLM-5.3 judging its own reasons and rebuttals as a debate (67.3\% and 69.3\% in the two presentation orders).
+None improves reliably on asking the writer or Jev directly.
+
+\section{The Supreme Court set}
+\label{sec:app-scotus}
+
+The 13 transcripts were downloaded from the Court's website and pinned by checksum.
+We dropped procedural turns such as opening statements, kept runs of at least four turns between exactly one Justice and the advocate at the lectern, with at least two turns each and 40 words, and cut each at six turns.
+Three cases (70 exchanges) form a development split and ten (263) a test split, with no advocate in both; we report all 333 together.
+In the masked version, the two speakers' names become ``Speaker A'' and ``Speaker B'', other participants' names become a placeholder, and forms of address become another placeholder.
+For the Qwen graph run, 329 exchanges were completed on the first pass and 4 on a second; the full graph and reasons only differ by 7.2 points (95\% interval $+4.3$ to $+9.9$ over cases).
+
+\end{document}
