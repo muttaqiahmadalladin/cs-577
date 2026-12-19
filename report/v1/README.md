@@ -74,4 +74,4 @@ Also needed for the workshop submission:
 - Proof of student status for the first author, uploaded separately from the paper.
 - A decision on archival or non-archival; it cannot be changed after acceptance.
 
-The paper states that one author of the released file was told by email on 17 November 2026 and two authors on 4 December 2026. It says nothing about their response.
+The paper states that one author of the released file was told by email on 17 November 2026 and two authors on 4 December 2026, and that the first author confirmed the speaker shift in a meeting on 11 December 2026 (personal communication). There is no written confirmation; Muttaqi chose on 19 December 2026 to report the meeting as confirmation.
